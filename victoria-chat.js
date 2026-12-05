@@ -638,13 +638,16 @@
       if (om) om.style.opacity = '1';
       opened = true;
       try { sessionStorage.setItem('vcp_open', '1'); } catch (e) {}
+      // opened by the visitor: it may open by itself again on later visits
+      if (auto !== true) { try { localStorage.removeItem('vcp_closed'); } catch (e) {} }
       const w = document.getElementById('vcpMessages');
       if (w) w.scrollTop = w.scrollHeight;
       if (auto !== true) setTimeout(() => { const i = document.getElementById('vcpInput'); if (i) i.focus(); }, 250);
     }
     function closeChat() {
-      // closed by the visitor: don't open it again on the next page of this visit
-      try { sessionStorage.setItem('vcp_closed', '1'); sessionStorage.setItem('vcp_open', '0'); } catch (e) {}
+      // closed by the visitor: don't open it by itself again, on this visit or
+      // later ones, until they open it themselves
+      try { localStorage.setItem('vcp_closed', '1'); sessionStorage.setItem('vcp_open', '0'); } catch (e) {}
       panel.classList.remove('vcp-open');
       launcher.classList.remove('vcp-active');
       launcher.setAttribute('aria-expanded', 'false');
@@ -671,7 +674,7 @@
       x.textContent = '\u2715';
       x.addEventListener('click', e => {
         e.stopPropagation(); hideTeaser();
-        try { sessionStorage.setItem('vcp_closed', '1'); } catch (err) {}
+        try { localStorage.setItem('vcp_closed', '1'); } catch (err) {}
       });
       teaser.appendChild(x);
       teaser.addEventListener('click', () => openChat());
@@ -679,14 +682,15 @@
       document.body.appendChild(teaser);
     }
 
-    // Open by default: the full chat on tablets and computers, the greeting
-    // bubble on phones (the full panel would cover most of a phone screen).
-    // Not again in this visit once the visitor has closed it.
+    // Open by default on every screen, phones included (Jimmy, Dec 5). Pages
+    // with a form (data-auto-open="no") show only the greeting bubble.
+    // Once the visitor closes it, it stays closed on later pages and later
+    // visits (localStorage) until they open it themselves.
     // Mid-conversation (restored from the last page): open again only if it
     // was open when they left, on any screen, and skip the greeting bubble.
     let closedBefore = false, wasOpen = false;
     try {
-      closedBefore = sessionStorage.getItem('vcp_closed') === '1';
+      closedBefore = localStorage.getItem('vcp_closed') === '1';
       wasOpen = sessionStorage.getItem('vcp_open') === '1';
     } catch (e) {}
     if (window._vcpRestored) {
@@ -694,7 +698,7 @@
     } else if (!closedBefore) {
       setTimeout(() => {
         if (panel.classList.contains('vcp-open')) return;
-        if (window.matchMedia('(max-width: 620px)').matches || noAutoOpen) showTeaser();
+        if (noAutoOpen) showTeaser();
         else openChat(true);
       }, 1200);
     }
