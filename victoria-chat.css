@@ -356,3 +356,9 @@ html:not(.vcp-home) .vcp-launcher { bottom: 24px; }
 .vc-color-txt { display: flex; flex-direction: column; line-height: 1.15; }
 .vc-color-txt strong { font-size: 12px; font-weight: 600; color: #1a1a1a; }
 .vc-color-txt small { font-size: 10.5px; color: #8a7d74; }
+
+/* Jobs (#985): "See open positions" under Victoria's answer */
+.vc-careers-row { margin: 2px 0 10px 48px; }
+/* New clients (#985): Book online + Call, as links that look like the chat's buttons */
+.vb-newclient { margin-top: 8px; }
+a.vb-btn { display: inline-block; text-decoration: none; }

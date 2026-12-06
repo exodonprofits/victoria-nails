@@ -18,6 +18,10 @@
   }
   if (document.getElementById('vcpPanel')) return;   // already on the page
 
+  // The online booking page: the one place to change it (#924 points it at
+  // Salon Genie's booking page at the Galaxy switch)
+  var BOOKING_URL = 'https://booking.galaxyaccess.us/victoria349';
+
   var me = document.currentScript;
   if (me && me.getAttribute('data-page') === 'home') document.documentElement.classList.add('vcp-home');
   var noAutoOpen = !!(me && me.getAttribute('data-auto-open') === 'no');
@@ -253,13 +257,17 @@
       }
       return;
     }
-    const reply = extractReply(data);
+    // A [[tag]] this page doesn't know never shows (the function strips the ones it uses)
+    const reply = (extractReply(data) || '').replace(/\[\[\s*[a-z_]+\s*(?::[^\]]{0,300})?\]\]/gi, '').trim() || null;
     if (reply) { chatHistory.push({ role: 'assistant', content: reply }); addVictoriaBubble(reply); }
     else { addVictoriaBubble("I received your message! You can also call us at (847) 931-9359 for the fastest help."); }
     // Buttons under the reply; a problem here must not turn into "having trouble"
     try {
       if (data && Array.isArray(data.colors) && data.colors.length) renderColorDots(data.colors);
       if (window.vBook) window.vBook.afterReply(userMsg, reply, data && data.offer, data && data.handoff_note, data && data.waitlist_tech);   // ?book=v2: the button Victoria chose
+      // last turn's careers button goes; this turn's comes after the booking buttons are sorted out
+      document.querySelectorAll('.vc-careers-row').forEach(el => el.remove());
+      if (data && typeof data.careers_url === 'string') renderCareersButton(data.careers_url);
       // Booking happens on the Galaxy booking page (or in the chat with ?book=v2)
       if ((data.show_tech_picker && data.techs && data.techs.length) || (data.slots && data.slots.length)) {
         renderBookingLink();
@@ -292,6 +300,25 @@
     wrap.scrollTop = wrap.scrollHeight;
   }
 
+  // ── Jobs (#985): "See open positions" when Victoria's answer is about
+  // working here. Only an https link; our own pages open in this tab.
+  function renderCareersButton(url) {
+    const wrap = document.getElementById('vcpMessages');
+    if (!wrap || !/^https:\/\/[^\s]+$/i.test(url)) return;
+    let same = false;
+    try { same = new URL(url).origin === location.origin; } catch (e) { return; }
+    const row = document.createElement('div');
+    row.className = 'vc-careers-row';
+    const a = document.createElement('a');
+    a.href = url;
+    if (!same) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.className = 'btn btn-primary btn-sm';
+    a.textContent = '💼 See open positions';
+    row.appendChild(a);
+    wrap.appendChild(row);
+    wrap.scrollTop = wrap.scrollHeight;
+  }
+
   // ── Book-online button (Galaxy booking page) ──────────────────────
   function renderBookingLink() {
     if (window.vBook && window.vBook.offer()) return;           // ?book=v2: book in the chat instead
@@ -301,7 +328,7 @@
     const row = document.createElement('div');
     row.className = 'vc-slot-row';
     const a = document.createElement('a');
-    a.href = 'https://booking.galaxyaccess.us/victoria349';
+    a.href = BOOKING_URL;
     a.target = '_blank';
     a.rel = 'noopener';
     a.className = 'btn btn-primary btn-sm';
@@ -787,7 +814,7 @@
   var TZ = 'America/Chicago';
   var DAYS_SHOWN = 92;   // the most the chat offers; the posted schedule (bookable_through) usually ends sooner
   var PHONE = '(847) 931-9359';
-  var GALAXY = 'https://booking.galaxyaccess.us/victoria349';
+  var GALAXY = BOOKING_URL;
 
   var st = { known: {}, text: '', through: undefined, services: null, service: null, day: null, slots: [], time: null, tech: null, token: '', tsId: null, wantTime: null, wantDay: null, said: [] };
   var card = null, offer = null;
@@ -819,6 +846,15 @@
   function sayNodes(nodes) { bubble('victoria', nodes); }
   function you(text) { bubble('user', [text]); }
   function galaxyLink(text) { return el('a', { href: GALAXY, target: '_blank', rel: 'noopener', text: text || 'our booking page' }); }
+  // New clients (#985): booking in the chat is for returning clients (a new
+  // client's cell can't be confirmed without a text), so first visits get
+  // these two instead of a form
+  function newClientButtons() {
+    return el('div', { cls: 'vb-row vb-newclient' }, [
+      el('a', { cls: 'vb-btn on', href: GALAXY, target: '_blank', rel: 'noopener', text: '📅 Book online' }),
+      el('a', { cls: 'vb-btn', href: 'tel:' + PHONE.replace(/\D/g, ''), text: '📞 Call ' + PHONE }),
+    ]);
+  }
   function setCard(nodes, wide) {
     var w = msgs(); if (!w) return;
     if (card) { dropChecks(card); card.remove(); }
@@ -901,10 +937,25 @@
   }
   function uniqueDays(list) { var u = []; list.forEach(function (x) { if (u.indexOf(x.day) < 0) u.push(x.day); }); return u; }
 
-  // ── step 1: service ───────────────────────────────────────────────────
+  // ── step 0: been here before? (asked once per visit) ──────────────────
   function start() {
     if (offer) { offer.remove(); offer = null; }
+    if (st.returning) return startBooking();
     st.flow = 'book';
+    say('Have you been to Victoria Nails before?');
+    var yes = el('button', { cls: 'vb-btn on', type: 'button', text: 'Yes, I\'ve been before' });
+    var no = el('button', { cls: 'vb-btn', type: 'button', text: 'First visit' });
+    yes.addEventListener('click', function () { you('Yes, I\'ve been before'); st.returning = true; startBooking(); });
+    no.addEventListener('click', function () {
+      you('First visit'); closeCard(); st.flow = null;
+      sayNodes(['Welcome! First visits are booked on our booking page.', newClientButtons()]);
+    });
+    setCard([el('div', { cls: 'vb-row' }, [yes, no])]);
+  }
+
+  // ── step 1: service ───────────────────────────────────────────────────
+  function startBooking() {
+    st.flow = 'book'; st.noClient = false;
     readWishes();
     st.service = null; st.day = null; st.time = null; st.tech = null; st.onlyTech = null; st.allTechs = false; st.autoAll = null;
     st.techFirst = null; st.techFirstDays = null; st.techFirstFor = null;
@@ -1353,6 +1404,7 @@
       el('label', { cls: 'vb-label', 'for': 'vbPhone', text: 'Cell phone' }), phone,
       el('label', { cls: 'vb-label', 'for': 'vbFirst', text: 'First name' }), first,
       ts, el('div', { cls: 'vb-row' }, [go]), err,
+      st.noClient ? newClientButtons() : null,   // no client with those details: a new client is never left with only the form
       el('p', { cls: 'vb-note', style: 'margin-top:8px' }, ['For returning clients. First visit? Book on ', galaxyLink(), ' or call ' + PHONE + '.']),
       back('Pick another time', pickTime),
     ], true);
@@ -1382,7 +1434,7 @@
       var e = r.error;
       if (e === 'possible_duplicate') return dupWarn(r, phone, first);
       // Doesn't say whether that cell or name is on file
-      if (e === 'no_client') return askWho('We couldn\'t book with those details. Please check the cell and first name from your last visit. First time with us? Book on our booking page or call ' + PHONE + '.');
+      if (e === 'no_client') { st.noClient = true; return askWho('We couldn\'t book with those details. Please check the cell and first name from your last visit. First time with us? Book on our booking page or call ' + PHONE + '.'); }
       if (e === 'human_check_failed') return askWho('The security check didn\'t go through. Please try again.');
       if (e === 'slot_unavailable' || e === 'slot_taken') { closeCard(); say('Sorry, ' + to12(st.time) + ' was just taken. Here is what\'s still open:'); return loadTimes(st.day); }
       if (e === 'service_unavailable') { closeCard(); say('That service can\'t be booked in the chat right now. Please choose another, or call ' + PHONE + '.'); st.services = null; return start(); }
@@ -1987,7 +2039,7 @@
       closeCard();
       say('No problem! Questions about an appointment? Call us at ' + PHONE + '. Anything else I can help with?');
     });
-    setCard([el('div', { cls: 'vb-row' }, [again, stop])]);
+    setCard([el('div', { cls: 'vb-row' }, [again, stop]), newClientButtons()]);
   }
 
   // ── how the chat reaches us ───────────────────────────────────────────
