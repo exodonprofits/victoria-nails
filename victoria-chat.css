@@ -356,3 +356,30 @@ html:not(.vcp-home) .vcp-launcher { bottom: 24px; }
 .vc-color-txt { display: flex; flex-direction: column; line-height: 1.15; }
 .vc-color-txt strong { font-size: 12px; font-weight: 600; color: #1a1a1a; }
 .vc-color-txt small { font-size: 10.5px; color: #8a7d74; }
+
+/* ═══ Light theme (Dec 2026): cream and blush in Victoria's colors, no black panel ═══ */
+.victoria-chat-panel {
+  background: #faf7f4;
+  border: 1px solid rgba(184,149,106,.28);
+  box-shadow: 0 24px 70px rgba(44,37,32,.18), 0 4px 18px rgba(44,37,32,.08);
+}
+.vcp-header {
+  background: linear-gradient(135deg, #f5ede4 0%, #edd9cd 100%);
+  border-bottom: 1px solid rgba(184,149,106,.22);
+}
+.vcp-name { color: #2c2520; }
+.vcp-status-text { color: #7a6e68; }
+.vcp-status-dot { border-color: #f5ede4; }
+.vcp-close { background: rgba(44,37,32,.07); color: #2c2520; }
+.vcp-close:hover { background: rgba(44,37,32,.14); }
+.vcp-prompts, .vcp-input-row, .vcp-note {
+  background: #f5ede4;
+}
+.vcp-prompts { border-top: 1px solid rgba(184,149,106,.22); }
+.vcp-prompt { border-color: rgba(184,149,106,.35); }
+.vcp-more { border-color: rgba(184,149,106,.6); color: #8a6d4c; }
+.vcp-more:hover { border-color: #b8956a; color: #2c2520; }
+.vcp-input { background: #fff; border-color: rgba(184,149,106,.35); }
+.vcp-note { color: #7a6e68; }
+.vc-tech-btn { background: #fff; color: #2c2520; border: 1px solid #b8956a; }
+.vc-tech-btn:hover { background: #b8956a; color: #fff; }

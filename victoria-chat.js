@@ -244,13 +244,9 @@
     isBusy = false;
     if (!data) {
       addVictoriaBubble("I'm having a little trouble right now — please try again, or call us at (847) 931-9359. We'd love to help! 💅");
-      const w = document.getElementById('vcpMessages');
-      if (w) {
-        const code = document.createElement('div');
-        code.style.cssText = 'margin:-4px 0 8px 48px;font-size:11px;color:#a89c94;';
-        code.textContent = 'code: ' + why;
-        w.appendChild(code); w.scrollTop = w.scrollHeight;
-      }
+      // The reason is for us, not the visitor: it goes to the browser console
+      // (DevTools) instead of showing "code: network" under the message.
+      console.warn('[victoria-chat] no reply:', why);
       return;
     }
     const reply = extractReply(data);
@@ -323,7 +319,7 @@
 
     // "Anyone" option first
     const anyBtn = document.createElement('button');
-    anyBtn.style.cssText = 'background:#d4a96a;color:#1a1a1a;border:none;border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;';
+    anyBtn.style.cssText = 'background:#b8956a;color:#fff;border:none;border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;';
     anyBtn.textContent = '✦ Anyone Available';
     anyBtn.onclick = () => fetchSlotsForTech(null, detectedService);
     container.appendChild(anyBtn);
@@ -331,11 +327,9 @@
     // Individual techs
     techs.forEach(tech => {
       const btn = document.createElement('button');
-      btn.style.cssText = 'background:#1a1a1a;color:#d4a96a;border:1px solid #d4a96a;border-radius:20px;padding:7px 16px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;';
+      btn.className = 'vc-tech-btn'; btn.style.cssText = 'border-radius:20px;padding:7px 16px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;';
       btn.textContent = tech.name;
-      btn.onmouseover = () => { btn.style.background='#d4a96a'; btn.style.color='#1a1a1a'; };
-      btn.onmouseout  = () => { btn.style.background='#1a1a1a'; btn.style.color='#d4a96a'; };
-      btn.onclick = () => fetchSlotsForTech(tech.id, detectedService, tech.name);
+                  btn.onclick = () => fetchSlotsForTech(tech.id, detectedService, tech.name);
       container.appendChild(btn);
     });
 
@@ -387,11 +381,9 @@
     container.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;padding:6px 12px 4px 48px;';
     slots.forEach(slot => {
       const btn = document.createElement('button');
-      btn.style.cssText = 'background:#1a1a1a;color:#d4a96a;border:1px solid #d4a96a;border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;';
+      btn.className = 'vc-tech-btn'; btn.style.cssText = 'border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;';
       btn.textContent = slot.label + ' · ' + slot.tech_name;
-      btn.onmouseover = () => { btn.style.background='#d4a96a'; btn.style.color='#1a1a1a'; };
-      btn.onmouseout  = () => { btn.style.background='#1a1a1a'; btn.style.color='#d4a96a'; };
-      btn.onclick = () => showBookingForm(slot, preselectedService || detectServiceFromHistory());
+                  btn.onclick = () => showBookingForm(slot, preselectedService || detectServiceFromHistory());
       container.appendChild(btn);
     });
     wrap.appendChild(container);
@@ -426,11 +418,11 @@
           style="background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;outline:none;width:100%;box-sizing:border-box;">
         <div style="display:flex;gap:8px;margin-top:4px;">
           <button id="vc-confirm-btn"
-            style="flex:1;background:#d4a96a;color:#1a1a1a;border:none;border-radius:20px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">
+            style="flex:1;background:#b8956a;color:#fff;border:none;border-radius:20px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">
             ✅ Confirm Booking
           </button>
           <button id="vc-cancel-btn"
-            style="background:#1a1a1a;color:#888;border:1px solid #444;border-radius:20px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:inherit;">
+            style="background:#fff;color:#7a6e68;border:1px solid rgba(184,149,106,.45);border-radius:20px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:inherit;">
             Cancel
           </button>
         </div>
