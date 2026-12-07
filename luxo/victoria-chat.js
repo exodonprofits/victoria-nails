@@ -229,23 +229,23 @@
   // ── DEMO: Luxo facts, answered on the page (no ASSISTANT_KEY yet) ──
   const C = window._vcpCfg;
   const DEMO_FACTS = [
-    [/\b(hour|open|close|closing|today|sunday|saturday|weekend)\b/i,
+    [/\b(hours?|open|opens|close[sd]?|closing|today|tonight|tomorrow|sunday|monday|saturday|weekends?|what time)\b/i,
       () => 'We\'re open Monday–Saturday 9 AM–8 PM and Sunday 9 AM–7 PM. Walk-ins are welcome when a tech is free; booking ahead guarantees your time.'],
     [/\b(where|address|located|location|parking|park|direction)/i,
       () => 'We\'re at 1300 N Ashland Ave, Suite 119, in the Wicker Park Commons shopping center — free parking right in the lot.'],
     [/gel.?x/i, () => 'Gel-X with gel polish is $87, and a Gel-X infill is $72. Both include a 7-day touch-up guarantee.'],
     [/\bacrylic/i, () => 'An acrylic set with gel polish is $75; an acrylic infill with gel polish is $65.'],
     [/\b(head spa|scalp)/i, () => 'Our Head Spa is $100 for the full hour, or $50 for the 30-minute express.'],
-    [/\b(lash|lashes|eyelash)/i, () => 'A classic lash full set is $110 (fill $70). Hybrid is $120 and volume $130.'],
+    [/\b(lash|lashes|eyelash|eyelashes)/i, () => 'A classic lash full set is $110 (fill $70). Hybrid is $120 and volume $130.'],
     [/\b(pedi|pedicure|feet|toe)/i, () => 'Pedicures start with the Lemon Quench Pedi at $39. The Luxo Gold CBD Pedicure is $92, and The Indulgent CBD Treatment is $125.'],
-    [/\b(mani|manicure|gel|polish|nails?)\b/i, () => 'An Express Manicure is $33 and a Gel Manicure with cuticle clean is $45. The full menu is on our Services page.'],
-    [/\b(price|prices|cost|how much|menu|services?)\b/i, () => 'A few favorites: Express Manicure $33, Gel Manicure $45, Lemon Quench Pedi $39, Gel-X $87, acrylic with gel polish $75, Head Spa $100. Everything else is on the Services page.'],
     [/\b(job|jobs|career|careers|hiring|apply|work (here|for you))\b/i, () => 'We\'re hiring nail techs, estheticians, lash artists and front desk staff. You can apply on our Careers page: careers.html'],
     [/\b(tip|tips|tipping|venmo|cash ?app|zelle|paypal)\b/i, () => 'You can tip your tech by Venmo, Cash App, PayPal or Zelle on our tip page: tip.html'],
     [/\b(party|parties|event|events|bridal|bachelorette|birthday|group|corporate)\b/i, () => 'Yes! Our VIP room is made for group parties — bridal showers, birthdays, bachelorettes and team events. Tell us your date on the events page: events.html'],
-    [/\b(member|membership|vip)\b/i, () => 'The Luxo VIP Membership is $119 for 6 months or $226 for a year, with priority booking and member discounts. Details: membership.html'],
-    [/\b(promo|promotion|special|deal|discount|offer)\b/i, () => 'New clients get 10% off any service when they sign up for our text list, and groups of 5 get 15% off in the VIP room.'],
+    [/\b(members?|memberships?|vip)\b/i, () => 'The Luxo VIP Membership is $119 for 6 months or $226 for a year, with priority booking and member discounts. Details: membership.html'],
+    [/\b(promos?|promotions?|specials?|deals?|discounts?|offers?|coupons?)\b/i, () => 'New clients get 10% off any service when they sign up on our website, and groups of 5 get 15% off in the VIP room.'],
     [/\b(phone|call|number|contact)\b/i, () => 'Call us at ' + C.phone + ' — we\'re happy to help.'],
+    [/\b(mani|manicure|gel|polish|nails?)\b/i, () => 'An Express Manicure is $33 and a Gel Manicure with cuticle clean is $45. The full menu is on our Services page.'],
+    [/\b(price|prices|pricing|cost|costs|how much|menu|services?)\b/i, () => 'A few favorites: Express Manicure $33, Gel Manicure $45, Lemon Quench Pedi $39, Gel-X $87, acrylic with gel polish $75, Head Spa $100. Everything else is on the Services page.'],
   ];
   const BOOK_RE = /\b(book|booking|appointment|appt|schedule|reserve|availability|available|opening)\b/i;
   function demoReply(msg) {
