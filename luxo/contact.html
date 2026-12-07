@@ -274,7 +274,14 @@
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
     .cf-check{min-height:65px;margin:4px 0 12px;}
     .form-error{color:#b3261e;font-size:.85rem;margin:0 0 12px;}
-  </style>
+  
+  /* Luxo: keep the header inside a phone screen */
+  @media (max-width:480px){
+    #site-header .brand-text{display:none;}
+    #site-header .nav-cta{gap:8px;}
+    #site-header .nav-cta .btn{padding-left:16px;padding-right:16px;}
+  }
+</style>
   <script src="luxo-config.js"></script>
 </head>
 

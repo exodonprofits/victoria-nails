@@ -225,7 +225,14 @@
     @media(max-width:500px){.lightbox-arrow{display:none;}}
     @media(max-width:400px){.gallery-masonry{columns:1;}}
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
-  </style>
+  
+  /* Luxo: keep the header inside a phone screen */
+  @media (max-width:480px){
+    #site-header .brand-text{display:none;}
+    #site-header .nav-cta{gap:8px;}
+    #site-header .nav-cta .btn{padding-left:16px;padding-right:16px;}
+  }
+</style>
   <script src="luxo-config.js"></script>
 </head>
 

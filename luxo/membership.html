@@ -226,13 +226,20 @@
     @media(min-width:700px){.plan-grid{grid-template-columns:1fr 1fr;}}
     .plan-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;text-align:center;box-shadow:var(--shadow-soft);}
     .plan-card.featured{border-color:var(--gold);box-shadow:var(--shadow-gold);}
-    .plan-badge{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--teal);color:#fff;border-radius:999px;padding:4px 12px;margin-bottom:10px;}
+    .plan-badge{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--teal,#17677e);color:#fff;border-radius:999px;padding:4px 12px;margin-bottom:10px;}
     .plan-price{font-family:'Cormorant Garamond',serif;font-size:3.2rem;color:var(--charcoal);line-height:1;margin:10px 0 4px;}
     .plan-term{color:var(--warm-gray);margin-bottom:20px;}
     .perk-list{list-style:none;padding:0;margin:0 auto;max-width:520px;text-align:left;}
     .perk-list li{padding:12px 0 12px 30px;border-bottom:1px solid var(--border-soft);position:relative;}
     .perk-list li::before{content:'✦';position:absolute;left:4px;color:var(--gold);}
-  </style>
+  
+  /* Luxo: keep the header inside a phone screen */
+  @media (max-width:480px){
+    #site-header .brand-text{display:none;}
+    #site-header .nav-cta{gap:8px;}
+    #site-header .nav-cta .btn{padding-left:16px;padding-right:16px;}
+  }
+</style>
   <script src="luxo-config.js"></script>
 </head>
 

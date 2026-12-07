@@ -560,8 +560,8 @@
       const isPhone = window.matchMedia ? window.matchMedia('(max-width: 700px)').matches : window.innerWidth <= 700;
       if (!isPhone) setTimeout(() => {
         if (panel.classList.contains('vcp-open')) return;
-        if (noAutoOpen) showTeaser();
-        else openChat(true);
+        // Luxo: never cover the page by itself; a small teaser invites the visitor.
+        showTeaser();
       }, 1200);
     }
     // Close on Escape

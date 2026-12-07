@@ -342,7 +342,14 @@
     .luxo-photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(14,58,70,.78);color:#fff;font-size:.8rem;padding:6px 12px;border-radius:999px;}
     .luxo-photo-wide{grid-column:1/-1;aspect-ratio:16/7;}
     @media(min-width:900px){.luxo-photo-grid{grid-template-columns:repeat(4,1fr);}.luxo-photo-wide{grid-column:1/3;grid-row:1/3;aspect-ratio:auto;}}
-  </style>
+  
+  /* Luxo: keep the header inside a phone screen */
+  @media (max-width:480px){
+    #site-header .brand-text{display:none;}
+    #site-header .nav-cta{gap:8px;}
+    #site-header .nav-cta .btn{padding-left:16px;padding-right:16px;}
+  }
+</style>
   <script src="luxo-config.js"></script>
 </head>
 
