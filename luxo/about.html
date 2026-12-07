@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta content="Meet the talented team at Luxo Nail Spa in Wicker Park, Chicago. Skilled nail technicians dedicated to exceptional service." name="description"/>
-  <title>About Us | Luxo Nail Spa</title>
+  <meta content="About Luxo Nail Spa in Wicker Park, Chicago: vegan, cruelty-free BIAB and Voesh products, our own LUXO PURE BEAUTY oil, and a team devoted to clean, unhurried nail care." name="description"/>
+  <title>About Us | Luxo Nail Spa – Wicker Park, Chicago</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +87,7 @@
       overflow:hidden;
       background:
         linear-gradient(135deg, rgba(14,58,70,.78) 0%, rgba(44,37,32,.58) 50%, rgba(195,154,69,.15) 100%),
-        url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=2200&q=80') center/cover no-repeat;
+        url('images/salon/salon1.webp') center/cover no-repeat;
     }
     .page-hero::after{
       content:'';position:absolute;inset:0;
@@ -112,7 +112,7 @@
     .page-hero-photo{
       border-radius:var(--radius-lg);
       aspect-ratio:4/3;
-      background:url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      background:url('images/salon/ab1.webp') center/cover no-repeat;
       box-shadow:0 24px 60px rgba(0,0,0,.3);
       border:1px solid rgba(255,255,255,.12);
       animation:heroFadeUp .9s .3s ease-out both;
@@ -334,6 +334,14 @@
       .brand-name{font-size:1.1rem;}
       .brand-tagline{display:none;}
     }
+  
+    /* Luxo salon photo grid */
+    .luxo-photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+    .luxo-photo{margin:0;position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-soft);aspect-ratio:4/3;background:var(--ivory);}
+    .luxo-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+    .luxo-photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(14,58,70,.78);color:#fff;font-size:.8rem;padding:6px 12px;border-radius:999px;}
+    .luxo-photo-wide{grid-column:1/-1;aspect-ratio:16/7;}
+    @media(min-width:900px){.luxo-photo-grid{grid-template-columns:repeat(4,1fr);}.luxo-photo-wide{grid-column:1/3;grid-row:1/3;aspect-ratio:auto;}}
   </style>
   <script src="luxo-config.js"></script>
 </head>
@@ -399,24 +407,24 @@
       <div class="page-hero-inner">
         <div class="page-hero-content">
           <div class="eyebrow">About Us</div>
-          <h1>The Faces Behind Every Perfect Finish</h1>
-          <p class="lead">Meet the talented team at Luxo Nail Spa — skilled technicians who bring creativity, precision, and genuine warmth to every single visit.</p>
+          <h1>The Luxury of Time You Deserve</h1>
+          <p class="lead">An inviting space in Wicker Park, plant-based products we chose with care, and a team that makes every visit an unhurried escape.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Now</a>
-            <a class="btn btn-white" href="#team">Meet the Team</a>
+            <a class="btn btn-white" href="#team">See the Salon</a>
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <span class="hero-stat-num">16</span>
-              <span class="hero-stat-label">Technicians</span>
+              <span class="hero-stat-num">100%</span>
+              <span class="hero-stat-label">Vegan Products</span>
             </div>
             <div class="hero-stat">
-              <span class="hero-stat-num">10+</span>
-              <span class="hero-stat-label">Years Experience</span>
+              <span class="hero-stat-num">VIP</span>
+              <span class="hero-stat-label">Group Room</span>
             </div>
             <div class="hero-stat">
-              <span class="hero-stat-num">5★</span>
-              <span class="hero-stat-label">Rated Salon</span>
+              <span class="hero-stat-num">Free</span>
+              <span class="hero-stat-label">Parking</span>
             </div>
           </div>
         </div>
@@ -433,17 +441,18 @@
         <div class="about-split">
           <div class="about-image-wrap reveal">
             <img class="about-main-img"
-              src="https://images.unsplash.com/photo-1519415943484-c2f11b5e3f4a?auto=format&fit=crop&w=900&q=80"
-              alt="Luxo Nail Spa salon interior"/>
+              src="images/salon/salon2.webp"
+              alt="Pedicure chairs and manicure stations at Luxo Nail Spa"/>
             <img class="about-accent-img"
-              src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80"
-              alt="Nail work close-up"/>
+              src="images/gallery/1.webp"
+              alt="A finished nail set by Luxo Nail Spa"/>
           </div>
           <div class="about-text reveal" style="transition-delay:.1s">
             <div class="section-label">Our Story</div>
-            <h2>Beauty Crafted With Intention</h2>
-            <p>At Luxo Nail Spa, we believe every visit should feel like a personal retreat. With over a decade of experience serving the Wicker Park community, our team has built a reputation for impeccable nail care, warmth, and professionalism.</p>
-            <p>From a classic manicure to a bold set of enhancements, every service is performed with genuine care and attention to detail. We take pride in a clean, welcoming environment where you always feel at home.</p>
+            <h2>Luxury That Cares for You</h2>
+            <p>At Luxo Nail Spa, we give you the time you deserve. Settle into a comfortable chair in an inviting space while our team takes care of every detail, and answers any question along the way.</p>
+            <p>We chose every product with your health in mind. Our manicures use BIAB by The GelBottle and our pedicures use Voesh New York: both 100% vegan, PETA approved, dermatologist tested and mineral-oil free.</p>
+            <p>And our own LUXO PURE BEAUTY oil blends Moroccan oil, hemp extract, aloe vera and botanical extracts, with no mineral oil.</p>
             <div class="about-values">
               <div class="about-value">
                 <div class="about-value-icon">✦</div>
@@ -453,12 +462,12 @@
               <div class="about-value">
                 <div class="about-value-icon">🌿</div>
                 <div class="about-value-title">Hygiene</div>
-                <div class="about-value-desc">Sterilized tools and clean station, every time.</div>
+                <div class="about-value-desc">Clean tools and a sanitary station, every time.</div>
               </div>
               <div class="about-value">
-                <div class="about-value-icon">💛</div>
-                <div class="about-value-title">Warmth</div>
-                <div class="about-value-desc">A team that greets you like family.</div>
+                <div class="about-value-icon">🌱</div>
+                <div class="about-value-title">Clean Products</div>
+                <div class="about-value-desc">Vegan, cruelty-free, mineral-oil free.</div>
               </div>
               <div class="about-value">
                 <div class="about-value-icon">🎨</div>
@@ -475,339 +484,22 @@
     <section id="team">
       <div class="container">
         <div class="section-title reveal">
-          <div class="section-label">Our People</div>
-          <h2>Meet Our Team</h2>
+          <div class="section-label">Our Salon</div>
+          <h2>Step Inside Luxo</h2>
           <div class="divider"></div>
-          <p>Each of our technicians brings unique skill and personality. Tap the phone icon to copy their number, or visit their Venmo to leave a tip.</p>
+          <p>Bright manicure stations, spa pedicure chairs, a private VIP room for groups, and a team that has been part of Wicker Park since our grand opening.</p>
         </div>
-
-        <div class="team-grid">
-
-          <!-- Annie -->
-          <article class="team-card reveal" style="transition-delay:.05s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_ebf1db0143a34d609d8223aba3be33ac~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Annie"/>
-              <div class="team-card-name-overlay">Annie</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Anh Le</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('331-276-1188')" title="Copy phone number">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/anh-le-477" target="_blank" rel="noopener noreferrer" title="Tip on Venmo">
-                  <svg viewBox="0 0 24 24"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Christina -->
-          <article class="team-card reveal" style="transition-delay:.08s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_adff17995e6046c0b88faa78f47cc809~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Christina"/>
-              <div class="team-card-name-overlay">Christina</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Christina Gessert</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('815-540-2899')" title="Copy phone number">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/cgessert" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Crystal -->
-          <article class="team-card reveal" style="transition-delay:.11s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_abc74a10b78d4e40bfadde3420e95194~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Crystal"/>
-              <div class="team-card-name-overlay">Crystal</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Thu Trieu</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-208-2117')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/danh-trieu-2" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Dan -->
-          <article class="team-card reveal" style="transition-delay:.14s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_5f5a6c24c3a04eb893c47dd6dcaa3fdd~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Dan"/>
-              <div class="team-card-name-overlay">Dan</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Danh Trieu</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-208-1041')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/danh-trieu-2" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Jenny -->
-          <article class="team-card reveal" style="transition-delay:.05s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_2569b43c43114d249f4c4ab871f9a4b0~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Jenny"/>
-              <div class="team-card-name-overlay">Jenny</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Jenny Nguyen</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-987-9821')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/jnguyen0312" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Jimmy -->
-          <article class="team-card reveal" style="transition-delay:.08s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_5791b86a25954b8db59b68eb9aaace85~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Jimmy"/>
-              <div class="team-card-name-overlay">Jimmy</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Jimmy Tran</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-429-8717')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/jtran112675" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Julie -->
-          <article class="team-card reveal" style="transition-delay:.11s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_32b3b0c8c53e49e98288c99be49c47bd~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Julie"/>
-              <div class="team-card-name-overlay">Julie</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Phung Pham</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('630-818-7830')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/phung-pham-24" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Karla -->
-          <article class="team-card reveal" style="transition-delay:.14s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_8c04bf319c7847059c697b20fa6984a5~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Karla"/>
-              <div class="team-card-name-overlay">Karla</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Chanthala Bouyang</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('331-588-8887')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <span style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:8px;font-size:.75rem;color:var(--warm-gray);background:var(--ivory);border:1px solid var(--border-soft);">No Venmo</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Kathy -->
-          <article class="team-card reveal" style="transition-delay:.05s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_475de93809f14fe09014120a3fc89eb7~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Kathy"/>
-              <div class="team-card-name-overlay">Kathy</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Layla Le</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('773-787-7015')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/kathyle1977" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Kelly -->
-          <article class="team-card reveal" style="transition-delay:.08s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_f910c2d131bf45e1932f4e8f8ae58eb4~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Kelly"/>
-              <div class="team-card-name-overlay">Kelly</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Mai Truong</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-312-7764')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/thuongvy" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Many -->
-          <article class="team-card reveal" style="transition-delay:.11s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_fd3cec05c5a64d0387d4c06fbb4b4c80~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Many"/>
-              <div class="team-card-name-overlay">Many</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Many</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('224-410-2669')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <span style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:8px;font-size:.75rem;color:var(--warm-gray);background:var(--ivory);border:1px solid var(--border-soft);">No Venmo</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Mina -->
-          <article class="team-card reveal" style="transition-delay:.14s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_eb05d8fac0c5444db918825c53f3bd5b~mv2.png/v1/fill/w_400,h_480,al_c,q_85,enc_avif,quality_auto/IMG_2698_edited.png" alt="Mina"/>
-              <div class="team-card-name-overlay">Mina</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Khanh Tran</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('224-600-3475')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/khanh-tran-257" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Pearl -->
-          <article class="team-card reveal" style="transition-delay:.05s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_fd3cec05c5a64d0387d4c06fbb4b4c80~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Pearl"/>
-              <div class="team-card-name-overlay">Pearl</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Panomvanh Chanthalusy</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('224-622-6584')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <span style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:8px;font-size:.75rem;color:var(--warm-gray);background:var(--ivory);border:1px solid var(--border-soft);">No Venmo</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Sea -->
-          <article class="team-card reveal" style="transition-delay:.08s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_5ed9434317cc46c1af696094e15cfce1~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Sea"/>
-              <div class="team-card-name-overlay">Sea</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Jessica Nguyen</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('657-259-8084')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <span style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:8px;font-size:.75rem;color:var(--warm-gray);background:var(--ivory);border:1px solid var(--border-soft);">No Venmo</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Tim -->
-          <article class="team-card reveal" style="transition-delay:.11s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_20347522df2249eab531ac44b7cf8ae2~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Tim"/>
-              <div class="team-card-name-overlay">Tim</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Toan Ho</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('630-881-4278')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/tho5219" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Vivivan -->
-          <article class="team-card reveal" style="transition-delay:.14s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_e0476ef7544d4547b1240f97069330d8~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Vivivan"/>
-              <div class="team-card-name-overlay">Vivivan</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Tuyen Pham</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('707-941-1276')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/tuyen-pham-55" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
-              </div>
-            </div>
-          </article>
-
-        </div><!-- end team-grid -->
+        <div class="luxo-photo-grid">
+          <figure class="luxo-photo luxo-photo-wide reveal"><img src="images/team/team2.webp" alt="The Luxo Nail Spa team at the salon's grand opening" loading="lazy"/><figcaption>Our grand opening in Wicker Park Commons</figcaption></figure>
+          <figure class="luxo-photo reveal"><img src="images/salon/ab1.webp" alt="Luxo Nail Spa front desk and logo wall" loading="lazy"/><figcaption>Front desk</figcaption></figure>
+          <figure class="luxo-photo reveal"><img src="images/salon/salon1.webp" alt="Manicure stations at Luxo Nail Spa" loading="lazy"/><figcaption>Manicure stations</figcaption></figure>
+          <figure class="luxo-photo reveal"><img src="images/team/team1.webp" alt="Luxo technicians at work with guests" loading="lazy"/><figcaption>Our team at work</figcaption></figure>
+          <figure class="luxo-photo reveal"><img src="images/salon/ab2.webp" alt="Guests being pampered at Luxo Nail Spa" loading="lazy"/><figcaption>Unhurried service</figcaption></figure>
+        </div>
+        <div style="text-align:center;margin-top:32px;" class="reveal">
+          <a class="btn btn-primary" href="events.html">Host an Event in Our VIP Room</a>
+          <a class="btn btn-ghost" href="careers.html">Join Our Team</a>
+        </div>
       </div>
     </section>
 
@@ -853,16 +545,12 @@
                 <strong>Hours</strong>
                 <div class="hours-table">
                   <div class="hours-row">
-                    <span class="hours-day">Mon – Fri</span>
-                    <span class="hours-time">10am – 8pm</span>
-                  </div>
-                  <div class="hours-row">
-                    <span class="hours-day">Saturday</span>
-                    <span class="hours-time">9am – 6pm</span>
+                    <span class="hours-day">Mon – Sat</span>
+                    <span class="hours-time">9am – 8pm</span>
                   </div>
                   <div class="hours-row">
                     <span class="hours-day">Sunday</span>
-                    <span class="hours-time">11am – 4pm</span>
+                    <span class="hours-time">9am – 7pm</span>
                   </div>
                 </div>
               </div>
@@ -943,7 +631,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2025 by Luxo Nail Spa. All rights reserved.</span>
+        <span>© 2026 Luxo Nail Spa – Wicker Park · Chicago</span>
         <span>1300 N Ashland Ave, Suite 119, Chicago, IL</span>
       </div>
     </div>
@@ -1044,7 +732,7 @@
       btn.textContent = 'Send Message'; btn.disabled = false;
       const ok = document.getElementById('formSuccess');
       if (r && r.ok) {
-        ok.textContent = '✦ ' + window.vnContact.thanks(name.split(' ')[0], r, 'email');
+        ok.textContent = '✦ ' + window.vnContact.thanks(name.split(' ')[0], r, 'email') + (r.demo ? ' (demo — not sent)' : '');
         ok.style.display = 'block';
         ['contact-name', 'contact-email', 'contact-subject', 'contact-msg'].forEach(id => { document.getElementById(id).value = ''; });
         btn.style.display = 'none';
@@ -1054,7 +742,7 @@
       aboutError(window.vnContact.problem(r && r.error));
     }
   </script>
-  <!-- Victoria chat bubble (same chat as the home page) -->
+  <!-- Website chat (same chat as the home page) -->
   <script src="victoria-chat.js" data-auto-open="no"></script>
 </body>
 </html>

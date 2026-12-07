@@ -9,10 +9,18 @@
     if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace('https://' + location.host + location.pathname + location.search + location.hash);
   </script>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta content="Luxo Nail Spa — luxury nail care in Wicker Park, Chicago. Talk to Victoria, our AI receptionist, book online, or visit us today." name="description"/>
-  <meta name="theme-color" content="#e8cfc3"/>
-  <title>Luxo Nail Spa | Luxury Nail Care</title>
+  <meta content="Luxo Nail Spa in Wicker Park, Chicago: non-toxic gel, Gel-X, BIAB builder gel, spa pedicures, lashes and head spa. Book online or chat with Lux." name="description"/>
+  <meta name="theme-color" content="#17677e"/>
+  <title>Luxo Nail Spa | Nail Salon in Wicker Park, Chicago</title>
 
+<link rel="canonical" href="https://luxonailspa1.com/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Luxo Nail Spa"/>
+  <meta property="og:title" content="Luxo Nail Spa | Nail Salon in Wicker Park, Chicago"/>
+  <meta property="og:description" content="Non-toxic nail care, spa pedicures, lashes and head spa at 1300 N Ashland Ave, Wicker Park."/>
+  <meta property="og:url" content="https://luxonailspa1.com/"/>
+  <meta property="og:image" content="https://luxonailspa1.com/images/salon/salon1.webp"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NailSalon","name":"Luxo Nail Spa – Wicker Park","url":"https://luxonailspa1.com/","image":"https://luxonailspa1.com/images/salon/salon1.webp","telephone":"+1-773-697-3198","email":"luxonailspawickerpark@gmail.com","address":{"@type":"PostalAddress","streetAddress":"1300 N Ashland Ave, Suite 119","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60622","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"19:00"}],"sameAs":["https://www.instagram.com/luxonailspa.wickerpark/","https://www.facebook.com/profile.php?id=100087173482226","https://yelp.com/biz/jMs2DNfHpnLjLMsB_kJUAA"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
@@ -22,18 +30,18 @@
      DESIGN TOKENS
   ═══════════════════════════════════════ */
   :root {
-    --blush:      #f0e0d6;
-    --blush-mid:  #ead5c8;
-    --blush-deep: #e8cfc3;
-    --cream:      #faf7f4;
-    --ivory:      #f5f0eb;
-    --petal:      #fdf6f2;
+    --blush:      #dcecee;
+    --blush-mid:  #cfe4e7;
+    --blush-deep: #b9d8dd;
+    --cream:      #fbf9f4;
+    --ivory:      #eef3f2;
+    --petal:      #f5f9f8;
     --gold:       #c39a45;
     --gold-lt:    #dcc07f;
-    --gold-pale:  #f5ede4;
+    --gold-pale:  #f6efdf;
     --charcoal:   #0e3a46;
     --ink:        #1d3a42;
-    --muted:      #8a7a72;
+    --muted:      #5b7176;
     --border:     rgba(195,154,69,.15);
     --border-s:   rgba(195,154,69,.08);
     --sh-s:  0 4px 24px rgba(195,154,69,.10);
@@ -84,7 +92,7 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px;}
   .brand{display:flex;align-items:center;gap:14px;padding:6px 10px;border-radius:var(--r);transition:background var(--ease);}
   .brand:hover{background:rgba(195,154,69,.07);}
-  .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:0 8px 32px rgba(195,154,69,.22);background:var(--ivory);}
+  .brand-logo{width:auto;height:46px;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:transparent;}
   .brand-text{display:flex;flex-direction:column;gap:1px;}
   .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
   .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
@@ -116,7 +124,7 @@
   @keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
 
   /* ═══════════════════════════════════════
-     ★ VICTORIA RECEPTIONIST HERO ★
+     ★ HERO ★
      Full-width, cream/blush, AI-first
   ═══════════════════════════════════════ */
   .receptionist-hero {
@@ -153,7 +161,7 @@
     padding: clamp(80px,10vw,120px) 0 clamp(80px,8vw,100px);
   }
 
-  /* Left: Victoria intro */
+  /* Left: intro */
 
 
 
@@ -297,7 +305,7 @@
   .gift-section { background: var(--gold-pale); padding: clamp(60px,8vw,100px) 0; position: relative; overflow: hidden; }
   .gift-section::before { content: ''; position: absolute; bottom:-80px; left:-60px; width:360px; height:360px; background: radial-gradient(circle, rgba(195,154,69,.2) 0%, transparent 65%); pointer-events: none; }
   .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-  .gift-card { background: linear-gradient(135deg,var(--charcoal) 0%,#2c2218 100%); border-radius: var(--rx); padding: 36px; box-shadow: var(--sh-l); color: #fff; position: relative; overflow: hidden; }
+  .gift-card { background: linear-gradient(135deg,var(--charcoal) 0%,#17677e 100%); border-radius: var(--rx); padding: 36px; box-shadow: var(--sh-l); color: #fff; position: relative; overflow: hidden; }
   .gift-card::before { content: ''; position: absolute; top:-50px; right:-50px; width:200px; height:200px; background: radial-gradient(circle, rgba(195,154,69,.28) 0%, transparent 70%); }
   .gc-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; position: relative; z-index: 1; }
   .gc-amount { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; margin: 18px 0 6px; position: relative; z-index: 1; }
@@ -351,7 +359,7 @@
   .book-float { position: fixed; bottom: 24px; right: 24px; z-index: 9998; background: var(--gold); color: #fff; padding: 12px 20px; border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; border: none; display: none; box-shadow: 0 8px 28px rgba(195,154,69,.4); transition: background .2s, transform .2s, box-shadow .2s; }
   .book-float:hover { background: #a07d55; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(195,154,69,.5); }
 
-  /* Hide SalonGenie floating widget — Victoria's embedded chat handles everything */
+  /* Hide SalonGenie floating widget — the site chat handles everything */
   #sg-widget-root,
   #sg-widget-root * { display:none !important; visibility:hidden !important; pointer-events:none !important; }
   .book-float { position:fixed !important; bottom:28px !important; right:24px !important; z-index:9998 !important; }
@@ -368,7 +376,7 @@
     .topbar .inner { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 8px 0; }
     .topbar-dot { display: inline; }
     .nav { height: 62px; }
-    .brand-logo { width: 38px; height: 38px; }
+    .brand-logo{width:auto;height:38px;}
     .brand-name { font-size: 1.1rem; }
     .brand-tagline { display: none; }
     /* Receptionist hero */
@@ -405,6 +413,38 @@
   }
   @media(min-width:621px) { .book-float { display: inline-flex; align-items: center; gap: 7px; } }
   @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+  /* ═══ Luxo additions ═══ */
+  .hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .offer-band{background:var(--charcoal);color:#fff;padding:18px 0;}
+  .offer-band .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .offer-band p{color:#fff;margin:0;font-size:1rem;letter-spacing:.01em;}
+  .offer-band strong{color:var(--gold-lt);font-weight:500;}
+  .why-section{padding:clamp(56px,8vw,96px) 0;background:var(--petal);}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;}
+  .why-img{border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh-m);aspect-ratio:4/3;}
+  .why-img img{height:100%;object-fit:cover;}
+  .why-list{display:grid;gap:16px;margin-top:22px;}
+  .why-item{display:flex;gap:14px;align-items:flex-start;}
+  .why-item .dot{flex:0 0 34px;height:34px;border-radius:50%;background:var(--blush);color:var(--charcoal);display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+  .why-item h4{font-size:1.2rem;margin-bottom:2px;}
+  .why-item p{font-size:.92rem;margin:0;}
+  .more-section{padding:clamp(56px,8vw,96px) 0;}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;}
+  .more-card{background:#fff;border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh-s);display:flex;flex-direction:column;}
+  .more-card .mc-img{aspect-ratio:16/10;overflow:hidden;}
+  .more-card .mc-img img{height:100%;object-fit:cover;}
+  .more-card .mc-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .more-card .mc-price{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--charcoal);}
+  .more-card .btn{width:fit-content;margin-top:auto;}
+  .faq-section{padding:clamp(56px,8vw,96px) 0;background:var(--ivory);}
+  .faq-list{max-width:760px;margin:26px auto 0;display:grid;gap:10px;}
+  .faq-list details{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;}
+  .faq-list summary{cursor:pointer;font-weight:500;color:var(--charcoal);list-style:none;display:flex;justify-content:space-between;gap:12px;}
+  .faq-list summary::after{content:'+';color:var(--gold);font-size:1.2rem;line-height:1;}
+  .faq-list details[open] summary::after{content:'–';}
+  .faq-list details p{margin-top:10px;font-size:.94rem;}
+  @media(max-width:820px){.why-grid{grid-template-columns:1fr;}.more-grid{grid-template-columns:1fr;}}
   </style>
   <link rel="icon" href="images/logo.webp" type="image/png"/>
   <link rel="apple-touch-icon" href="images/logo.webp"/>
@@ -417,7 +457,7 @@
   <!-- Topbar -->
   <div class="topbar">
     <div class="container inner">
-      <div>✦ Walk-ins welcome<span class="topbar-dot">·</span>Same-day appointments available</div>
+      <div>✦ New clients: 10% off any service<span class="topbar-dot">·</span>Open 7 days</div>
       <div>
         <a href="tel:+17736973198">(773) 697-3198</a>
         <span class="topbar-dot">·</span>
@@ -445,9 +485,6 @@
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-cta">
-        <!-- Gift Cards hidden for now
-        <a class="btn btn-ghost btn-sm" href="https://giftcardv2.azurewebsites.net/victoria349" rel="noopener" target="_blank">Gift Cards</a>
-        -->
         <a class="btn btn-primary btn-sm" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Now</a>
         <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open navigation" class="hamburger" id="menuBtn" type="button">
           <span></span><span></span><span></span>
@@ -475,31 +512,29 @@
     <!-- Marquee -->
     <div class="marquee-strip" aria-hidden="true">
       <div class="marquee-track">
-        <span>Manicure</span><span>Pedicure</span><span>Gel Nails</span><span>Nail Art</span><span>Waxing</span><span>Dip Powder</span><span>French Manicure</span><span>Spa Pedicure</span><span>Acrylic Nails</span><span>Brow Wax</span><span>Chrome Nails</span><span>Cat Eye</span>
-        <span>Manicure</span><span>Pedicure</span><span>Gel Nails</span><span>Nail Art</span><span>Waxing</span><span>Dip Powder</span><span>French Manicure</span><span>Spa Pedicure</span><span>Acrylic Nails</span><span>Brow Wax</span><span>Chrome Nails</span><span>Cat Eye</span>
+        <span>Gel Manicure</span><span>Spa Pedicure</span><span>Gel-X</span><span>BIAB Builder Gel</span><span>Nail Art</span><span>CBD Pedicure</span><span>Lash Extensions</span><span>Head Spa</span><span>Wax &amp; Tint</span><span>Dip Powder</span><span>Ombre</span><span>Cat Eye</span>
+        <span>Gel Manicure</span><span>Spa Pedicure</span><span>Gel-X</span><span>BIAB Builder Gel</span><span>Nail Art</span><span>CBD Pedicure</span><span>Lash Extensions</span><span>Head Spa</span><span>Wax &amp; Tint</span><span>Dip Powder</span><span>Ombre</span><span>Cat Eye</span>
       </div>
     </div>
 
-    <!-- ══════════════════════════════════════════════
-         ★  VICTORIA AI RECEPTIONIST HERO  ★
-    ══════════════════════════════════════════════ -->
-    <section class="receptionist-hero" aria-label="AI Receptionist">
-
-      <!-- Slideshow background -->
+    <!-- HERO -->
+    <section class="receptionist-hero" aria-label="Luxo Nail Spa">
       <div class="hero-slides" aria-hidden="true">
-        <div class="hero-slide active" style="background-image:url('images/627189785_18192958141342389_1506933766013420966_n.jpg')"></div>
-        <div class="hero-slide"        style="background-image:url('images/622741997_18038123933721288_9135156174576298987_n.jpg')"></div>
-        <div class="hero-slide"        style="background-image:url('images/622760995_18110262514638030_4182652389593374442_n.jpg')"></div>
-        <div class="hero-slide"        style="background-image:url('images/494742323_18352891606144778_1100083571970231908_n.jpg')"></div>
+        <div class="hero-slide active" style="background-image:url('images/salon/salon1.webp')"></div>
+        <div class="hero-slide"        style="background-image:url('images/gallery/9.webp')"></div>
+        <div class="hero-slide"        style="background-image:url('images/salon/ab1.webp')"></div>
+        <div class="hero-slide"        style="background-image:url('images/services/9.webp')"></div>
       </div>
       <div class="hero-overlay"></div>
-
-      <!-- Bottom: tagline + dots -->
       <div class="hero-bottom">
         <div class="hero-bottom-inner">
           <div class="hero-tagline">
-            <h2>Where Elegance<br><em style="font-style:italic;color:var(--gold-lt);">Meets</em> Artistry</h2>
-            <p>Real work, real clients — Wicker Park, Chicago since 2002.</p>
+            <h1 style="color:#fff;font-size:clamp(2.2rem,5vw,4rem);">Elegance at<br><em style="font-style:italic;color:var(--gold-lt);">Your</em> Fingertips</h1>
+            <p>Non-toxic, vegan nail care in Wicker Park, Chicago.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Now</a>
+              <a class="btn btn-outline-light" href="services.html">View Menu &amp; Prices</a>
+            </div>
           </div>
           <div class="hero-dots" role="tablist" aria-label="Slideshow">
             <button class="hero-dot active" role="tab" aria-selected="true"  aria-label="Slide 1" data-slide="0"></button>
@@ -509,12 +544,17 @@
           </div>
         </div>
       </div>
-
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         SERVICES
-    ══════════════════════════════════════════════ -->
+    <!-- New-client offer -->
+    <div class="offer-band">
+      <div class="container inner">
+        <p><strong>New to Luxo?</strong> Sign up and enjoy 10% off any service on your first visit.</p>
+        <a class="btn btn-primary btn-sm" href="contact.html">Sign Up</a>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
     <section class="services-section" id="services">
       <div class="container">
         <div class="svc-header">
@@ -523,82 +563,95 @@
             <h2>Crafted<br>for You</h2>
           </div>
           <div class="svc-right">
-            <p>From timeless classics to contemporary artistry — every service performed with meticulous care and premium products.</p>
+            <p>Manicures, pedicures, extensions, lashes, waxing and head spa, all with clean, vegan products and a 7-day guarantee on enhancements.</p>
             <a class="btn btn-dark" href="services.html">View Full Menu</a>
           </div>
         </div>
         <div class="services-grid">
           <article class="sc reveal" style="transition-delay:.05s">
-            <div class="sc-img"><img alt="Manicure" src="images/manicure.jpg"/><div class="sc-lbl">Manicure</div></div>
+            <div class="sc-img"><img alt="Gel manicure with soft blue French tips" src="images/services/1.webp"/><div class="sc-lbl">Manicure</div></div>
             <div class="sc-body">
-              <p>Classic and deluxe manicures to keep your hands radiant and flawlessly finished.</p>
-              <div class="chip-row"><span class="chip">Classic</span><span class="chip">Gel</span><span class="chip">French</span></div>
+              <p>Express, gel, VIP glove and kids' manicures. From $33.</p>
+              <div class="chip-row"><span class="chip">Gel</span><span class="chip">VIP</span><span class="chip">Strengthener</span></div>
               <a class="svc-link" href="services.html#manicure">View Menu</a>
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.1s">
-            <div class="sc-img"><img alt="Pedicure" src="images/pedicure.jpg"/><div class="sc-lbl">Pedicure</div></div>
+            <div class="sc-img"><img alt="Spa pedicure in progress" src="images/services/2.webp"/><div class="sc-lbl">Pedicure</div></div>
             <div class="sc-body">
-              <p>Indulgent pedicure rituals with premium products and restorative massage.</p>
-              <div class="chip-row"><span class="chip">Spa</span><span class="chip">Callus Care</span><span class="chip">Hot Towel</span></div>
+              <p>Lemon to Luxo Gold CBD, with Voesh products and hot stones. From $39.</p>
+              <div class="chip-row"><span class="chip">Voesh</span><span class="chip">CBD</span><span class="chip">Hot Stone</span></div>
               <a class="svc-link" href="services.html#pedicure">View Menu</a>
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.15s">
-            <div class="sc-img"><img alt="Enhancements" src="images/509742562_18359055826144778_7584536179642383889_n.jpg"/><div class="sc-lbl">Enhancements</div></div>
+            <div class="sc-img"><img alt="E-file nail prep for an overlay" src="images/services/3.webp"/><div class="sc-lbl">Overlays &amp; Extensions</div></div>
             <div class="sc-body">
-              <p>Gel, acrylic, dip powder, and bespoke nail art — elegance to bold statement looks.</p>
-              <div class="chip-row"><span class="chip">Acrylic</span><span class="chip">Dip</span><span class="chip">Nail Art</span></div>
+              <p>Gel-X, BIAB builder gel, hard gel, acrylic and dip. From $65.</p>
+              <div class="chip-row"><span class="chip">Gel-X</span><span class="chip">BIAB</span><span class="chip">Hard Gel</span></div>
               <a class="svc-link" href="services.html#enhancements">View Menu</a>
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.2s">
-            <div class="sc-img"><img alt="Waxing" src="images/waxing.jpeg"/><div class="sc-lbl">Waxing</div></div>
+            <div class="sc-img"><img alt="Lash extensions being applied" src="images/services/6.webp"/><div class="sc-lbl">Lashes, Wax &amp; Head Spa</div></div>
             <div class="sc-body">
-              <p>Gentle, precise waxing for beautifully smooth skin — brows, facial, and body.</p>
-              <div class="chip-row"><span class="chip">Brows</span><span class="chip">Face</span><span class="chip">Body</span></div>
-              <a class="svc-link" href="services.html#waxing-menu">View Menu</a>
+              <p>Classic, hybrid and volume lashes, brow wax and tint, and a one-hour head spa.</p>
+              <div class="chip-row"><span class="chip">Lashes</span><span class="chip">Brows</span><span class="chip">Head Spa</span></div>
+              <a class="svc-link" href="services.html#lashes">View Menu</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         GALLERY PREVIEW
-    ══════════════════════════════════════════════ -->
+    <!-- WHY LUXO -->
+    <section class="why-section" id="why">
+      <div class="container why-grid">
+        <div class="why-img reveal"><img alt="Luxo Nail Spa front desk with the Luxo logo" loading="lazy" src="images/salon/ab1.webp"/></div>
+        <div class="reveal" style="transition-delay:.1s">
+          <div class="section-eyebrow">Why Luxo</div>
+          <h2>Clean Products.<br>Careful Hands.</h2>
+          <div class="why-list">
+            <div class="why-item"><div class="dot">✦</div><div><h4>BIAB by The GelBottle</h4><p>Vegan, PETA-approved builder gel that strengthens your natural nails.</p></div></div>
+            <div class="why-item"><div class="dot">✦</div><div><h4>Voesh New York pedicures</h4><p>Individually packed, plant-based pedicure kits, made in the USA.</p></div></div>
+            <div class="why-item"><div class="dot">✦</div><div><h4>LUXO PURE BEAUTY oil</h4><p>Our own blend of Moroccan oil, hemp extract and aloe vera, mineral-oil free.</p></div></div>
+            <div class="why-item"><div class="dot">✦</div><div><h4>7-day guarantee</h4><p>Free touch-ups within 7 days on Gel-X, builder gel, acrylic and ombre sets.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY PREVIEW -->
     <section class="gallery-section" id="gallery">
       <div class="container">
         <div class="gallery-header reveal">
           <div>
             <div class="section-eyebrow">Our Work</div>
             <h2>The Gallery</h2>
-            <p style="font-size:.9rem;max-width:34ch;margin-top:8px;">Real work, real clients — browse all 21 looks.</p>
+            <p style="font-size:.9rem;max-width:34ch;margin-top:8px;">Real sets by our Wicker Park artists.</p>
           </div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;">
-            <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/luxonailspa.wickerpark" rel="noopener" target="_blank">Instagram</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/luxonailspa.wickerpark/" rel="noopener" target="_blank">Instagram</a>
           </div>
         </div>
         <div class="gallery-grid reveal">
-          <div class="g g1"><img alt="Christmas candy cane nails" loading="lazy" src="images/469858612_18336432220144778_8509147941250348687_n.jpg"/></div>
-          <div class="g g2"><img alt="Rose gold glitter coffin" loading="lazy" src="images/616323163_17983519490941278_2792885671280036707_n.jpg"/></div>
-          <div class="g g3"><img alt="Blue botanical French tips" loading="lazy" src="images/536680583_18365507653144778_196045055992439212_n.jpg"/></div>
-          <div class="g g4"><img alt="Pink polka dot gel nails" loading="lazy" src="images/522982128_18362199499144778_3526248675514403837_n.jpg"/></div>
-          <div class="g g5"><img alt="Red star gel nails" loading="lazy" src="images/524150801_18362200273144778_8642025132739864632_n.jpg"/></div>
-          <div class="g g6"><img alt="Dark chrome cat-eye nails" loading="lazy" src="images/523494220_10077633299031930_1143960427301651205_n.jpg"/></div>
-          <div class="g g7"><img alt="French 3D flower nails" loading="lazy" src="images/629104300_18325101058223606_835889720167239434_n.jpg"/></div>
-          <div class="g g8"><img alt="White snowflake knit nails" loading="lazy" src="images/627189785_18192958141342389_1506933766013420966_n.jpg"/></div>
+          <div class="g g1"><img alt="Nail set by Luxo Nail Spa" loading="lazy" src="images/gallery/1.webp"/></div>
+          <div class="g g2"><img alt="Nail set by Luxo Nail Spa" loading="lazy" src="images/gallery/2.webp"/></div>
+          <div class="g g3"><img alt="Nail set by Luxo Nail Spa" loading="lazy" src="images/gallery/3.webp"/></div>
+          <div class="g g4"><img alt="Nail set by Luxo Nail Spa" loading="lazy" src="images/gallery/4.webp"/></div>
+          <div class="g g5"><img alt="Nail set by Luxo Nail Spa" loading="lazy" src="images/gallery/5.webp"/></div>
+          <div class="g g6"><img alt="Nail set by Luxo Nail Spa" loading="lazy" src="images/gallery/6.webp"/></div>
+          <div class="g g7"><img alt="Nail set by Luxo Nail Spa" loading="lazy" src="images/gallery/7.webp"/></div>
+          <div class="g g8"><img alt="Nail set by Luxo Nail Spa" loading="lazy" src="images/gallery/8.webp"/></div>
         </div>
         <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px;">
           <a class="btn btn-primary" href="gallery.html">View Full Gallery</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/luxonailspa.wickerpark" rel="noopener" target="_blank">Follow on Instagram</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/luxonailspa.wickerpark/" rel="noopener" target="_blank">Follow on Instagram</a>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         REVIEWS
-    ══════════════════════════════════════════════ -->
+    <!-- REVIEWS -->
     <section class="reviews-section" id="testimonials">
       <div class="container">
         <div class="reviews-header reveal">
@@ -612,84 +665,97 @@
       <div class="container" style="overflow:visible;">
         <div class="reviews-scroll reveal" id="reviewsScroll">
           <div class="reviews-track">
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"Absolutely the best nail salon experience I've had. Impeccably clean, deeply relaxing, and so professional."</p><div class="rev-author"><div class="rev-avatar">SL</div><div><div class="rev-name">Sarah L.</div><div class="rev-source">Google</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"My go-to for manicures and pedicures. The staff is warm, detail-oriented, and always delivers exactly what I picture."</p><div class="rev-author"><div class="rev-avatar">JM</div><div><div class="rev-name">Jessica M.</div><div class="rev-source">Google</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"Beautiful results every visit. The salon feels serene, unhurried, and beautifully managed."</p><div class="rev-author"><div class="rev-avatar">AR</div><div><div class="rev-name">Amanda R.</div><div class="rev-source">Yelp</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"The gel nails lasted three full weeks with zero chipping. That tells you everything about their quality."</p><div class="rev-author"><div class="rev-avatar">NW</div><div><div class="rev-name">Nicole W.</div><div class="rev-source">Google</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"I chatted with Victoria the AI before booking — she answered everything instantly. So convenient and impressive!"</p><div class="rev-author"><div class="rev-avatar">KT</div><div><div class="rev-name">Katie T.</div><div class="rev-source">Google</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"Two years of coming here and not one bad experience. The consistency is what keeps me coming back."</p><div class="rev-author"><div class="rev-avatar">LD</div><div><div class="rev-name">Lauren D.</div><div class="rev-source">Google</div></div></div></div>
+            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"I've been going to Luxo for almost a year now and it is the most fantastic nail salon! Everyone is so kind and wonderful, my nails always look amazing and feel so healthy and strong."</p><div class="rev-author"><div class="rev-avatar">HH</div><div><div class="rev-name">Hannah Holden</div><div class="rev-source">Client review</div></div></div></div>
+            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"Caitlin did such an amazing job that I decided to come back and wasn't disappointed! My Gel-X nails lasted 5+ weeks. 100% would recommend!"</p><div class="rev-author"><div class="rev-avatar">GS</div><div><div class="rev-name">Gabriella Sussman</div><div class="rev-source">Client review</div></div></div></div>
+            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"Sara is amazing! Her work is detailed and thorough, and she was very patient working through my design requests nail by nail. Her removal and application is the most gentle I've had."</p><div class="rev-author"><div class="rev-avatar">BM</div><div><div class="rev-name">Bilsha Molin</div><div class="rev-source">Client review</div></div></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         GIFT CARDS
-    ══════════════════════════════════════════════ -->
-<!-- Gift Cards section hidden for now
-    <section class="gift-section" id="gift-cards">
+    <!-- EVENTS / MEMBERSHIP / GIFT CARDS -->
+    <section class="more-section" id="more">
       <div class="container">
-        <div class="gift-grid">
-          <div class="gift-card reveal">
-            <div class="gc-logo">Luxo Nail Spa</div>
-            <div class="gc-amount">$50</div>
-            <div class="gc-tag">Gift Card — The Art of Self-Care</div>
-            <div class="gc-chips">
-              <div class="gc-chip active">$25</div>
-              <div class="gc-chip">$50</div>
-              <div class="gc-chip">$75</div>
-              <div class="gc-chip">$100</div>
+        <div class="reveal" style="text-align:center;">
+          <div class="section-eyebrow" style="justify-content:center;">More at Luxo</div>
+          <h2>Celebrate, Save, Gift</h2>
+        </div>
+        <div class="more-grid">
+          <article class="more-card reveal">
+            <div class="mc-img"><img alt="Pedicure chairs in the Luxo salon" loading="lazy" src="images/salon/salon2.webp"/></div>
+            <div class="mc-body">
+              <h3>Host an Event</h3>
+              <p>Bridal showers, birthdays, bachelorettes and team outings, with a private VIP room for your group.</p>
+              <a class="btn btn-dark btn-sm" href="events.html">Plan Your Party</a>
             </div>
-          </div>
-          <div class="gift-info reveal" style="transition-delay:.1s;">
-            <div class="section-eyebrow">Gift Cards</div>
-            <h2>Give the Gift of Luxury</h2>
-            <p>The most thoughtful way to treat someone — and yourself. Choose any amount, delivered instantly by email.</p>
-            <div class="gift-perks">
-              <div class="gift-perk"><div class="perk-icon">✉️</div><span>Delivered by email in minutes</span></div>
-              <div class="gift-perk"><div class="perk-icon">🎁</div><span>Perfect for birthdays &amp; celebrations</span></div>
-              <div class="gift-perk"><div class="perk-icon">♾️</div><span>Never expires — redeem anytime</span></div>
+          </article>
+          <article class="more-card reveal" style="transition-delay:.08s">
+            <div class="mc-img"><img alt="Clients being pampered at Luxo Nail Spa" loading="lazy" src="images/salon/ab2.webp"/></div>
+            <div class="mc-body">
+              <h3>VIP Membership</h3>
+              <div class="mc-price">$119 <span style="font-size:1rem;color:var(--muted);">/ 6 months</span> · $226 <span style="font-size:1rem;color:var(--muted);">/ year</span></div>
+              <p>Priority booking, member discounts and members-only events.</p>
+              <a class="btn btn-dark btn-sm" href="membership.html">See Membership</a>
             </div>
-            <div style="display:flex;gap:11px;flex-wrap:wrap;">
-              <a class="btn btn-primary" href="https://giftcardv2.azurewebsites.net/victoria349" rel="noopener" target="_blank">Purchase Gift Card</a>
-              <a class="btn btn-ghost" href="services.html">Browse Services</a>
+          </article>
+          <article class="more-card reveal" style="transition-delay:.16s">
+            <div class="mc-img"><img alt="Nail art by Luxo Nail Spa" loading="lazy" src="images/gallery/10.webp"/></div>
+            <div class="mc-body">
+              <h3>Gift Cards</h3>
+              <p>Give a manicure, a CBD pedicure or a head spa. The easiest gift in Wicker Park.</p>
+              <a class="btn btn-dark btn-sm" href="gift-cards.html">Gift Cards</a>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
-    -->
 
-    <!-- ══════════════════════════════════════════════
-         CONTACT — 3 ways
-    ══════════════════════════════════════════════ -->
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="reveal" style="text-align:center;">
+          <div class="section-eyebrow" style="justify-content:center;">Good to Know</div>
+          <h2>Questions, Answered</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Where do I park?</summary><p>Free parking in the Wicker Park Commons lot, right outside Suite 119 at 1300 N Ashland Ave.</p></details>
+          <details><summary>Do you take walk-ins?</summary><p>Walk-ins are welcome when a tech is free. Booking online guarantees your time.</p></details>
+          <details><summary>How long does a gel manicure last?</summary><p>Usually 2–4 weeks. Come back for an infill or a gentle removal; please don't peel gel off.</p></details>
+          <details><summary>What is BIAB?</summary><p>Builder In A Bottle by The GelBottle: a soak-off builder gel that strengthens your natural nails. Most clients need 2–3 infills to grow long, healthy nails.</p></details>
+          <details><summary>Are your products safe?</summary><p>Our gel polishes and pedicure products are vegan and cruelty-free, and we sanitize tools between every guest.</p></details>
+          <details><summary>What if my set chips?</summary><p>Gel-X, builder gel, acrylic and ombre sets come with a 7-day guarantee for touch-ups.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
     <section class="contact-strip" id="contact">
       <div class="container" style="position:relative;z-index:2;">
         <div class="contact-head reveal">
           <div class="section-eyebrow">Find Us</div>
           <h2>Three Ways to Connect</h2>
-          <p>Chat with Victoria, book online, or come visit us in Wicker Park.</p>
+          <p>Chat with <span class="lux-name">Lux</span>, book online, or visit us in Wicker Park.</p>
         </div>
         <div class="c3col">
           <div class="c-card reveal" style="transition-delay:.05s">
-            <div class="c-icon">🤖</div>
-            <h4>Chat with Victoria</h4>
-            <p>Ask anything — services, pricing, availability, promotions. Victoria answers 24/7, instantly. No waiting, no hold music.</p>
+            <div class="c-icon">💬</div>
+            <h4>Chat with <span class="lux-name">Lux</span></h4>
+            <p>Our AI receptionist answers questions about services, prices and hours any time, and passes booking requests to our front desk.</p>
             <button class="btn btn-outline-light btn-sm" onclick="window.sgOpenChat && window.sgOpenChat()" style="width:fit-content;margin-top:auto;">Chat Now →</button>
           </div>
           <div class="c-card reveal" style="transition-delay:.1s">
             <div class="c-icon">📅</div>
             <h4>Book Online</h4>
-            <p>Choose your service, pick your time, confirm instantly. Available 24/7 — no phone call needed.</p>
+            <p>Choose your service, your tech and your time. Available 24/7.</p>
             <button class="btn btn-primary btn-sm" onclick="window.open('https://booking.spacepos.net/?id=rOJo!UgbRHU=', '_blank', 'noopener')" style="width:fit-content;margin-top:auto;">Book Now →</button>
           </div>
           <div class="c-card reveal" style="transition-delay:.15s">
             <div class="c-icon">📍</div>
             <h4>Visit the Salon</h4>
             <p>
-              <a href="https://maps.google.com/?q=349+Randal+Rd+South+Elgin+IL" rel="noopener" target="_blank">349 Randal Rd, Wicker Park, Chicago</a><br/><br/>
-              Mon–Fri: 10am – 8pm<br/>
-              Sat: 9am – 6pm · Sun: 11am – 4pm<br/><br/>
+              <a href="https://maps.google.com/?q=1300+N+Ashland+Ave+Suite+119+Chicago+IL+60622" rel="noopener" target="_blank">1300 N Ashland Ave, Suite 119<br/>Chicago, IL 60622</a><br/><br/>
+              Mon–Sat: 9am – 8pm<br/>
+              Sun: 9am – 7pm<br/><br/>
               <a href="tel:+17736973198">(773) 697-3198</a>
             </p>
           </div>
@@ -809,6 +875,9 @@
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), {threshold:.1});
     revs.forEach(el => obs.observe(el));
 
+    /* ══ Assistant name from luxo-config.js ══ */
+    if (window.LUXO && window.LUXO.ASSISTANT_NAME) document.querySelectorAll('.lux-name').forEach(el => { el.textContent = window.LUXO.ASSISTANT_NAME; });
+
     /* ══ Gift chips ══ */
     document.querySelectorAll('.gc-chip').forEach(c => {
       c.addEventListener('click', () => {
@@ -828,25 +897,9 @@
       rs.addEventListener('mousemove', e=>{if(!d)return;e.preventDefault();rs.scrollLeft=sl-(e.pageX-rs.offsetLeft-sx)*1.2;});
     }
 
-    /* ══ PORTAL base replacement — points My Account / centralized SG pages
-       at the right host per environment (local test ports vs production).
-       IMPORTANT: use getAttribute/setAttribute, not the .href property —
-       .href returns the browser-RESOLVED absolute URL, which would already
-       have prepended the current origin to a relative "__PORTAL__/..." href
-       and produced a broken nested URL. ══ */
-    const PORTAL_BASE = (() => {
-      const h = location.hostname;
-      if (h === 'localhost' || h === '127.0.0.1') return 'http://localhost:8080';
-      return 'https://salongenie.ai';
-    })();
-    document.querySelectorAll('a[href*="__PORTAL__"]').forEach(a => {
-      const raw = a.getAttribute('href');
-      a.setAttribute('href', raw.replaceAll('__PORTAL__', PORTAL_BASE));
-    });
-
   })();
   </script>
-  <!-- Victoria chat bubble: victoria-chat.js (shared with the other pages) -->
+  <!-- Chat bubble: victoria-chat.js (shared Salon Genie chat; configured by luxo-config.js) -->
   <script src="victoria-chat.js" data-page="home"></script>
 </body>
 </html>

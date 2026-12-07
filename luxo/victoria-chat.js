@@ -1,5 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════
-   Victoria chat — the one copy, used by every page.
+   Luxo Nail Spa website chat (Salon Genie's victoria-chat engine), used by every page.
+   Salon, assistant name and keys come from luxo-config.js (window.LUXO).
+   No ASSISTANT_KEY = DEMO: answers locally from Luxo's facts, no network calls.
    One tag per page, at the end of <body>:
      <script src="victoria-chat.js"></script>
    (the home page adds data-page="home": its floating Book Now sits where
@@ -17,6 +19,15 @@
     return;
   }
   if (document.getElementById('vcpPanel')) return;   // already on the page
+
+  // ── Luxo config (luxo-config.js) ─────────────────────────────────
+  var CFG = window.LUXO || {};
+  var NAME = CFG.ASSISTANT_NAME || 'Lux';
+  var KEY = CFG.ASSISTANT_KEY || '';
+  var DEMO_CHAT = !KEY;            // no salon_key: the server would answer as another salon, so stay local
+  var BOOK_URL = CFG.BOOKING_URL || 'https://booking.spacepos.net/?id=rOJo!UgbRHU=';
+  var PHONE_TXT = CFG.PHONE ? '(' + CFG.PHONE.slice(0, 3) + ') ' + CFG.PHONE.slice(4) : '(773) 697-3198';
+  window._vcpCfg = { name: NAME, key: KEY, demo: DEMO_CHAT, book: BOOK_URL, phone: PHONE_TXT, biz: CFG.BUSINESS_ID || '' };
 
   var me = document.currentScript;
   if (me && me.getAttribute('data-page') === 'home') document.documentElement.classList.add('vcp-home');
@@ -50,12 +61,12 @@
     return el('button', { cls: 'vcp-prompt' + (extra ? ' vcp-extra' : ''), 'data-prompt': prompt }, kids);
   }
 
-  var panel = el('div', { cls: 'victoria-chat-panel', id: 'vcpPanel', role: 'region', 'aria-label': 'Chat with Victoria' }, [
+  var panel = el('div', { cls: 'victoria-chat-panel', id: 'vcpPanel', role: 'region', 'aria-label': 'Chat with ' + NAME }, [
     el('div', { cls: 'vcp-header' }, [
       el('div', { cls: 'vcp-avatar' }, ['💅', el('div', { cls: 'vcp-status-dot' })]),
       el('div', { cls: 'vcp-info' }, [
-        el('div', { cls: 'vcp-name', text: "Hi, I'm Victoria 💅" }),
-        el('div', { cls: 'vcp-status-text', text: 'Your personal nail concierge · Online & ready to help' }),
+        el('div', { cls: 'vcp-name' }, ["Hi, I'm " + NAME + ' 💅'].concat(DEMO_CHAT ? [el('span', { cls: 'vcp-demo', text: 'demo' })] : [])),
+        el('div', { cls: 'vcp-status-text', text: 'Your Luxo concierge · Online & ready to help' }),
       ]),
       el('button', { cls: 'vcp-close', id: 'vcpClose', 'aria-label': 'Close chat', text: '✕' }),
     ]),
@@ -63,9 +74,9 @@
       el('div', { cls: 'msg', id: 'openingMsg', style: 'opacity:0;transition:opacity .5s;' }, [
         el('div', { cls: 'msg-avatar', 'aria-hidden': 'true', text: '💅' }),
         el('div', { cls: 'msg-bubble' }, [
-          "Hi there! I'm Victoria, your personal nail concierge at ", el('strong', { text: 'Luxo Nail Spa' }), ' in Wicker Park. 🌸',
+          "Hi there! I'm " + NAME + ", your concierge at ", el('strong', { text: 'Luxo Nail Spa' }), ' in Wicker Park. 🌸',
           el('br'), el('br'),
-          'I can help you book an appointment, check technician availability, find current promotions, explore our services & pricing, and more.',
+          'I can answer questions about our services and prices, help you book, plan a group party or event, and pass a message to the front desk.',
           el('br'), el('br'),
           'What can I do for you today?',
         ]),
@@ -73,7 +84,7 @@
     ]),
     el('div', { cls: 'vcp-prompts', id: 'vcpPrompts' }, [
       chip("I'd like to book an appointment", '📅', 'Book appointment', 'Book'),
-      chip('Which technicians are available this week?', '👩‍🎨', 'Check availability', 'Availability'),
+      chip('Can I host a group party or event at the salon?', '🎉', 'Host an event', 'Events'),
       chip('Do you have any current promotions or specials?', '🎁', 'Promotions', null, true),
       chip('What nail services do you offer and what are the prices?', '💰', 'Services & pricing', null, true),
       chip('What are your hours and where are you located?', '🕒', 'Hours & location', null, true),
@@ -81,12 +92,12 @@
       el('button', { cls: 'vcp-more', id: 'vcpMore', type: 'button', 'aria-expanded': 'false', 'aria-label': 'More questions', title: 'More questions', text: '⋯' }),
     ]),
     el('div', { cls: 'vcp-input-row' }, [
-      el('input', { cls: 'vcp-input', id: 'vcpInput', type: 'text', placeholder: 'Ask me anything about Luxo Nail Spa…', 'aria-label': 'Message Victoria', autocomplete: 'off' }),
+      el('input', { cls: 'vcp-input', id: 'vcpInput', type: 'text', placeholder: 'Ask me anything about Luxo Nail Spa…', 'aria-label': 'Message ' + NAME, autocomplete: 'off' }),
       el('button', { cls: 'vcp-send', id: 'vcpSend', 'aria-label': 'Send message', text: '→' }),
     ]),
     el('p', { cls: 'vcp-note', text: 'Chats may be reviewed by our staff to help you better.' }),
   ]);
-  var launcher = el('button', { cls: 'vcp-launcher', id: 'vcpLauncher', 'aria-label': 'Chat with Victoria', 'aria-expanded': 'false' },
+  var launcher = el('button', { cls: 'vcp-launcher', id: 'vcpLauncher', 'aria-label': 'Chat with ' + NAME, 'aria-expanded': 'false' },
                     ['💬', el('span', { cls: 'vcp-l-dot', 'aria-hidden': 'true' })]);
   panel.style.visibility = 'hidden';
   launcher.style.visibility = 'hidden';
@@ -122,15 +133,8 @@
     if (chatHistory.length > 40) chatHistory.splice(0, chatHistory.length - 40);
   };
 
-  // Always use the live n8n webhook. Works on production AND localhost
-  // (the n8n webhook allows all origins), so you can test the real chat
-  // locally without running the :9998 proxy. To restore the local proxy
-  // for offline dev, swap this back to the hostname check:
-  //   const PROXY_URL = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-  //     ? 'http://localhost:9998'
-  //     : 'https://exodonprofits.app.n8n.cloud/webhook/victoria-receptionist';
-  // Victoria answers from Salon Genie (Supabase function victoria-chat) since
-  // 2026-10-18; the n8n webhook is retired.
+  // Answers come from Salon Genie (Supabase function victoria-chat), which picks
+  // the salon from salon_key (salon.assistant_resolve). Every request sends Luxo's key.
   const PROXY_URL = 'https://pbojacnagutipfhcxltj.supabase.co/functions/v1/victoria-chat';
 
   const SERVICES = [
@@ -222,9 +226,48 @@
     return window._vcpSession || id;
   }
 
+  // ── DEMO: Luxo facts, answered on the page (no ASSISTANT_KEY yet) ──
+  const C = window._vcpCfg;
+  const DEMO_FACTS = [
+    [/\b(hour|open|close|closing|today|sunday|saturday|weekend)\b/i,
+      () => 'We\'re open Monday–Saturday 9 AM–8 PM and Sunday 9 AM–7 PM. Walk-ins are welcome when a tech is free; booking ahead guarantees your time.'],
+    [/\b(where|address|located|location|parking|park|direction)/i,
+      () => 'We\'re at 1300 N Ashland Ave, Suite 119, in the Wicker Park Commons shopping center — free parking right in the lot.'],
+    [/gel.?x/i, () => 'Gel-X with gel polish is $87, and a Gel-X infill is $72. Both include a 7-day touch-up guarantee.'],
+    [/\bacrylic/i, () => 'An acrylic set with gel polish is $75; an acrylic infill with gel polish is $65.'],
+    [/\b(head spa|scalp)/i, () => 'Our Head Spa is $100 for the full hour, or $50 for the 30-minute express.'],
+    [/\b(lash|lashes|eyelash)/i, () => 'A classic lash full set is $110 (fill $70). Hybrid is $120 and volume $130.'],
+    [/\b(pedi|pedicure|feet|toe)/i, () => 'Pedicures start with the Lemon Quench Pedi at $39. The Luxo Gold CBD Pedicure is $92, and The Indulgent CBD Treatment is $125.'],
+    [/\b(mani|manicure|gel|polish|nails?)\b/i, () => 'An Express Manicure is $33 and a Gel Manicure with cuticle clean is $45. The full menu is on our Services page.'],
+    [/\b(price|prices|cost|how much|menu|services?)\b/i, () => 'A few favorites: Express Manicure $33, Gel Manicure $45, Lemon Quench Pedi $39, Gel-X $87, acrylic with gel polish $75, Head Spa $100. Everything else is on the Services page.'],
+    [/\b(job|jobs|career|careers|hiring|apply|work (here|for you))\b/i, () => 'We\'re hiring nail techs, estheticians, lash artists and front desk staff. You can apply on our Careers page: careers.html'],
+    [/\b(tip|tips|tipping|venmo|cash ?app|zelle|paypal)\b/i, () => 'You can tip your tech by Venmo, Cash App, PayPal or Zelle on our tip page: tip.html'],
+    [/\b(party|parties|event|events|bridal|bachelorette|birthday|group|corporate)\b/i, () => 'Yes! Our VIP room is made for group parties — bridal showers, birthdays, bachelorettes and team events. Tell us your date on the events page: events.html'],
+    [/\b(member|membership|vip)\b/i, () => 'The Luxo VIP Membership is $119 for 6 months or $226 for a year, with priority booking and member discounts. Details: membership.html'],
+    [/\b(promo|promotion|special|deal|discount|offer)\b/i, () => 'New clients get 10% off any service when they sign up for our text list, and groups of 5 get 15% off in the VIP room.'],
+    [/\b(phone|call|number|contact)\b/i, () => 'Call us at ' + C.phone + ' — we\'re happy to help.'],
+  ];
+  const BOOK_RE = /\b(book|booking|appointment|appt|schedule|reserve|availability|available|opening)\b/i;
+  function demoReply(msg) {
+    if (BOOK_RE.test(msg)) return 'You can book online in a minute — pick your service, tech and time. Or call us at ' + C.phone + ' and we\'ll set it up.';
+    for (const [re, fn] of DEMO_FACTS) if (re.test(msg)) return fn();
+    return 'I can help with hours, prices, booking, events and careers — or call ' + C.phone + '.';
+  }
+
   async function askVictoria(userMsg) {
     chatHistory.push({ role: 'user', content: userMsg });
+    if (C.demo) {
+      await new Promise(r => setTimeout(r, 650));
+      removeTyping();
+      isBusy = false;
+      const reply = demoReply(userMsg);
+      chatHistory.push({ role: 'assistant', content: reply });
+      addVictoriaBubble(reply);
+      if (BOOK_RE.test(userMsg)) renderBookingLink();
+      return;
+    }
     const payload = {
+      salon_key:    C.key,
       message:      userMsg,
       session_id:   chatSession(),
       history:      chatHistory.slice(-10),
@@ -238,7 +281,7 @@
       catch (e1) { await new Promise(r => setTimeout(r, 1200)); data = await postVictoria(payload); }
     } catch (err) {
       why = err && err.message || 'unknown';
-      console.warn('[Victoria]', why);
+      console.warn('[chat]', why);
     }
     removeTyping();
     isBusy = false;
@@ -260,11 +303,11 @@
     try {
       if (data && Array.isArray(data.colors) && data.colors.length) renderColorDots(data.colors);
       if (window.vBook) window.vBook.afterReply(userMsg, reply, data && data.offer, data && data.handoff_note, data && data.waitlist_tech);   // ?book=v2: the button Victoria chose
-      // Booking happens on the Galaxy booking page (or in the chat with ?book=v2)
+      // Booking happens on the salon's own booking page (SpacePOS)
       if ((data.show_tech_picker && data.techs && data.techs.length) || (data.slots && data.slots.length)) {
         renderBookingLink();
       }
-    } catch (e) { console.warn('[Victoria] buttons', e && e.message); }
+    } catch (e) { console.warn('[chat] buttons', e && e.message); }
   }
 
   // ── Color dots (Nov 11 2026): the shades Victoria's answer is about ──
@@ -292,16 +335,16 @@
     wrap.scrollTop = wrap.scrollHeight;
   }
 
-  // ── Book-online button (Galaxy booking page) ──────────────────────
+  // ── Book-online button (the salon's SpacePOS booking page) ────────
   function renderBookingLink() {
-    if (window.vBook && window.vBook.offer()) return;           // ?book=v2: book in the chat instead
+    if (!C.demo && window.vBook && window.vBook.offer()) return;
     const wrap = document.getElementById('vcpMessages');
     if (!wrap) return;
     document.querySelectorAll('.vc-slot-row, .vc-booking-form, .vc-tech-row').forEach(el => el.remove());
     const row = document.createElement('div');
     row.className = 'vc-slot-row';
     const a = document.createElement('a');
-    a.href = 'https://booking.spacepos.net/?id=rOJo!UgbRHU=';
+    a.href = C.book;
     a.target = '_blank';
     a.rel = 'noopener';
     a.className = 'btn btn-primary btn-sm';
@@ -309,190 +352,6 @@
     row.appendChild(a);
     wrap.appendChild(row);
     wrap.scrollTop = wrap.scrollHeight;
-  }
-
-  // ── Tech picker buttons ───────────────────────────────────────────
-  function renderTechPicker(techs, detectedService) {
-    const wrap = document.getElementById('vcpMessages');
-    if (!wrap) return;
-    document.querySelectorAll('.vc-slot-row, .vc-booking-form, .vc-tech-row').forEach(el => el.remove());
-
-    const container = document.createElement('div');
-    container.className = 'vc-tech-row';
-    container.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;padding:6px 12px 4px 48px;';
-
-    // "Anyone" option first
-    const anyBtn = document.createElement('button');
-    anyBtn.style.cssText = 'background:#d4a96a;color:#1a1a1a;border:none;border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;';
-    anyBtn.textContent = '✦ Anyone Available';
-    anyBtn.onclick = () => fetchSlotsForTech(null, detectedService);
-    container.appendChild(anyBtn);
-
-    // Individual techs
-    techs.forEach(tech => {
-      const btn = document.createElement('button');
-      btn.style.cssText = 'background:#1a1a1a;color:#d4a96a;border:1px solid #d4a96a;border-radius:20px;padding:7px 16px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;';
-      btn.textContent = tech.name;
-      btn.onmouseover = () => { btn.style.background='#d4a96a'; btn.style.color='#1a1a1a'; };
-      btn.onmouseout  = () => { btn.style.background='#1a1a1a'; btn.style.color='#d4a96a'; };
-      btn.onclick = () => fetchSlotsForTech(tech.id, detectedService, tech.name);
-      container.appendChild(btn);
-    });
-
-    wrap.appendChild(container);
-    wrap.scrollTop = wrap.scrollHeight;
-  }
-
-  // ── Fetch slots after tech is selected ───────────────────────────
-  async function fetchSlotsForTech(techId, service, techName) {
-    document.querySelectorAll('.vc-tech-row').forEach(el => el.remove());
-    const label = techName ? `with ${techName}` : 'with anyone available';
-    addUserBubble(techName ? techName : 'Anyone available');
-    showTyping();
-    isBusy = true;
-    try {
-      const res = await fetch(PROXY_URL, {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          get_slots:   true,
-          tech_id:     techId || null,
-          message:     `show available slots ${label}`,
-          history:     chatHistory.slice(-6),
-          client_phone: window._vcPhone || undefined,
-        }),
-      });
-      const data = await res.json();
-      if (data.reply) { chatHistory.push({ role:'assistant', content: data.reply }); addVictoriaBubble(data.reply); }
-      if (data.slots && data.slots.length) {
-        renderSlotButtons(data.slots, service);
-      } else {
-        addVictoriaBubble("No open slots found for that selection. Try another technician or call us at (773) 697-3198.");
-      }
-    } catch(e) {
-      addVictoriaBubble("Something went wrong. Please call (773) 697-3198.");
-    } finally {
-      removeTyping();
-      isBusy = false;
-    }
-  }
-
-  // ── Slot buttons ──────────────────────────────────────────────────
-  function renderSlotButtons(slots, preselectedService) {
-    const wrap = document.getElementById('vcpMessages');
-    if (!wrap) return;
-    document.querySelectorAll('.vc-slot-row, .vc-booking-form').forEach(el => el.remove());
-    const container = document.createElement('div');
-    container.className = 'vc-slot-row';
-    container.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;padding:6px 12px 4px 48px;';
-    slots.forEach(slot => {
-      const btn = document.createElement('button');
-      btn.style.cssText = 'background:#1a1a1a;color:#d4a96a;border:1px solid #d4a96a;border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;';
-      btn.textContent = slot.label + ' · ' + slot.tech_name;
-      btn.onmouseover = () => { btn.style.background='#d4a96a'; btn.style.color='#1a1a1a'; };
-      btn.onmouseout  = () => { btn.style.background='#1a1a1a'; btn.style.color='#d4a96a'; };
-      btn.onclick = () => showBookingForm(slot, preselectedService || detectServiceFromHistory());
-      container.appendChild(btn);
-    });
-    wrap.appendChild(container);
-    wrap.scrollTop = wrap.scrollHeight;
-  }
-
-  // ── Booking form ──────────────────────────────────────────────────
-  function showBookingForm(slot, preselectedService) {
-    document.querySelectorAll('.vc-slot-row, .vc-booking-form').forEach(el => el.remove());
-    const wrap = document.getElementById('vcpMessages');
-    if (!wrap) return;
-    const detectedService = preselectedService || detectServiceFromHistory();
-
-    const form = document.createElement('div');
-    form.className = 'vc-booking-form';
-    form.style.cssText = 'margin:8px 12px 4px 12px;background:#1e1e1e;border:1px solid #d4a96a44;border-radius:14px;padding:16px;';
-    form.innerHTML = `
-      <div style="font-size:13px;color:#d4a96a;font-weight:600;margin-bottom:12px;">
-        📅 ${slot.label} &nbsp;·&nbsp; 💅 ${slot.tech_name}
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <input id="vc-name" type="text" placeholder="Your name *"
-          style="background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;outline:none;width:100%;box-sizing:border-box;">
-        <input id="vc-phone" type="tel" placeholder="Phone number *"
-          style="background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;outline:none;width:100%;box-sizing:border-box;">
-        <select id="vc-service"
-          style="background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;outline:none;width:100%;box-sizing:border-box;">
-          <option value="">Select a service *</option>
-          ${SERVICES.map(s => `<option value="${s}" ${s === detectedService ? 'selected' : ''}>${s}</option>`).join('')}
-        </select>
-        <input id="vc-notes" type="text" placeholder="Notes (optional — nail shape, color, etc.)"
-          style="background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;outline:none;width:100%;box-sizing:border-box;">
-        <div style="display:flex;gap:8px;margin-top:4px;">
-          <button id="vc-confirm-btn"
-            style="flex:1;background:#d4a96a;color:#1a1a1a;border:none;border-radius:20px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">
-            ✅ Confirm Booking
-          </button>
-          <button id="vc-cancel-btn"
-            style="background:#1a1a1a;color:#888;border:1px solid #444;border-radius:20px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:inherit;">
-            Cancel
-          </button>
-        </div>
-        <div id="vc-form-error" style="color:#e07070;font-size:12px;display:none;"></div>
-        ${detectedService ? '<div style="font-size:11px;color:#d4a96a99;margin-top:-4px;">✦ Pre-filled from your conversation</div>' : ''}
-      </div>`;
-
-    wrap.appendChild(form);
-    wrap.scrollTop = wrap.scrollHeight;
-    document.getElementById('vc-name').focus();
-
-    document.getElementById('vc-cancel-btn').onclick = () => {
-      form.remove();
-      addVictoriaBubble("No problem! Let me know if you'd like to try a different time. 💅");
-    };
-
-    document.getElementById('vc-confirm-btn').onclick = async () => {
-      const name    = document.getElementById('vc-name').value.trim();
-      const phone   = document.getElementById('vc-phone').value.trim();
-      const service = document.getElementById('vc-service').value;
-      const notes   = document.getElementById('vc-notes').value.trim();
-      const errEl   = document.getElementById('vc-form-error');
-      if (!name || !phone || !service) {
-        errEl.textContent = 'Please fill in your name, phone, and service.';
-        errEl.style.display = 'block'; return;
-      }
-      errEl.style.display = 'none';
-      document.getElementById('vc-confirm-btn').textContent = 'Booking...';
-      document.getElementById('vc-confirm-btn').disabled = true;
-      form.remove();
-      if (phone) window._vcPhone = phone;
-      addUserBubble(`Book: ${slot.label} with ${slot.tech_name} — ${service}`);
-      showTyping(); isBusy = true;
-      try {
-        const res = await fetch(PROXY_URL, {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            book_slot:    { ...slot, service },
-            client_name:  name,
-            client_phone: phone,
-            service:      service,
-            notes:        notes || undefined,
-          }),
-        });
-        const data = await res.json();
-        if (data.slot_taken) {
-          addVictoriaBubble("Oh no — that slot was just taken! Let me find you another opening...");
-          const r2 = await fetch(PROXY_URL, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ get_slots: true, tech_id: null, message: 'show available slots', history: [] }),
-          });
-          const d2 = await r2.json();
-          if (d2.slots && d2.slots.length) renderSlotButtons(d2.slots, service);
-        } else {
-          chatHistory.push({ role: 'assistant', content: data.reply });
-          addVictoriaBubble(data.reply);
-        }
-      } catch(e) {
-        addVictoriaBubble("Sorry, something went wrong. Please call us at (773) 697-3198 to book.");
-      } finally { removeTyping(); isBusy = false; }
-    };
   }
 
   function handleSend(msg) {
@@ -667,7 +526,7 @@
       teaser.className = 'vcp-teaser';
       teaser.setAttribute('role', 'button');
       teaser.setAttribute('tabindex', '0');
-      teaser.textContent = "\u{1F44B} Hi! I'm Victoria. I can book your appointment, check openings, and answer questions about services, prices and specials.";
+      teaser.textContent = "\u{1F44B} Hi! I'm " + C.name + ". I can answer questions about services and prices, help you book, and plan a group event.";
       const x = document.createElement('button');
       x.className = 'vcp-teaser-x';
       x.setAttribute('aria-label', 'Dismiss');
@@ -752,7 +611,7 @@
     row.className = 'msg';
     row.id = 'typingRow';
     row.innerHTML = `<div class="msg-avatar" aria-hidden="true">💅</div>
-      <div class="typing-indicator" aria-label="Victoria is typing">
+      <div class="typing-indicator" aria-label="Typing">
         <div class="typing-dot"></div>
         <div class="typing-dot"></div>
         <div class="typing-dot"></div>
@@ -767,7 +626,7 @@
 
   })();
 
-/* ══ Victoria books in the chat ══ */
+/* ══ Booking + front-desk handoff from the chat ══ */
 (function () {
   // Live for every visitor (2026-10-14). ?book=off turns it off for this tab
   // (testing the old chat); ?book=v2 turns it back on. The salon's own
@@ -781,13 +640,20 @@
   } catch (e) { on = new URLSearchParams(location.search).get('book') !== 'off'; }
   if (!on) return;
 
+  // Luxo books on SpacePOS, so the Galaxy steps (services, slots, book, lookup,
+  // change, waitlist) are off: booking goes to the SpacePOS page, and the chat
+  // offers "have the front desk contact me" (victoria-book handoff, by salon_key).
+  // In DEMO (no assistant key) nothing here reaches the network.
+  var CC = window._vcpCfg || {};
   var FN = 'https://pbojacnagutipfhcxltj.supabase.co/functions/v1/victoria-book';
-  var BIZ = '0af9e368-f488-449b-8013-7f44361be462';
+  var BIZ = CC.biz || '';
+  var KEY = CC.key || '';
+  var LIVE = !!KEY && !CC.demo;
   var SITE_KEY = '0x4AAAAAAFWHTVtszh0YkqvD';
   var TZ = 'America/Chicago';
   var DAYS_SHOWN = 92;   // the most the chat offers; the posted schedule (bookable_through) usually ends sooner
-  var PHONE = '(773) 697-3198';
-  var GALAXY = 'https://booking.spacepos.net/?id=rOJo!UgbRHU=';
+  var PHONE = CC.phone || '(773) 697-3198';
+  var GALAXY = CC.book || 'https://booking.spacepos.net/?id=rOJo!UgbRHU=';   // the salon's booking page (SpacePOS for Luxo)
 
   var st = { known: {}, text: '', through: undefined, services: null, service: null, day: null, slots: [], time: null, tech: null, token: '', tsId: null, wantTime: null, wantDay: null, said: [] };
   var card = null, offer = null;
@@ -827,7 +693,10 @@
   }
   function closeCard() { if (card) { dropChecks(card); card.remove(); card = null; } }
   function call(body) {
-    body.business_id = BIZ;
+    if (!LIVE) return Promise.resolve({ ok: false, error: 'demo' });
+    if (body.action !== 'handoff') return Promise.resolve({ ok: false, error: 'booking_off' });   // SpacePOS salon: no Galaxy booking
+    body.salon_key = KEY;
+    if (BIZ) body.business_id = BIZ;
     return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'server_error' }; }); })
       .catch(function () { return { ok: false, error: 'network' }; });
@@ -903,6 +772,13 @@
 
   // ── step 1: service ───────────────────────────────────────────────────
   function start() {
+    if (offer) { offer.remove(); offer = null; }
+    sayNodes(['You can pick your service, tech and time on ', galaxyLink('our online booking'), ', or call us at ' + PHONE + '.']);
+    bookLink();
+    if (LIVE) showOffer('handoff', true);
+    return;
+  }
+  function startGalaxy() {   // kept for Galaxy salons; never called on this site
     if (offer) { offer.remove(); offer = null; }
     st.flow = 'book';
     readWishes();
@@ -1599,6 +1475,12 @@
   // day and time. A wrong name and "nothing booked" read the same.
   function lookupStart() {
     if (offer) { offer.remove(); offer = null; }
+    say('Your booking confirmation from our online booking has the details. To check or change an appointment, call us at ' + PHONE + '.');
+    if (LIVE) showOffer('handoff', true);
+    return;
+  }
+  function lookupStartGalaxy() {
+    if (offer) { offer.remove(); offer = null; }
     st.flow = 'lookup';
     say('I can check that for you. What cell number and first name do we have for you?');
     lookupForm();
@@ -1796,6 +1678,11 @@
     } } })]);
   }
   function waitlistStart() {
+    if (LIVE) return handoffStart();
+    if (offer) { offer.remove(); offer = null; }
+    return say('Call us at ' + PHONE + ' and we\'ll find you an opening.');
+  }
+  function waitlistStartGalaxy() {
     if (offer) { offer.remove(); offer = null; }
     st.flow = 'waitlist'; st.service = null; st.wlDays = null;
     readWishes();
@@ -1993,6 +1880,9 @@
   // ── how the chat reaches us ───────────────────────────────────────────
   function showOffer(kind, evenWithCard) {
     var w = msgs(); if (!w || (card && !evenWithCard)) return;
+    // SpacePOS salon: only the front-desk handoff is offered, and only live
+    if (kind !== 'handoff') { if (!kind) bookLink(); kind = 'handoff'; }
+    if (!LIVE) { if (offer) { offer.remove(); offer = null; } return; }
     if (offer) offer.remove();
     var mine = kind === 'lookup', desk = kind === 'handoff', wait = kind === 'waitlist';
     var b = el('button', { cls: 'vb-main', type: 'button', text: wait ? '⏳ ' + waitLabel(st.wlTech) : desk ? '📞 Have the front desk contact me' : mine ? '📋 Check my appointment' : '📅 Book here in the chat' });
@@ -2003,6 +1893,12 @@
     });
     offer = el('div', { cls: 'vb-offer' }, [b]);
     w.appendChild(offer); scroll();
+  }
+  function bookLink() {
+    var w = msgs(); if (!w) return;
+    document.querySelectorAll('.vc-slot-row').forEach(function (x) { x.remove(); });
+    var a = el('a', { cls: 'btn btn-primary btn-sm', href: GALAXY, target: '_blank', rel: 'noopener', text: '📅 Book online' });
+    w.appendChild(el('div', { cls: 'vc-slot-row' }, [a])); scroll();
   }
   var MINE = /\b(my (appointment|appt|booking|reservation)s?|(i|we) (have|had|got) (an?|any|my) (appointment|appt|booking)s?|any (appointment|appt|booking)s? (for|under|with) me|when('s| is| was) my|am i (booked|scheduled|on the (book|schedule))|did i (book|make)|check (on )?my|confirm my)\b/i;
   var MINE_REPLY = /my appointment/i;   // Victoria pointed to the "My appointment" button
@@ -2100,8 +1996,8 @@
     start();
   }, true);
 
-  // "My appointment" takes the second place in the row; "Check availability" moves under "More"
-  if (prompts) {
+  // "My appointment" (Galaxy lookup) is not shown on a SpacePOS salon's site
+  if (prompts && false) {
     var avail = prompts.querySelector('.vcp-prompt[data-prompt*="available"]');
     var mineBtn = el('button', { cls: 'vcp-prompt', type: 'button', 'data-vb': 'mine', 'data-prompt': 'Do I have an appointment?' },
                      ['📋 ', el('span', { cls: 'vcp-lg', text: 'My appointment' }), el('span', { cls: 'vcp-sm', text: 'My appt' })]);
@@ -2110,7 +2006,7 @@
   }
 })();
 
-/* ══ Victoria's greeting types itself out the first time the chat opens ══ */
+/* ══ The greeting types itself out the first time the chat opens ══ */
 (function () {
   var msg = document.getElementById('openingMsg');
   var panel = document.getElementById('vcpPanel');

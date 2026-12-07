@@ -1,19 +1,19 @@
 /* ═══════════════════════════════════════════════════════════════════
-   Victoria chat styles — loaded by victoria-chat.js on every page.
+   Luxo website chat styles — loaded by victoria-chat.js on every page.
 ═══════════════════════════════════════════════════════════════════ */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
 
 /* index.html's tokens, scoped to the chat so it looks the same on every page */
 #vcpPanel, #vcpLauncher, .vcp-teaser {
-  --blush:      #f0e0d6;
-  --blush-deep: #e8cfc3;
-  --ivory:      #f5f0eb;
+  --blush:      #d6e9ec;
+  --blush-deep: #b9d8de;
+  --ivory:      #eef3f2;
   --gold:       #c39a45;
   --gold-lt:    #dcc07f;
-  --gold-pale:  #f5ede4;
+  --gold-pale:  #f6efdf;
   --charcoal:   #0e3a46;
   --ink:        #1d3a42;
-  --muted:      #8a7a72;
+  --muted:      #5b7176;
   --border:     rgba(195,154,69,.15);
   --border-s:   rgba(195,154,69,.08);
   --rx: 32px;
@@ -43,7 +43,7 @@
 
 /* Chat panel header */
 .vcp-header {
-  background: rgba(20,17,14,.55);
+  background: rgba(10,40,48,.55);
   padding: 16px 20px;
   display: flex; align-items: center; gap: 12px;
   border-bottom: 1px solid rgba(255,255,255,.08);
@@ -237,16 +237,16 @@
 }
 .vcp-launcher::after {
   content: ''; position: absolute; inset: 0; border-radius: 50%;
-  box-shadow: 0 0 0 0 rgba(196,133,106,.5);
+  box-shadow: 0 0 0 0 rgba(23,103,126,.5);
   animation: vcpPulse 2.6s infinite;
 }
 .vcp-launcher.vcp-active::after { animation: none; }  /* stop pulsing once opened */
 /* the open panel covers the launcher's spot; the panel's own ✕ closes it */
 .vcp-launcher.vcp-active { display: none; }
 @keyframes vcpPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(196,133,106,.45); }
-  70%  { box-shadow: 0 0 0 16px rgba(196,133,106,0); }
-  100% { box-shadow: 0 0 0 0 rgba(196,133,106,0); }
+  0%   { box-shadow: 0 0 0 0 rgba(23,103,126,.45); }
+  70%  { box-shadow: 0 0 0 16px rgba(23,103,126,0); }
+  100% { box-shadow: 0 0 0 0 rgba(23,103,126,0); }
 }
 
 /* Convert the hero chat panel into a fixed popup (overrides the in-hero styles above) */
@@ -317,7 +317,7 @@
 /* ── In-chat booking (victoria-book) ── */
 .vb-card { margin: 6px 12px 8px 48px; background: #fff; border: 1px solid rgba(195,154,69,.35); border-radius: 14px; padding: 12px; font-size: .86rem; color: var(--ink, #1d3a42); }
 .vb-card p { margin: 0 0 8px; line-height: 1.4; }
-.vb-note { color: var(--muted, #8a7a72); font-size: .78rem; }
+.vb-note { color: var(--muted, #5b7176); font-size: .78rem; }
 .vb-dups { margin: 4px 0 10px; padding-left: 18px; }
 .vb-dups li { margin: 2px 0; }
 .vb-row { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -330,7 +330,7 @@
 .vb-note a, .msg-bubble a { color: var(--gold, #c39a45); text-decoration: underline; font-weight: 600; }
 .vb-link { font: inherit; font-size: .78rem; background: none; border: none; color: var(--gold, #c39a45); text-decoration: underline; cursor: pointer; padding: 4px 0; }
 .vb-field { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 9px 11px; border: 1px solid rgba(195,154,69,.45); border-radius: 10px; margin: 4px 0 8px; background: #fff; color: var(--ink, #1d3a42); }
-.vb-label { display: block; font-size: .76rem; font-weight: 600; color: var(--muted, #8a7a72); }
+.vb-label { display: block; font-size: .76rem; font-weight: 600; color: var(--muted, #5b7176); }
 textarea.vb-field { resize: vertical; min-height: 70px; line-height: 1.35; }
 .vb-count { float: right; font-weight: 400; }
 .vb-err { color: #b3261e; font-size: .8rem; margin: 6px 0 0; }
@@ -356,3 +356,7 @@ html:not(.vcp-home) .vcp-launcher { bottom: 24px; }
 .vc-color-txt { display: flex; flex-direction: column; line-height: 1.15; }
 .vc-color-txt strong { font-size: 12px; font-weight: 600; color: #1a1a1a; }
 .vc-color-txt small { font-size: 10.5px; color: #8a7d74; }
+
+/* demo label (no assistant key yet) */
+.vcp-demo { display:inline-block; margin-left:8px; padding:1px 7px; border-radius:999px; font-size:10px; font-weight:500;
+  letter-spacing:.08em; text-transform:uppercase; vertical-align:middle; color:#fff; background:rgba(195,154,69,.55); }

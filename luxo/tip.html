@@ -4,8 +4,9 @@
   <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>Leave a Tip</title>
-<link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💅</text></svg>">
+<title>Tip Your Tech · Luxo Nail Spa – Wicker Park</title>
+<meta name="description" content="Thank your Luxo Nail Spa technician with a tip by Venmo, Cash App, PayPal or Zelle."/>
+<link rel="icon" href="images/favicon.webp" type="image/webp"><text y=%22.9em%22 font-size=%2290%22>💅</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
 <meta name="gs-config" content="/shared/config.json"/>
 <style>
@@ -15,18 +16,18 @@
 ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg:        #FDFAF6;
+  --bg:        #FBF9F4;
   --s1:        #FFFFFF;
-  --s2:        #F5F0E8;
-  --s3:        #EDE6D8;
+  --s2:        #EEF3F2;
+  --s3:        #DCE8E8;
   --border:    rgba(0,0,0,0.07);
   --border2:   rgba(0,0,0,0.11);
-  --ink:       #1C1814;
-  --mid:       #6A6058;
-  --muted:     #A89A8E;
-  --blush:     #C4856A;
-  --amber:     #C4993A;
-  --teal:      #3D7A72;
+  --ink:       #0E3A46;
+  --mid:       #4F666C;
+  --muted:     #8FA2A6;
+  --blush:     #17677E;
+  --amber:     #C39A45;
+  --teal:      #17677E;
   --violet:    #7A4EA8;
   --rose:      #C45A4A;
 
@@ -64,7 +65,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin-bottom: 28px;
 }
 .salon-logo {
-  width: 56px; height: 56px;
+  width: 132px; height: 68px;
   border-radius: 14px;
   background: linear-gradient(135deg, var(--blush), var(--amber));
   display: inline-flex; align-items: center; justify-content: center;
@@ -307,6 +308,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     margin-top: 0;
   }
 }
+.demo-banner {
+  max-width: 420px; margin: -14px auto 22px; text-align: center;
+  font-size: 12px; color: var(--mid); background: var(--s2);
+  border: 1px dashed rgba(23,103,126,.35); border-radius: 999px; padding: 6px 14px;
+}
 </style>
   <script src="luxo-config.js"></script>
 </head>
@@ -320,7 +326,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <div class="salon-logo" id="salonLogo">💅</div>
     </a>
     <div class="salon-name" id="salonName">Loading…</div>
-    <div class="salon-tagline">Thank you for visiting — leave a tip below</div>
+    <div class="salon-tagline">Thank you for visiting — tip your tech below</div>
   </div>
 
   <!-- ── TEAM LIST (rows on desktop, cards on mobile) ── -->
@@ -361,11 +367,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     return 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBib2phY25hZ3V0aXBmaGN4bHRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDgwMDkwODAsImV4cCI6MjA2MzU4NTA4MH0.ZLCcAzTYljoZycpBGwMtthP5VyAJ4schuIvt4HibGc0';
   })();
 
-  // business_id can come from ?business=UUID or ?b=UUID, else hardcoded (Luxo Nail Spa default)
-  const BUSINESS_ID =
-    params.get('business') ||
-    params.get('b') ||
-    '0af9e368-f488-449b-8013-7f44361be462';
+  // Luxo's own Salon Genie business only (luxo-config.js). No ?business= override and no
+  // fallback id: an empty id runs the page in DEMO mode with sample techs and no network calls.
+  const BUSINESS_ID = (window.LUXO && window.LUXO.BUSINESS_ID) || '';
+  const DEMO = !BUSINESS_ID;
 
   // Optional direct tech (?tech=<employee_id>)
   const DIRECT_TECH = params.get('tech');
@@ -413,6 +418,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     return res.json();
   }
   async function logTipView(employeeId, paymentApp) {
+    if (DEMO) return;
     try {
       await fetch(`${SB_URL}/rest/v1/tip_page_views`, {
         method: 'POST',
@@ -446,6 +452,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   // ══════════════════════════════════════════════════════════
   // Load data
   // ══════════════════════════════════════════════════════════
+  if (DEMO) {
+    loadDemo();
+  } else {
   // 1. Business profile (for name + logo)
   const bizRows = await publicGet('business_profiles', {
     select: 'business_name,logo_url',
@@ -462,7 +471,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   
   // If no logo in database, use the default Luxo Nail Spa logo
   if (!logoUrl) {
-    logoUrl = '/images/images/logo.webp';
+    logoUrl = 'images/logo.webp';
     console.log('No logo in database, using default:', logoUrl);
   }
   
@@ -488,13 +497,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       img.alt = biz?.business_name || 'Luxo Nail Spa';
       img.style.width = '100%';
       img.style.height = '100%';
-      img.style.borderRadius = '14px';
-      img.style.objectFit = 'cover';
+      img.style.borderRadius = '0';
+      img.style.objectFit = 'contain';
       img.style.display = 'block'; // Ensure proper display
       img.onerror = function() {
         console.log('Logo image failed to load:', logoUrl);
         // If image fails to load, fallback to initials
-        logoEl.textContent = (biz?.business_name || 'VN').slice(0, 2).toUpperCase();
+        logoEl.textContent = (biz?.business_name || 'LX').slice(0, 2).toUpperCase();
         logoEl.style.background = 'linear-gradient(135deg, #C4993A 0%, #c39a45 100%)';
         logoEl.style.color = '#fff';
         logoEl.style.display = 'flex';
@@ -510,7 +519,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     } else {
       console.warn('Invalid logo URL detected:', logoUrl);
       // Fallback to initials
-      logoEl.textContent = (biz?.business_name || 'VN').slice(0, 2).toUpperCase();
+      logoEl.textContent = (biz?.business_name || 'LX').slice(0, 2).toUpperCase();
       logoEl.style.background = 'linear-gradient(135deg, #C4993A 0%, #c39a45 100%)';
       logoEl.style.color = '#fff';
       logoEl.style.display = 'flex';
@@ -570,6 +579,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     showError();
     return;
   }
+  } // end live load
 
   // ══════════════════════════════════════════════════════════
   // Render
@@ -595,6 +605,46 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   // ══════════════════════════════════════════════════════════
   // Functions
   // ══════════════════════════════════════════════════════════
+  // DEMO: sample techs with fake handles, so the page can be shown before Luxo
+  // exists in Salon Genie. Live handles come from salon.public_tip_handles.
+  function loadDemo() {
+    document.getElementById('salonName').textContent =
+      ((window.LUXO && window.LUXO.SALON_NAME) || 'Luxo Nail Spa') + ' – ' + ((window.LUXO && window.LUXO.LOCATION) || 'Wicker Park');
+    const logoEl = document.getElementById('salonLogo');
+    logoEl.textContent = '';
+    logoEl.style.background = 'transparent';
+    logoEl.style.boxShadow = 'none';
+    const img = document.createElement('img');
+    img.src = 'images/logo.webp';
+    img.alt = 'Luxo Nail Spa';
+    img.style.width = '100%'; img.style.height = '100%'; img.style.objectFit = 'contain'; img.style.display = 'block';
+    logoEl.appendChild(img);
+    const banner = document.createElement('div');
+    banner.className = 'demo-banner';
+    banner.textContent = 'Demo — sample techs; live handles come from Salon Genie';
+    const header = document.querySelector('.salon-header');
+    header.parentNode.insertBefore(banner, header.nextSibling);
+    state.settings = { tips_enabled: true, allow_venmo: true, allow_cashapp: true, allow_zelle: true, allow_paypal: true };
+    const sample = [
+      { id: 'demo-1', display_name: 'Sandy',   work_role: 'Nail Artist',        msg: 'Thank you for coming in!' },
+      { id: 'demo-2', display_name: 'Thao',    work_role: 'Senior Nail Tech',   msg: '' },
+      { id: 'demo-3', display_name: 'Caitlin', work_role: 'Gel-X Specialist',   msg: 'See you at your next fill!' },
+      { id: 'demo-4', display_name: 'Sara',    work_role: 'Nail Art & Designs', msg: '' },
+    ];
+    sample.forEach(t => {
+      const slug = t.display_name.toLowerCase();
+      state.handles[t.id] = {
+        employee_id: t.id,
+        venmo_username: 'luxo-demo-' + slug,
+        cashapp_cashtag: 'LuxoDemo' + t.display_name,
+        zelle_contact: 'luxo-demo-' + slug + '@example.com',
+        paypal_me_slug: t.id === 'demo-2' || t.id === 'demo-4' ? 'luxodemo' + slug : '',
+        custom_message: t.msg,
+      };
+    });
+    state.employees = sample.map(t => ({ id: t.id, display_name: t.display_name, work_role: t.work_role, photo_url: null, status: 'active' }));
+  }
+
   function renderTeam(directTechId = null) {
     document.getElementById('teamView').classList.remove('hidden');
 
@@ -684,6 +734,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   //     Zelle-supporting banking apps).
   // ══════════════════════════════════════════════════════════
   function openPayment(app, handle, employeeId) {
+    if (DEMO) {
+      showToast('Demo: would open ' + capitalizeApp(app) + ' for ' + handle);
+      return;
+    }
     logTipView(employeeId, app);
 
     const clean = (s) => String(s || '').trim();

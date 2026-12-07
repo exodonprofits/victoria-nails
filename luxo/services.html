@@ -4,8 +4,14 @@
   <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta name="description" content="Luxo Nail Spa — full service menu including manicure, pedicure, gel, acrylic, nail enhancements, waxing and more. Book online today."/>
-  <title>Services | Luxo Nail Spa</title>
+  <meta name="description" content="Luxo Nail Spa menu and prices in Wicker Park, Chicago: manicures from $33, pedicures from $39, Gel-X, BIAB, nail art, lashes, wax and head spa."/>
+  <link rel="canonical" href="https://luxonailspa1.com/services.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Menu &amp; Prices | Luxo Nail Spa Wicker Park"/>
+  <meta property="og:description" content="Every service and price at Luxo Nail Spa, 1300 N Ashland Ave, Chicago."/>
+  <meta property="og:url" content="https://luxonailspa1.com/services.html"/>
+  <meta property="og:image" content="https://luxonailspa1.com/images/services/1.webp"/>
+  <title>Menu &amp; Prices | Luxo Nail Spa Wicker Park, Chicago</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +59,7 @@
     .nav{display:flex;justify-content:space-between;align-items:center;height:80px;gap:20px;}
     .brand{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:var(--radius);padding:6px 10px;transition:background var(--transition);}
     .brand:hover{background:rgba(195,154,69,.08);}
-    .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:var(--shadow-gold);background:var(--ivory);}
+    .brand-logo{width:auto;height:46px;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:transparent;}
     .brand-text{display:flex;flex-direction:column;gap:2px;}
     .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
     .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
@@ -90,7 +96,7 @@
       overflow:hidden;
       background:
         linear-gradient(135deg, rgba(14,58,70,.78) 0%, rgba(44,37,32,.58) 50%, rgba(195,154,69,.12) 100%),
-        url('images/b8583971442d48568f1d10b9554b4238.jpg') center/cover no-repeat;
+        url('images/salon/salon1.webp') center/cover no-repeat;
     }
     .page-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 65% 50%, rgba(195,154,69,.1) 0%, transparent 70%);}
     .page-hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
@@ -100,7 +106,7 @@
     .page-hero h1{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.22);margin-bottom:18px;}
     .page-hero .lead{font-size:1rem;color:rgba(255,255,255,.72);max-width:46ch;margin-bottom:32px;line-height:1.7;}
     .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
-    .page-hero-photo{border-radius:var(--radius-lg);aspect-ratio:4/3;background:url('images/be0604d6040d0cb8768e97db94f49382.jpg') center/cover no-repeat;box-shadow:0 24px 60px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);animation:heroFadeUp .9s .3s ease-out both;}
+    .page-hero-photo{border-radius:var(--radius-lg);aspect-ratio:4/3;background:url('images/gallery/9.webp') center/cover no-repeat;box-shadow:0 24px 60px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);animation:heroFadeUp .9s .3s ease-out both;}
     @keyframes heroFadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
 
     /* Stats strip */
@@ -199,7 +205,7 @@
     .feature-block-content .eyebrow::before{background:var(--gold-light);}
     .feature-block-content h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,2.5vw,2.2rem);color:#fff;font-weight:500;}
     .feature-block-content p{color:rgba(255,255,255,.6);font-size:.93rem;line-height:1.7;}
-    .feature-block-img{background:url('images/483447510_18347405995144778_3152467201551757641_n.jpg') center/cover no-repeat;min-height:300px;}
+    .feature-block-img{background:url('images/salon/ab2.webp') center/cover no-repeat;min-height:300px;}
 
     /* Chip tags */
     .chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
@@ -213,7 +219,10 @@
     .tip-icon{width:30px;height:30px;border-radius:50%;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0;}
 
     /* Waxing layout */
-    .wax-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;}
+    .wax-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start;}
+    .side-photo{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-soft);aspect-ratio:4/5;position:sticky;top:150px;}
+    .side-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+    @media(max-width:900px){.side-photo{position:static;aspect-ratio:16/9;}}
 
     /* Reveal */
     .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
@@ -273,7 +282,7 @@
       .topbar .inner{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 0;}
       .topbar-dot{display:inline;}
       .nav{height:62px;}
-      .brand-logo{width:38px;height:38px;}
+      .brand-logo{width:auto;height:38px;}
       .brand-name{font-size:1.1rem;}
       .brand-tagline{display:none;}
       .page-hero{padding:clamp(48px,10vw,72px) 0;}
@@ -312,7 +321,7 @@
   <header id="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Luxo Nail Spa home">
-        <img class="brand-logo" src="images/images/logo.webp" alt="Luxo Nail Spa"/>
+        <img class="brand-logo" src="images/logo.webp" alt="Luxo Nail Spa"/>
         <div class="brand-text">
           <span class="brand-name">Luxo Nail Spa</span>
           <span class="brand-tagline">Wicker Park · Chicago</span>
@@ -356,13 +365,13 @@
       <div class="page-hero-inner">
         <div class="page-hero-content">
           <div class="eyebrow">Our Full Menu</div>
-          <h1>Every Service, Elevated</h1>
-          <p class="lead">From classic manicures to elegant nail enhancements, luxury pedicures to full-service waxing — everything you need, all in one place.</p>
+          <h1>Menu &amp; Prices</h1>
+          <p class="lead">Manicures, pedicures, Gel-X and BIAB, nail art, lashes, wax and head spa in Wicker Park. Every price, in one place.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Now</a>
           </div>
         </div>
-        <div class="page-hero-photo" role="img" aria-label="Luxo Nail Spa nail art service"></div>
+        <div class="page-hero-photo" role="img" aria-label="Nail art by Luxo Nail Spa"></div>
       </div>
     </div>
   </section>
@@ -371,22 +380,10 @@
   <div class="stats-strip">
     <div class="container">
       <div class="stats-row">
-        <div class="stat-item">
-          <div class="stat-num">5</div>
-          <div class="stat-label">Service Categories</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">40+</div>
-          <div class="stat-label">Menu Items</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">16</div>
-          <div class="stat-label">Expert Technicians</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">10+</div>
-          <div class="stat-label">Years of Care</div>
-        </div>
+        <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Service Categories</div></div>
+        <div class="stat-item"><div class="stat-num">90</div><div class="stat-label">Menu Items</div></div>
+        <div class="stat-item"><div class="stat-num">7-Day</div><div class="stat-label">Touch-Up Guarantee</div></div>
+        <div class="stat-item"><div class="stat-num">Vegan</div><div class="stat-label">Cruelty-Free Products</div></div>
       </div>
     </div>
   </div>
@@ -397,640 +394,763 @@
       <div class="service-tabs" role="tablist">
         <button class="tab-btn active" data-target="manicure">Manicure</button>
         <button class="tab-btn" data-target="pedicure">Pedicure</button>
-        <button class="tab-btn" data-target="enhancements">Enhancements</button>
+        <button class="tab-btn" data-target="nail-designs">Nail Designs</button>
+        <button class="tab-btn" data-target="enhancements">Extensions</button>
+        <button class="tab-btn" data-target="infills">Infills</button>
         <button class="tab-btn" data-target="add-ons">Add-Ons</button>
-        <button class="tab-btn" data-target="waxing">Waxing</button>
+        <button class="tab-btn" data-target="waxing-menu">Wax &amp; Tint</button>
+        <button class="tab-btn" data-target="lashes">Lashes</button>
+        <button class="tab-btn" data-target="head-spa">Head Spa</button>
       </div>
     </div>
   </div>
 
   <main id="main">
 
-    <!-- ======================== MANICURE ======================== -->
+    <!-- MANICURE -->
     <div id="manicure" class="svc-section svc-section-bg">
       <div class="container">
         <div class="svc-header reveal">
           <div class="svc-header-left">
-            <div class="svc-eyebrow">Manicure Services</div>
-            <h2>Hand &amp; Nail Care</h2>
-            <p>From a clean classic finish to long-lasting gel and durable builder gel — our manicures leave your hands radiant, hydrated, and beautifully finished with expert precision and care.</p>
+            <div class="svc-eyebrow">Manicures</div>
+            <h2>Hands, Beautifully Done</h2>
+            <p>Clean shaping, careful cuticle work and Paris Gel or OPI colors, from a quick polish change to our VIP glove treatment.</p>
           </div>
           <div class="svc-header-cta">
             <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Manicure</a>
           </div>
         </div>
 
-        <div class="menu-grid-3">
-
-          <article class="menu-card reveal" style="transition-delay:.04s">
-            <div class="menu-card-img">
-              <img src="images/504453051_18356772292144778_992606774918720267_n.jpg" alt="Classic Manicure — Luxo Nail Spa"/>
+        <div class="wax-layout">
+          <div class="menu-list reveal">
+            <div class="menu-list-head">
+              <h3>Manicures Menu</h3>
+              <p>11 services · prices in USD</p>
             </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Classic Manicure</div>
-              <div class="menu-card-desc">Nails trimmed, shaped and buffed, with cuticle care and your choice of regular polish.</div>
-              <div class="chip-row"><span class="chip">Regular Polish</span><span class="chip">Cuticle Care</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$20</span>
-                <span class="menu-card-time">30 min</span>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Express Manicure</div>
               </div>
+              <div class="menu-list-price">$33</div>
             </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.08s">
-            <div class="menu-card-img">
-              <img src="images/497194434_18353988445144778_1697815634990731622_n.jpg" alt="No-Chip Manicure — Luxo Nail Spa"/>
-              <div class="menu-card-img-badge">Popular</div>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">No-Chip Manicure</div>
-              <div class="menu-card-desc">Nails shaped and cuticles tidied, finished with no-chip gel polish cured under LED for glossy color that lasts 2–3 weeks.</div>
-              <div class="chip-row"><span class="chip">Gel Polish</span><span class="chip">LED Cure</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$40</span>
-                <span class="menu-card-time">60 min</span>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Gel Polish Change</div>
+                <div class="menu-list-item-desc">Filing, shaping and a fresh gel color.</div>
               </div>
+              <div class="menu-list-price">$35</div>
             </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.10s">
-            <div class="menu-card-img">
-              <img src="images/469943597_18336432232144778_3129587160119934405_n.jpg" alt="No-Chip Manicure + Strengthener — Luxo Nail Spa"/>
-              <div class="menu-card-img-badge">New</div>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">No-Chip Manicure + Strengthener</div>
-              <div class="menu-card-desc">Nail shaping and cuticle care, then two thin layers of soft builder gel applied before your no-chip gel color, to strengthen weak, thin or peeling nails while they grow. Lasts 2–3 weeks.</div>
-              <div class="chip-row"><span class="chip chip-gold">Builder Gel Base</span><span class="chip">Weak Nails</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$50</span>
-                <span class="menu-card-time">60 min</span>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Gel Manicure Cuticle Clean</div>
+                <div class="menu-list-item-desc">Cuticle trim, shaping and Paris Gel color.</div>
               </div>
+              <div class="menu-list-price">$45</div>
             </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.12s">
-            <div class="menu-card-img">
-              <img src="images/500579432_18355554520144778_1408243905823369086_n.jpg" alt="Dip Powder — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Dip Powder</div>
-              <div class="menu-card-desc">Nails shaped and cuticles tidied, then layers of colored dip powder sealed for strong, long-lasting color (2–4 weeks).</div>
-              <div class="chip-row"><span class="chip">Dip Powder</span><span class="chip">Lasts 2–4 Weeks</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$50</span>
-                <span class="menu-card-time">60 min</span>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Classic Mani Green Tea</div>
               </div>
+              <div class="menu-list-price">$45</div>
             </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.16s">
-            <div class="menu-card-img">
-              <img src="images/485646826_1453111585942903_2965999747786059404_n.jpg" alt="Gel X — Luxo Nail Spa"/>
-              <div class="menu-card-img-badge">Signature</div>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Gel X</div>
-              <div class="menu-card-desc">Soft gel extensions in one step: the ease of press-ons with the strength and shine of gel, shaped to the length you want.</div>
-              <div class="chip-row"><span class="chip chip-gold">Soft Gel</span><span class="chip chip-gold">Extensions</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$65</span>
-                <span class="menu-card-time">60 min</span>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Classic VIP Mani w/ Gloves</div>
+                <div class="menu-list-item-desc">Sea salt soak, sugar scrub, hand cream and glove treatment.</div>
               </div>
+              <div class="menu-list-price">$55</div>
             </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.20s">
-            <div class="menu-card-img">
-              <img src="images/621808021_17996412722884450_6814455501699905715_n.jpg" alt="Builder Gel Fill — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Builder Gel Fill</div>
-              <div class="menu-card-desc">Fill the grown-out gap, reshape and reinforce your builder gel for strong, natural-looking nails.</div>
-              <div class="chip-row"><span class="chip">Fill</span><span class="chip">Reshape</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$65</span>
-                <span class="menu-card-time">60 min</span>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Gel Mani w/ Strengthener</div>
               </div>
+              <div class="menu-list-price">$55</div>
             </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.24s">
-            <div class="menu-card-img">
-              <img src="images/505450646_18357222775144778_5104132791703890334_n.jpg" alt="Builder Gel Set — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Builder Gel Set</div>
-              <div class="menu-card-desc">A strong, structured gel built over your natural nails or as extensions, for a smooth shape that resists breaking.</div>
-              <div class="chip-row"><span class="chip chip-gold">Full Set</span><span class="chip chip-gold">Strong Build</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$75</span>
-                <span class="menu-card-time">60 min</span>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Gel Mani w/ Collagen Gloves</div>
               </div>
+              <div class="menu-list-price">$65</div>
             </div>
-          </article>
-
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Après Gel-X Manicure</div>
+                <div class="menu-list-item-desc">Gel-X in your shape and length, with a 7-day guarantee.</div>
+              </div>
+              <div class="menu-list-price">$87</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Hard Gel w/ Acrylic Nail Tips</div>
+                <div class="menu-list-item-desc">Non-toxic hard gel over extended tips.</div>
+              </div>
+              <div class="menu-list-price">$120</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Quick Regular Nail Polish Change</div>
+              </div>
+              <div class="menu-list-price">$25</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Mini Mani Kids Gel</div>
+              </div>
+              <div class="menu-list-price">$28</div>
+            </div>
+          </div>
+          <div class="side-photo reveal"><img src="images/services/1.webp" alt="Gel manicure with soft blue French tips" loading="lazy"/></div>
         </div>
       </div>
     </div>
 
-    <!-- ======================== PEDICURE ======================== -->
+    <!-- PEDICURE -->
     <div id="pedicure" class="svc-section svc-section-ivory">
       <div class="container">
         <div class="svc-header reveal">
           <div class="svc-header-left">
-            <div class="svc-eyebrow">Pedicure Services</div>
-            <h2>Foot &amp; Leg Rituals</h2>
-            <p>Indulgent pedicures with premium soaks, exfoliation, restorative massage, and immaculate finishing. From a clean classic to our Signature ritual with hot stones — your feet deserve the best.</p>
+            <div class="svc-eyebrow">Pedicures</div>
+            <h2>Feet, Finally Looked After</h2>
+            <p>Every pedicure includes a soak, trim, shaping, cuticle care, lotion massage, hot towel and regular polish. Voesh products, individually packed.</p>
           </div>
           <div class="svc-header-cta">
             <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Pedicure</a>
           </div>
         </div>
 
-        <div class="menu-grid-4">
-
-          <article class="menu-card reveal" style="transition-delay:.04s">
-            <div class="menu-card-img">
-              <img src="images/classic-pedicure.jpeg" alt="Classic Pedicure — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Classic Pedicure</div>
-              <div class="menu-card-desc">Warm soak, nails trimmed and shaped, cuticle care, foot scrub, a relaxing massage and regular polish.</div>
-              <div class="chip-row"><span class="chip">Soak</span><span class="chip">Massage</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$38</span>
-                <span class="menu-card-time">45 min</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.08s">
-            <div class="menu-card-img">
-              <img src="images/spa-pedicure.jpeg" alt="Spa Pedicure — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Spa Pedicure</div>
-              <div class="menu-card-desc">Our Classic Pedicure plus a sea salt scrub and foot mask to exfoliate and refresh your feet and legs.</div>
-              <div class="chip-row"><span class="chip">Sea Salt Scrub</span><span class="chip">Foot Mask</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$48</span>
-                <span class="menu-card-time">45 min</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.12s">
-            <div class="menu-card-img">
-              <img src="images/organic-pedicure.jpeg" alt="Organic Dream Pedicure — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Organic Dream Pedicure</div>
-              <div class="menu-card-desc">Our Classic Pedicure with organic aromatherapy, sugar scrub, exfoliating mask and lotion massage. Add CBD for $5.</div>
-              <div class="chip-row"><span class="chip">Organic</span><span class="chip">Aromatherapy</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$50</span>
-                <span class="menu-card-time">45 min</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.16s">
-            <div class="menu-card-img">
-              <img src="images/gel-pedicure.jpeg" alt="No-Chip Pedicure — Luxo Nail Spa"/>
-              <div class="menu-card-img-badge">Popular</div>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">No-Chip Pedicure</div>
-              <div class="menu-card-desc">Our Classic Pedicure finished with no-chip gel polish for glossy, chip-free toes that last 2–3 weeks.</div>
-              <div class="chip-row"><span class="chip">Gel Polish</span><span class="chip">LED Cure</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$58</span>
-                <span class="menu-card-time">60 min</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.20s">
-            <div class="menu-card-img">
-              <img src="images/vocano-pedicure.jpeg" alt="Volcano Pedicure — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Volcano Pedicure</div>
-              <div class="menu-card-desc">A fizzing volcano crystal soak, scrub, and a collagen lotion massage made with organic ingredients. Add CBD for $5.</div>
-              <div class="chip-row"><span class="chip">Detox</span><span class="chip">Collagen</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$60</span>
-                <span class="menu-card-time">60 min</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.24s">
-            <div class="menu-card-img">
-              <img src="images/platinum-pedicure.jpeg" alt="Platinum Pedicure — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Platinum Pedicure</div>
-              <div class="menu-card-desc">Our Spa Pedicure plus a warm paraffin wax treatment to deeply moisturize and soften dry skin.</div>
-              <div class="chip-row"><span class="chip">Paraffin Wax</span><span class="chip">Hydrating</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$65</span>
-                <span class="menu-card-time">60 min</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.28s">
-            <div class="menu-card-img">
-              <img src="images/colagen-pedicure.jpeg" alt="Collagen Pedicure — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Collagen Pedicure</div>
-              <div class="menu-card-desc">Our Classic Pedicure with a collagen mask and lotion to soften and nourish skin and cuticles.</div>
-              <div class="chip-row"><span class="chip">Collagen</span><span class="chip">Nourishing</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$60</span>
-                <span class="menu-card-time">60 min</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="menu-card reveal" style="transition-delay:.32s">
-            <div class="menu-card-img">
-              <img src="images/golden-pedicure.jpeg" alt="Golden Pedicure — Luxo Nail Spa"/>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-name">Golden Pedicure</div>
-              <div class="menu-card-desc">Our Classic Pedicure with the premium Golden package, for a more indulgent spa-style treatment.</div>
-              <div class="chip-row"><span class="chip chip-gold">Premium</span><span class="chip chip-gold">Spa</span></div>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">$70</span>
-                <span class="menu-card-time">60 min</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- Signature Pedicure Feature Block -->
-        <div class="feature-block reveal" style="margin-top:24px;">
-          <div class="feature-block-content">
-            <div class="eyebrow">Our Most Indulgent</div>
-            <h3>Signature Pedicure</h3>
-            <p>Our Platinum Pedicure plus a hot stone massage: the most relaxing choice for tired, achy feet, when you really need to unwind.</p>
-            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-              <span style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-light);">$75</span>
-              <span style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);">60 min</span>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
-              <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Now</a>
-            </div>
-          </div>
-          <div class="feature-block-img"></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ======================== ENHANCEMENTS ======================== -->
-    <div id="enhancements" class="svc-section svc-section-cream">
-      <div class="container">
-        <div class="svc-header reveal">
-          <div class="svc-header-left">
-            <div class="svc-eyebrow">Nail Enhancement Services</div>
-            <h2>Acrylic, Ombre &amp; Pink + White</h2>
-            <p>Our full range of nail enhancement options — from classic acrylic sets and fills to ombre styles and the timeless pink &amp; white look. Strong, sculpted, and finished to last.</p>
-          </div>
-          <div class="svc-header-cta">
-            <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Enhancement</a>
-          </div>
-        </div>
-
-        <div class="menu-list reveal">
-          <div class="menu-list-head">
-            <h3>Acrylic Services</h3>
-            <p>Classic acrylic full sets and maintenance fills with no-chip options.</p>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Acrylic Full Set</div>
-              <div class="menu-list-item-desc">A full set of acrylic extensions, shaped to your length and finished with regular polish.</div>
-            </div>
-            <div class="menu-list-price">$40</div>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Acrylic Fill</div>
-              <div class="menu-list-item-desc">Fill the grown-out gap and reshape your acrylics, finished with regular polish.</div>
-            </div>
-            <div class="menu-list-price">$30</div>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Full Set with No-chip</div>
-              <div class="menu-list-item-desc">A full set of acrylic extensions finished with no-chip gel polish for long-lasting shine.</div>
-            </div>
-            <div class="menu-list-price">$55</div>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Fill with No-chip</div>
-              <div class="menu-list-item-desc">Fill and reshape your acrylics, finished with no-chip gel polish for long-lasting shine.</div>
-            </div>
-            <div class="menu-list-price">$45</div>
-          </div>
-        </div>
-
-        <div style="height:20px;"></div>
-
-        <div class="menu-list reveal">
-          <div class="menu-list-head">
-            <h3>Ombre Services</h3>
-            <p>Beautifully blended color gradients for a soft, elegant look.</p>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Ombre Full Set</div>
-              <div class="menu-list-item-desc">A full set with a soft, seamless color fade from base to tip.</div>
-            </div>
-            <div class="menu-list-price">$65</div>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Ombre Fill</div>
-              <div class="menu-list-item-desc">Fill and refresh your ombre set so the fade stays smooth.</div>
-            </div>
-            <div class="menu-list-price">$55</div>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Pink Ombre Fill</div>
-              <div class="menu-list-item-desc">Fill the pink base of your ombre set.</div>
-            </div>
-            <div class="menu-list-price">$45</div>
-          </div>
-        </div>
-
-        <div style="height:20px;"></div>
-
-        <div class="menu-list reveal">
-          <div class="menu-list-head">
-            <h3>Pink &amp; White Services</h3>
-            <p>The timeless Pink &amp; White look — clean, classic, and elegant.</p>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Pink &amp; White Full Set</div>
-              <div class="menu-list-item-desc">The timeless French look in acrylic: a natural pink base with crisp white tips that won’t chip like polish.</div>
-            </div>
-            <div class="menu-list-price">$65</div>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Pink &amp; White Fill</div>
-              <div class="menu-list-item-desc">Fill both the pink base and the white tips to keep your set fresh.</div>
-            </div>
-            <div class="menu-list-price">$55</div>
-          </div>
-          <div class="menu-list-item">
-            <div>
-              <div class="menu-list-item-name">Pink Fill</div>
-              <div class="menu-list-item-desc">Fill the pink base only, keeping your existing white tips.</div>
-            </div>
-            <div class="menu-list-price">$45</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ======================== ADD-ONS ======================== -->
-    <div id="add-ons" class="svc-section svc-section-bg">
-      <div class="container">
-        <div class="svc-header reveal">
-          <div class="svc-header-left">
-            <div class="svc-eyebrow">Additional Services</div>
-            <h2>Add-Ons &amp; Extras</h2>
-            <p>Customize your service with nail shape changes, length upgrades, French finishes, removals, repairs, and more. Pair any add-on with your core service for a fully tailored result.</p>
-          </div>
-        </div>
-
-        <div class="addon-grid reveal">
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Change Nail Shape</div>
-              <div class="addon-chip-desc">Reshape your nails to a new style.</div>
-            </div>
-            <div class="addon-chip-price">$5</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Cuticle Trim</div>
-              <div class="addon-chip-desc">Careful trimming of extra cuticle for a clean, neat finish.</div>
-            </div>
-            <div class="addon-chip-price">$10</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">3X Long Nails</div>
-              <div class="addon-chip-desc">Extra-extra-long length.</div>
-            </div>
-            <div class="addon-chip-price">$15</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">2X Long Nails</div>
-              <div class="addon-chip-desc">Extra-long length.</div>
-            </div>
-            <div class="addon-chip-price">$10</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">1X Long Nails</div>
-              <div class="addon-chip-desc">Long length.</div>
-            </div>
-            <div class="addon-chip-price">$5</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Almond French</div>
-              <div class="addon-chip-desc">A French tip shaped to an almond nail.</div>
-            </div>
-            <div class="addon-chip-price">$15</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Regular French</div>
-              <div class="addon-chip-desc">A classic white-tip French finish.</div>
-            </div>
-            <div class="addon-chip-price">$10</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Stiletto</div>
-              <div class="addon-chip-desc">A long, pointed stiletto shape.</div>
-            </div>
-            <div class="addon-chip-price">$10</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Oval / Almond / Coffin / Tapered</div>
-              <div class="addon-chip-desc">Choose oval, almond, coffin or tapered.</div>
-            </div>
-            <div class="addon-chip-price">$5</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">No-Chip / Dip Removal Only</div>
-              <div class="addon-chip-desc">Gentle soak-off removal of no-chip gel or dip, without a new service.</div>
-            </div>
-            <div class="addon-chip-price">$20</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Acrylic Removal Only</div>
-              <div class="addon-chip-desc">Safe removal of acrylic or Gel X, without a new service.</div>
-            </div>
-            <div class="addon-chip-price">$20</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Buff Shine</div>
-              <div class="addon-chip-desc">Buffed to a natural, polish-free shine.</div>
-            </div>
-            <div class="addon-chip-price">$7</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Toes Trim</div>
-              <div class="addon-chip-desc">Toenails trimmed and tidied.</div>
-            </div>
-            <div class="addon-chip-price">$15</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">Nails Trim</div>
-              <div class="addon-chip-desc">Fingernails trimmed and tidied.</div>
-            </div>
-            <div class="addon-chip-price">$10</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">1 Repair Only</div>
-              <div class="addon-chip-desc">Fix one broken nail.</div>
-            </div>
-            <div class="addon-chip-price">$5</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">1–2 Nail Repairs w/ Service</div>
-              <div class="addon-chip-desc">Fix 1–2 nails during your appointment.</div>
-            </div>
-            <div class="addon-chip-price">$5</div>
-          </div>
-          <div class="addon-chip">
-            <div>
-              <div class="addon-chip-name">3–4 Nail Repairs w/ Service</div>
-              <div class="addon-chip-desc">Fix 3–4 nails during your appointment.</div>
-            </div>
-            <div class="addon-chip-price">$10</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ======================== WAXING ======================== -->
-    <div id="waxing" class="svc-section svc-section-ivory">
-      <div class="container">
-        <div class="svc-header reveal">
-          <div class="svc-header-left">
-            <div class="svc-eyebrow">Waxing Services</div>
-            <h2>Smooth, Clean &amp; Cared-For</h2>
-            <p>Precision waxing from brows and lip to full face, underarm, Brazilian, and full leg. Professional, clean, and comfortable — with aftercare guidance to keep skin happy.</p>
-          </div>
-          <div class="svc-header-cta">
-            <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Waxing</a>
-          </div>
-        </div>
-
         <div class="wax-layout">
-
           <div class="menu-list reveal">
             <div class="menu-list-head">
-              <h3>Wax Menu</h3>
-              <p>All services performed by licensed technicians with high-quality wax.</p>
+              <h3>Pedicures Menu</h3>
+              <p>16 services · prices in USD</p>
             </div>
             <div class="menu-list-item">
               <div>
-                <div class="menu-list-item-name">Upper Lip</div>
-                <div class="menu-list-item-desc">Hair removed from above the upper lip.</div>
+                <div class="menu-list-item-name">Lemon Quench Pedi</div>
+                <div class="menu-list-item-desc">Sea mineral salt soak, foot scrub and massage lotion.</div>
               </div>
-              <div class="menu-list-price">$8</div>
+              <div class="menu-list-price">$39</div>
             </div>
             <div class="menu-list-item">
               <div>
-                <div class="menu-list-item-name">Chin</div>
-                <div class="menu-list-item-desc">Hair removed along the chin and jawline.</div>
-              </div>
-              <div class="menu-list-price">$10</div>
-            </div>
-            <div class="menu-list-item">
-              <div>
-                <div class="menu-list-item-name">Eyebrow Waxing</div>
-                <div class="menu-list-item-desc">Brows cleaned up and shaped. <em>15 min.</em></div>
-              </div>
-              <div class="menu-list-price">$12</div>
-            </div>
-            <div class="menu-list-item">
-              <div>
-                <div class="menu-list-item-name">Underarm Wax</div>
-                <div class="menu-list-item-desc">Hair removed from both underarms. <em>20 min.</em></div>
-              </div>
-              <div class="menu-list-price">$20</div>
-            </div>
-            <div class="menu-list-item">
-              <div>
-                <div class="menu-list-item-name">Full Face</div>
-                <div class="menu-list-item-desc">Unwanted hair removed from across the face. <em>45 min.</em></div>
+                <div class="menu-list-item-name">Lavender Relieve Pedi</div>
+                <div class="menu-list-item-desc">Sugar scrub, mud mask and massage butter.</div>
               </div>
               <div class="menu-list-price">$45</div>
             </div>
             <div class="menu-list-item">
               <div>
-                <div class="menu-list-item-name">Back Wax</div>
-                <div class="menu-list-item-desc">Hair removed from the full back. <em>45 min.</em></div>
+                <div class="menu-list-item-name">Eucalyptus Energy Boost</div>
               </div>
-              <div class="menu-list-price">$40</div>
+              <div class="menu-list-price">$55</div>
             </div>
             <div class="menu-list-item">
               <div>
-                <div class="menu-list-item-name">Brazilian Wax</div>
-                <div class="menu-list-item-desc">Hair removed from the bikini area. <em>30 min.</em></div>
+                <div class="menu-list-item-name">Cucumber Refresh Pedi</div>
+                <div class="menu-list-item-desc">Sea salt soak, moisture scrub, mud mask and massage lotion.</div>
+              </div>
+              <div class="menu-list-price">$55</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Vitamin Recharge Pedi</div>
+                <div class="menu-list-item-desc">50 minutes, 5 steps, with a hot stone massage.</div>
+              </div>
+              <div class="menu-list-price">$65</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Luxo Gold CBD Pedicure</div>
+                <div class="menu-list-item-desc">1 hr 15 min. Detox activator, collagen mask and collagen massage.</div>
+              </div>
+              <div class="menu-list-price">$92</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">The Indulgent CBD Treatment</div>
+                <div class="menu-list-item-desc">1 hr 30 min. Our 9-step collagen ritual with collagen socks.</div>
+              </div>
+              <div class="menu-list-price">$125</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Gel Polish Change on Toes</div>
+              </div>
+              <div class="menu-list-price">$35</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Quick Regular Polish Change</div>
+              </div>
+              <div class="menu-list-price">$25</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Acrylic Fill on Toes</div>
+              </div>
+              <div class="menu-list-price">$65</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Full Set Toes</div>
+              </div>
+              <div class="menu-list-price">$75</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">French Toes</div>
+              </div>
+              <div class="menu-list-price">$25</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Cat Eye Toes</div>
+              </div>
+              <div class="menu-list-price">$20</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Fill 2 Acrylic Toes</div>
+              </div>
+              <div class="menu-list-price">$10</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Kid Pedi Gel</div>
+              </div>
+              <div class="menu-list-price">$38</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Shine and Buff</div>
+              </div>
+              <div class="menu-list-price">$7</div>
+            </div>
+          </div>
+          <div class="side-photo reveal"><img src="images/services/2.webp" alt="Spa pedicure in progress" loading="lazy"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAIL DESIGNS -->
+    <div id="nail-designs" class="svc-section svc-section-bg">
+      <div class="container">
+        <div class="svc-header reveal">
+          <div class="svc-header-left">
+            <div class="svc-eyebrow">Nail Art</div>
+            <h2>A Little Art, or a Lot</h2>
+            <p>From a clean French line to fully custom hand-painted sets. Bring a photo and we will match it.</p>
+          </div>
+          <div class="svc-header-cta">
+            <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Nail Designs</a>
+          </div>
+        </div>
+
+        <div class="wax-layout">
+          <div class="menu-list reveal">
+            <div class="menu-list-head">
+              <h3>Nail Art Menu</h3>
+              <p>8 services · prices in USD</p>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">A-Line French Tips</div>
+              </div>
+              <div class="menu-list-price">$10</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Cat Eye</div>
+              </div>
+              <div class="menu-list-price">$25</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Metallic Chrome Base</div>
+              </div>
+              <div class="menu-list-price">$25</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Ombre Airbrush</div>
+              </div>
+              <div class="menu-list-price">$25</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Reverse Smile Line</div>
+              </div>
+              <div class="menu-list-price">$25</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Simple Designs w/ Pictures</div>
+              </div>
+              <div class="menu-list-price">$30</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Intricate Designs</div>
+              </div>
+              <div class="menu-list-price">$45</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Custom Designs</div>
+              </div>
+              <div class="menu-list-price">$60</div>
+            </div>
+          </div>
+          <div class="side-photo reveal"><img src="images/services/9.webp" alt="Swirled nail art on almond nails" loading="lazy"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTENSIONS -->
+    <div id="enhancements" class="svc-section svc-section-ivory">
+      <div class="container">
+        <div class="svc-header reveal">
+          <div class="svc-header-left">
+            <div class="svc-eyebrow">Overlays &amp; Extensions</div>
+            <h2>Length, Strength, Shine</h2>
+            <p>Gel-X, BIAB builder gel, hard gel, acrylic and SNS dip. Gel soak-off included, with a 7-day guarantee for touch-ups.</p>
+          </div>
+          <div class="svc-header-cta">
+            <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Extensions</a>
+          </div>
+        </div>
+
+        <div class="wax-layout">
+          <div class="menu-list reveal">
+            <div class="menu-list-head">
+              <h3>Overlays &amp; Extensions Menu</h3>
+              <p>8 services · prices in USD</p>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Gel-X Nails w/ Gel Polish</div>
+                <div class="menu-list-item-desc">Any shape and length, gel color included.</div>
+              </div>
+              <div class="menu-list-price">$87</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Builder Gel Nails w/ Gel Polish</div>
+                <div class="menu-list-item-desc">Non-toxic BIAB overlay that strengthens your natural nails.</div>
+              </div>
+              <div class="menu-list-price">$87</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Acrylic w/ Gel Polish</div>
+                <div class="menu-list-item-desc">Clear or color powder under your gel color.</div>
+              </div>
+              <div class="menu-list-price">$75</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Dip Powder w/ Removal</div>
+                <div class="menu-list-item-desc">SNS dip with air-dry or gel top coat.</div>
+              </div>
+              <div class="menu-list-price">$65</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Color Powder</div>
+              </div>
+              <div class="menu-list-price">$65</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Ombre / Pink &amp; White Full Set</div>
+                <div class="menu-list-item-desc">Two colors blended into a soft gradient.</div>
+              </div>
+              <div class="menu-list-price">$85</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Hard Gel w/ Tips</div>
+              </div>
+              <div class="menu-list-price">$120</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Sculptured Hard Gel w/ All Gel</div>
+              </div>
+              <div class="menu-list-price">$150</div>
+            </div>
+          </div>
+          <div class="side-photo reveal"><img src="images/services/3.webp" alt="E-file prep before an overlay" loading="lazy"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFILLS -->
+    <div id="infills" class="svc-section svc-section-bg">
+      <div class="container">
+        <div class="svc-header reveal">
+          <div class="svc-header-left">
+            <div class="svc-eyebrow">Infills</div>
+            <h2>Keep the Set Fresh</h2>
+            <p>We recommend an infill every 2–4 weeks, depending on how fast your nails grow.</p>
+          </div>
+          <div class="svc-header-cta">
+            <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Infills</a>
+          </div>
+        </div>
+
+        <div class="wax-layout">
+          <div class="menu-list reveal">
+            <div class="menu-list-head">
+              <h3>Infills Menu</h3>
+              <p>6 services · prices in USD</p>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Acrylic w/ Gel Polish</div>
+              </div>
+              <div class="menu-list-price">$65</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Colored Powder In-Fill</div>
+              </div>
+              <div class="menu-list-price">$65</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Gel-X Nails w/ Gel Polish</div>
+              </div>
+              <div class="menu-list-price">$72</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Builder Nails w/ Gel Polish</div>
+              </div>
+              <div class="menu-list-price">$72</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Ombre / Pink &amp; White</div>
+              </div>
+              <div class="menu-list-price">$75</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Hard Gel w/ All Gel</div>
+              </div>
+              <div class="menu-list-price">$90</div>
+            </div>
+          </div>
+          <div class="side-photo reveal"><img src="images/services/4.webp" alt="Gel polish being applied during an infill" loading="lazy"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD-ONS -->
+    <div id="add-ons" class="svc-section svc-section-ivory">
+      <div class="container">
+        <div class="svc-header reveal">
+          <div class="svc-header-left">
+            <div class="svc-eyebrow">Add-Ons &amp; Extras</div>
+            <h2>Make It Yours</h2>
+            <p>Pair any of these with your service.</p>
+          </div>
+        </div>
+
+        <div class="addon-grid reveal">
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">OPI Gel upgrade, from gel</div></div>
+            <div class="addon-chip-price">$5</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Removal, gel w/ service, hands</div></div>
+            <div class="addon-chip-price">$5</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Repairs w/o designs</div></div>
+            <div class="addon-chip-price">$5</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Removal, gel w/o service, hands</div></div>
+            <div class="addon-chip-price">$10</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Repairs w/ art</div></div>
+            <div class="addon-chip-price">$10</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Soak off acrylic/dip w/ service</div></div>
+            <div class="addon-chip-price">$10</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Soak off builder/hard gel w/ service</div></div>
+            <div class="addon-chip-price">$10</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Collagen Gloves Only</div></div>
+            <div class="addon-chip-price">$15</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Medium Curve French</div></div>
+            <div class="addon-chip-price">$15</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">White Chrome</div></div>
+            <div class="addon-chip-price">$15</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Soak off acrylic/dip w/o service</div></div>
+            <div class="addon-chip-price">$15</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Soak off builder/hard gel w/o service</div></div>
+            <div class="addon-chip-price">$15</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Paris Gel upgrade, from classic</div></div>
+            <div class="addon-chip-price">$17</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">OPI Gel upgrade, from classic</div></div>
+            <div class="addon-chip-price">$20</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Cat-Eyes</div></div>
+            <div class="addon-chip-price">$20</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">2 Acrylic Toes</div></div>
+            <div class="addon-chip-price">$20</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">No-Chip w/ French</div></div>
+            <div class="addon-chip-price">$25</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">VIP Green Tea Gloves &amp; Oil</div></div>
+            <div class="addon-chip-price">$25</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Deluxe VIP Glove Massage</div></div>
+            <div class="addon-chip-price">$40</div>
+          </div>
+          <div class="addon-chip">
+            <div><div class="addon-chip-name">Kids Polish Gel, Hands &amp; Feet</div></div>
+            <div class="addon-chip-price">$50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WAX & TINT -->
+    <div id="waxing-menu" class="svc-section svc-section-bg">
+      <div class="container">
+        <div class="svc-header reveal">
+          <div class="svc-header-left">
+            <div class="svc-eyebrow">Wax &amp; Tint</div>
+            <h2>Smooth Skin, Defined Brows</h2>
+            <p>Brow shaping includes a consultation, waxing, trimming and tweezing by our estheticians.</p>
+          </div>
+          <div class="svc-header-cta">
+            <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Wax &amp; Tint</a>
+          </div>
+        </div>
+
+        <div class="wax-layout">
+          <div class="menu-list reveal">
+            <div class="menu-list-head">
+              <h3>Wax &amp; Tint Menu</h3>
+              <p>10 services · prices in USD</p>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Chin</div>
+              </div>
+              <div class="menu-list-price">$10</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Upper Lip</div>
+              </div>
+              <div class="menu-list-price">$10</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Lower Lip</div>
+              </div>
+              <div class="menu-list-price">$10</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Cheeks</div>
+              </div>
+              <div class="menu-list-price">$20</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Eyebrow Wax</div>
+                <div class="menu-list-item-desc">Consultation, wax, trim and tweeze.</div>
+              </div>
+              <div class="menu-list-price">$20</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Underarms</div>
+              </div>
+              <div class="menu-list-price">$30</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Eyebrow Wax &amp; Tint</div>
+                <div class="menu-list-item-desc">Shaping plus a long-lasting tint.</div>
+              </div>
+              <div class="menu-list-price">$45</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Full Face</div>
+              </div>
+              <div class="menu-list-price">$65</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Half Arms</div>
+              </div>
+              <div class="menu-list-price">$70</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Half Legs</div>
+              </div>
+              <div class="menu-list-price">$80</div>
+            </div>
+          </div>
+          <div class="side-photo reveal"><img src="images/services/8.webp" alt="Brow wax by an esthetician" loading="lazy"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LASHES -->
+    <div id="lashes" class="svc-section svc-section-ivory">
+      <div class="container">
+        <div class="svc-header reveal">
+          <div class="svc-header-left">
+            <div class="svc-eyebrow">Lash Extensions</div>
+            <h2>Lashes, Your Way</h2>
+            <p>Classic, hybrid and volume sets with Xtreme Lash products, applied by licensed estheticians. Fills every 2–3 weeks keep them full.</p>
+          </div>
+          <div class="svc-header-cta">
+            <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Lashes</a>
+          </div>
+        </div>
+
+        <div class="wax-layout">
+          <div class="menu-list reveal">
+            <div class="menu-list-head">
+              <h3>Lash Extensions Menu</h3>
+              <p>9 services · prices in USD</p>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Mink Strip Eyelash</div>
+              </div>
+              <div class="menu-list-price">$35</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Tint</div>
+                <div class="menu-list-item-desc">Lash tint matched to you.</div>
+              </div>
+              <div class="menu-list-price">$35</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Individual Lash</div>
+              </div>
+              <div class="menu-list-price">$65</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Classic Fill</div>
+              </div>
+              <div class="menu-list-price">$70</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Hybrid Fill</div>
+              </div>
+              <div class="menu-list-price">$80</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Volume Fill</div>
+              </div>
+              <div class="menu-list-price">$90</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Classic Full Set</div>
+                <div class="menu-list-item-desc">Natural length and volume.</div>
+              </div>
+              <div class="menu-list-price">$110</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Hybrid Full Set</div>
+                <div class="menu-list-item-desc">A blend of classic and volume.</div>
+              </div>
+              <div class="menu-list-price">$120</div>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Volume Full Set</div>
+                <div class="menu-list-item-desc">Fuller, more dramatic lashes.</div>
+              </div>
+              <div class="menu-list-price">$130</div>
+            </div>
+          </div>
+          <div class="side-photo reveal"><img src="images/services/6.webp" alt="Lash extensions being applied" loading="lazy"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEAD SPA -->
+    <div id="head-spa" class="svc-section svc-section-bg">
+      <div class="container">
+        <div class="svc-header reveal">
+          <div class="svc-header-left">
+            <div class="svc-eyebrow">Head Spa</div>
+            <h2>Sixty Minutes to Unwind</h2>
+            <p>Scalp massage with plant-based shampoo, conditioner and serum, then our self-serve drying station.</p>
+          </div>
+          <div class="svc-header-cta">
+            <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Head Spa</a>
+          </div>
+        </div>
+
+        <div class="wax-layout">
+          <div class="menu-list reveal">
+            <div class="menu-list-head">
+              <h3>Head Spa Menu</h3>
+              <p>2 services · prices in USD</p>
+            </div>
+            <div class="menu-list-item">
+              <div>
+                <div class="menu-list-item-name">Head Spa, 30 minutes</div>
+                <div class="menu-list-item-desc">Express wash and scalp massage.</div>
               </div>
               <div class="menu-list-price">$50</div>
             </div>
             <div class="menu-list-item">
               <div>
-                <div class="menu-list-item-name">Full Leg Wax</div>
-                <div class="menu-list-item-desc">Hair removed from both legs, up to the bikini line. <em>60 min.</em></div>
+                <div class="menu-list-item-name">Head Spa, 1 hour</div>
+                <div class="menu-list-item-desc">Full scalp massage and serum hair treatment.</div>
               </div>
-              <div class="menu-list-price">$70</div>
+              <div class="menu-list-price">$100</div>
             </div>
           </div>
-
-          <div class="tips-card reveal">
-            <div class="svc-eyebrow">Prep &amp; Aftercare</div>
-            <h3>Get the Best Results</h3>
-            <div class="tip-row"><div class="tip-icon">📏</div><span>Hair should be at least ¼ inch long for effective waxing</span></div>
-            <div class="tip-row"><div class="tip-icon">🚿</div><span>Exfoliate the area 1–2 days before your appointment</span></div>
-            <div class="tip-row"><div class="tip-icon">☀️</div><span>Avoid sun, hot tubs, and heavy exercise for 24 hours after</span></div>
-            <div class="tip-row"><div class="tip-icon">🧴</div><span>Apply soothing lotion after your session to reduce redness</span></div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;">
-              <a class="btn btn-dark btn-sm" href="tel:+17736973198">Call Us</a>
-              <a class="btn btn-ghost btn-sm" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Now</a>
-            </div>
-          </div>
+          <div class="side-photo reveal"><img src="images/services/7.webp" alt="Head spa scalp treatment" loading="lazy"/></div>
         </div>
       </div>
     </div>
@@ -1041,8 +1161,8 @@
   <div class="cta-banner">
     <div class="container">
       <div class="eyebrow" style="justify-content:center;color:var(--gold-light);">Ready to Book?</div>
-      <h2>Experience the Victoria Difference</h2>
-      <p>Book online in seconds or call us to find the perfect service for you. Walk-ins always welcome.</p>
+      <h2>Your Chair Is Waiting</h2>
+      <p>Book online in seconds, or call us at (773) 697-3198. Walk-ins welcome when a tech is free.</p>
       <div class="cta-banner-actions">
         <a class="btn btn-primary" href="https://booking.spacepos.net/?id=rOJo!UgbRHU=" rel="noopener" target="_blank">Book Now</a>
         <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.2);" href="contact.html">Hours &amp; Location</a>
@@ -1143,7 +1263,7 @@
 
       // Update active tab on scroll
       const sections = Array.from(document.querySelectorAll('[id]')).filter(el =>
-        ['manicure','pedicure','enhancements','add-ons','waxing'].includes(el.id)
+        ['manicure','pedicure','nail-designs','enhancements','infills','add-ons','waxing-menu','lashes','head-spa'].includes(el.id)
       );
       const tabMap = {};
       tabs.forEach(b => tabMap[b.dataset.target] = b);
@@ -1160,7 +1280,7 @@
 
     })();
   </script>
-  <!-- Victoria chat bubble (same chat as the home page) -->
+  <!-- Chat bubble (same chat as the home page) -->
   <script src="victoria-chat.js"></script>
 </body>
 </html>
