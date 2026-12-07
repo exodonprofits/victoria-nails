@@ -555,7 +555,10 @@
     if (window._vcpRestored) {
       if (wasOpen) openChat(true);
     } else if (!closedBefore) {
-      setTimeout(() => {
+      // Phones: never open by itself (it would cover the whole first screen);
+      // the launcher bubble stays closed until the visitor taps it.
+      const isPhone = window.matchMedia ? window.matchMedia('(max-width: 700px)').matches : window.innerWidth <= 700;
+      if (!isPhone) setTimeout(() => {
         if (panel.classList.contains('vcp-open')) return;
         if (noAutoOpen) showTeaser();
         else openChat(true);

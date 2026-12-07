@@ -323,14 +323,14 @@
     }
     @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
     /* Logo size and phone header (same as the other pages; about.html was missing them) */
-    .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:var(--shadow-gold);background:var(--ivory);}
+    .brand-logo{width:auto;height:46px;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:transparent;}
     .cf-check{min-height:65px;margin:4px 0 12px;}
     .form-error{color:#ffb4a8;font-size:.85rem;margin:0 0 12px;}
     @media(max-width:620px){
       .topbar{font-size:.72rem;}
       .topbar .inner{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 0;}
       .nav{height:62px;}
-      .brand-logo{width:38px;height:38px;}
+      .brand-logo{width:auto;height:38px;}
       .brand-name{font-size:1.1rem;}
       .brand-tagline{display:none;}
     }
