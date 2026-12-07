@@ -86,7 +86,7 @@
       overflow:hidden;
       background:
         linear-gradient(135deg, rgba(26,23,20,.78) 0%, rgba(44,37,32,.58) 50%, rgba(184,149,106,.15) 100%),
-        url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=2200&q=80') center/cover no-repeat;
+        url('images/469943597_18336432232144778_3129587160119934405_n.jpg') center/cover no-repeat;
     }
     .page-hero::after{
       content:'';position:absolute;inset:0;
@@ -111,7 +111,7 @@
     .page-hero-photo{
       border-radius:var(--radius-lg);
       aspect-ratio:4/3;
-      background:url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      background:url('images/524150801_18362200273144778_8642025132739864632_n.jpg') center/cover no-repeat;
       box-shadow:0 24px 60px rgba(0,0,0,.3);
       border:1px solid rgba(255,255,255,.12);
       animation:heroFadeUp .9s .3s ease-out both;
@@ -187,6 +187,10 @@
     .team-card-fullname{font-size:.85rem;font-weight:500;color:var(--warm-gray);letter-spacing:.03em;}
     .team-card-actions{display:flex;gap:8px;margin-top:auto;}
 
+    .btn-tip{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:999px;background:var(--gold);color:#fff;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-decoration:none;transition:background .2s,transform .2s;}
+    .btn-tip:hover{background:#a07d55;transform:translateY(-1px);}
+    .btn-tip svg{width:14px;height:14px;stroke:#fff;flex-shrink:0;}
+    .team-card-initial{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:5rem;color:#fff;background:linear-gradient(150deg,var(--gold-light,#d4b896),var(--gold,#b8956a));}
     .btn-phone{
       flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
       padding:9px 10px;border-radius:8px;
@@ -424,11 +428,11 @@
         <div class="about-split">
           <div class="about-image-wrap reveal">
             <img class="about-main-img"
-              src="https://images.unsplash.com/photo-1519415943484-c2f11b5e3f4a?auto=format&fit=crop&w=900&q=80"
-              alt="Victoria Nails salon interior"/>
+              src="images/469858612_18336432220144778_8509147941250348687_n.jpg"
+              alt="Holiday nail art by Victoria Nails"/>
             <img class="about-accent-img"
-              src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80"
-              alt="Nail work close-up"/>
+              src="images/490995501_18352015072144778_1071678050029813891_n.jpg"
+              alt="Floral nail art close-up by Victoria Nails"/>
           </div>
           <div class="about-text reveal" style="transition-delay:.1s">
             <div class="section-label">Our Story</div>
@@ -469,331 +473,216 @@
           <div class="section-label">Our People</div>
           <h2>Meet Our Team</h2>
           <div class="divider"></div>
-          <p>Each of our technicians brings unique skill and personality. Tap the phone icon to copy their number, or visit their Venmo to leave a tip.</p>
+          <p>Each of our technicians brings unique skill and personality. Loved your nails? Tap Tip to thank your tech by Venmo, Cash App, PayPal or Zelle.</p>
         </div>
 
         <div class="team-grid">
-
           <!-- Annie -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_ebf1db0143a34d609d8223aba3be33ac~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Annie"/>
+              <img src="images/team/annie.jpg" alt="Annie, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Annie</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Anh Le</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('331-276-1188')" title="Copy phone number">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/anh-le-477" target="_blank" rel="noopener noreferrer" title="Tip on Venmo">
-                  <svg viewBox="0 0 24 24"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=05f95aef-f34a-499a-ae0f-e76d934dccc6" title="Tip Annie"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Annie</a>
               </div>
             </div>
           </article>
 
+          <!-- Chase -->
+          <article class="team-card reveal" style="transition-delay:.08s">
+            <div class="team-card-img">
+              <img src="images/team/chase.jpg" alt="Chase, nail technician at Victoria Nails" loading="lazy" width="300" height="360" onerror="this.outerHTML='&lt;div class=&quot;team-card-initial&quot; aria-hidden=&quot;true&quot;&gt;C&lt;/div&gt;'"/>
+              <div class="team-card-name-overlay">Chase</div>
+            </div>
+            <div class="team-card-body">
+              <div class="team-card-fullname">Chanchai Sophasai</div>
+              <div class="team-card-actions">
+                <a class="btn-tip" href="tip.html?tech=7e78f2e0-180d-4ea5-8a15-16edf5df4e50" title="Tip Chase"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Chase</a>
+              </div>
+            </div>
+          </article>
           <!-- Christina -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_adff17995e6046c0b88faa78f47cc809~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Christina"/>
+              <img src="images/team/christina.jpg" alt="Christina, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Christina</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Christina Gessert</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('815-540-2899')" title="Copy phone number">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/cgessert" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=a06ee311-2d39-48e6-8b2d-5c9a6f007061" title="Tip Christina"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Christina</a>
               </div>
             </div>
           </article>
-
           <!-- Crystal -->
           <article class="team-card reveal" style="transition-delay:.11s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_abc74a10b78d4e40bfadde3420e95194~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Crystal"/>
+              <img src="images/team/crystal.jpg" alt="Crystal, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Crystal</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Thu Trieu</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-208-2117')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/danh-trieu-2" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=7d9f0c93-10f4-4415-8cc7-5b3d8826884f" title="Tip Crystal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Crystal</a>
               </div>
             </div>
           </article>
-
           <!-- Dan -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_5f5a6c24c3a04eb893c47dd6dcaa3fdd~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Dan"/>
+              <img src="images/team/dan.jpg" alt="Dan, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Dan</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Danh Trieu</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-208-1041')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/danh-trieu-2" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=2492a710-4ce1-49e8-a0c0-36d0959770c7" title="Tip Dan"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Dan</a>
               </div>
             </div>
           </article>
-
           <!-- Jenny -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_2569b43c43114d249f4c4ab871f9a4b0~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Jenny"/>
+              <img src="images/team/jenny.jpg" alt="Jenny, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Jenny</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Jenny Nguyen</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-987-9821')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/jnguyen0312" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=f83da32b-bcec-4519-863f-f1bfa26fcf94" title="Tip Jenny"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Jenny</a>
               </div>
             </div>
           </article>
-
           <!-- Jimmy -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_5791b86a25954b8db59b68eb9aaace85~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Jimmy"/>
+              <img src="images/team/jimmy.jpg" alt="Jimmy, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Jimmy</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Jimmy Tran</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-429-8717')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/jtran112675" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=822316d1-f079-4ed3-888e-6c961bb0a2a0" title="Tip Jimmy"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Jimmy</a>
               </div>
             </div>
           </article>
-
           <!-- Julie -->
           <article class="team-card reveal" style="transition-delay:.11s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_32b3b0c8c53e49e98288c99be49c47bd~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Julie"/>
+              <img src="images/team/julie.jpg" alt="Julie, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Julie</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Phung Pham</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('630-818-7830')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/phung-pham-24" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=a47cb4a8-21b4-408c-aa45-e2c478c35ca2" title="Tip Julie"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Julie</a>
               </div>
             </div>
           </article>
-
           <!-- Karla -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_8c04bf319c7847059c697b20fa6984a5~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Karla"/>
+              <img src="images/team/karla.jpg" alt="Karla, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Karla</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Chanthala Bouyang</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('331-588-8887')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <span style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:8px;font-size:.75rem;color:var(--warm-gray);background:var(--ivory);border:1px solid var(--border-soft);">No Venmo</span>
+                <a class="btn-tip" href="tip.html?tech=016bfbf0-3cbd-44f4-a79d-8500c35c1323" title="Tip Karla"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Karla</a>
               </div>
             </div>
           </article>
-
           <!-- Kathy -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_475de93809f14fe09014120a3fc89eb7~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Kathy"/>
+              <img src="images/team/kathy.jpg" alt="Kathy, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Kathy</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Layla Le</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('773-787-7015')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/kathyle1977" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=c9d50938-be16-42b2-a507-5ea26a3ec848" title="Tip Kathy"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Kathy</a>
               </div>
             </div>
           </article>
-
           <!-- Kelly -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_f910c2d131bf45e1932f4e8f8ae58eb4~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Kelly"/>
+              <img src="images/team/kelly.jpg" alt="Kelly, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Kelly</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Mai Truong</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('847-312-7764')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/thuongvy" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=4cc22e76-53d6-40bf-9bf9-dfde27107532" title="Tip Kelly"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Kelly</a>
               </div>
             </div>
           </article>
-
-          <!-- Many -->
-          <article class="team-card reveal" style="transition-delay:.11s">
-            <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_fd3cec05c5a64d0387d4c06fbb4b4c80~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Many"/>
-              <div class="team-card-name-overlay">Many</div>
-            </div>
-            <div class="team-card-body">
-              <div class="team-card-fullname">Many</div>
-              <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('224-410-2669')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <span style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:8px;font-size:.75rem;color:var(--warm-gray);background:var(--ivory);border:1px solid var(--border-soft);">No Venmo</span>
-              </div>
-            </div>
-          </article>
-
           <!-- Mina -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_eb05d8fac0c5444db918825c53f3bd5b~mv2.png/v1/fill/w_400,h_480,al_c,q_85,enc_avif,quality_auto/IMG_2698_edited.png" alt="Mina"/>
+              <img src="images/team/mina.jpg" alt="Mina, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Mina</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Khanh Tran</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('224-600-3475')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/khanh-tran-257" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=03baccf6-8425-4abe-9e8a-33accc2360e7" title="Tip Mina"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Mina</a>
               </div>
             </div>
           </article>
-
           <!-- Pearl -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_fd3cec05c5a64d0387d4c06fbb4b4c80~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Pearl"/>
+              <div class="team-card-initial" aria-hidden="true">P</div>
               <div class="team-card-name-overlay">Pearl</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Panomvanh Chanthalusy</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('224-622-6584')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <span style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:8px;font-size:.75rem;color:var(--warm-gray);background:var(--ivory);border:1px solid var(--border-soft);">No Venmo</span>
+                <a class="btn-tip" href="tip.html?tech=2f504963-90e1-4d6c-836f-e0d655ff9654" title="Tip Pearl"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Pearl</a>
               </div>
             </div>
           </article>
-
           <!-- Sea -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_5ed9434317cc46c1af696094e15cfce1~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Sea"/>
+              <img src="images/team/sea.jpg" alt="Sea, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Sea</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Jessica Nguyen</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('657-259-8084')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <span style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:8px;font-size:.75rem;color:var(--warm-gray);background:var(--ivory);border:1px solid var(--border-soft);">No Venmo</span>
+                <a class="btn-tip" href="tip.html?tech=a5634b09-b1f0-491d-9003-7b17c091842f" title="Tip Sea"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Sea</a>
               </div>
             </div>
           </article>
-
           <!-- Tim -->
           <article class="team-card reveal" style="transition-delay:.11s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_20347522df2249eab531ac44b7cf8ae2~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Tim"/>
+              <img src="images/team/tim.jpg" alt="Tim, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Tim</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Toan Ho</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('630-881-4278')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/tho5219" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=1c0555b9-f044-4d6a-917b-baab40378df8" title="Tip Tim"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Tim</a>
               </div>
             </div>
           </article>
-
           <!-- Vivivan -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="https://static.wixstatic.com/media/570976_e0476ef7544d4547b1240f97069330d8~mv2.jpg/v1/fill/w_400,h_480,al_c,q_80,enc_avif,quality_auto/IMG_2698_edited.jpg" alt="Vivivan"/>
-              <div class="team-card-name-overlay">Vivivan</div>
+              <img src="images/team/vivian.jpg" alt="Vivian, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <div class="team-card-name-overlay">Vivian</div>
             </div>
             <div class="team-card-body">
               <div class="team-card-fullname">Tuyen Pham</div>
               <div class="team-card-actions">
-                <button class="btn-phone" onclick="copyPhone('707-941-1276')">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-.52a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                  Copy #
-                </button>
-                <a class="btn-venmo" href="https://venmo.com/tuyen-pham-55" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.1 1c.7 1.3 1 2.6 1 4.2 0 4.4-3.8 10.1-6.9 14.1H6.4L3.5 2.1l6.1-.6 1.5 12c1.4-2.4 3.1-6.1 3.1-8.6 0-1.4-.2-2.3-.6-3.1L19.1 1z"/></svg>
-                  Venmo
-                </a>
+                <a class="btn-tip" href="tip.html?tech=0b9e4a62-ee8f-4d8c-a450-43a2f0fb268d" title="Tip Vivian"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Tip Vivian</a>
               </div>
             </div>
           </article>
@@ -930,7 +819,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2025 by Victoria Nails. All rights reserved.</span>
+        <span>© 2026 by Victoria Nails. All rights reserved.</span>
         <span>349 Randall Road, South Elgin, IL</span>
       </div>
     </div>
