@@ -154,6 +154,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   min-width: 0;
   flex: 1;
 }
+.team-realname { font-family: inherit; font-size: .62em; font-weight: 400; color: var(--muted, #8a7f78); letter-spacing: 0; }
 .team-name {
   font-family: 'DM Serif Display', serif;
   font-size: 19px;
@@ -544,7 +545,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
   // 4. Employees (only active + only those with handles)
   const empRows = await salonGet('employees', {
-    select: 'id,display_name,work_role,photo_url,status',
+    select: 'id,display_name,full_name,work_role,photo_url,status',
     business_id: `eq.${BUSINESS_ID}`,
     id: `in.(${empIdList.join(',')})`,
     status: 'eq.active',
@@ -601,6 +602,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     state.employees.forEach(emp => {
       const displayName = emp.display_name || 'Staff';
+      // Real name in parentheses: clients see it in Venmo/Zelle/Cash App, so it
+      // tells them they're paying the right tech. Skipped when it's the same name.
+      const realName = String(emp.full_name || '').trim();
+      const showReal = realName && realName.toLowerCase() !== displayName.toLowerCase();
       const initials = getInitials(displayName);
       const h = state.handles[emp.id];
       const isDirect = directTechId && emp.id === directTechId;
@@ -627,7 +632,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
               : escapeHtml(initials)
           }</div>
           <div class="team-info">
-            <div class="team-name">${escapeHtml(displayName)}</div>
+            <div class="team-name">${escapeHtml(displayName)}${showReal ? ` <span class="team-realname">(${escapeHtml(realName)})</span>` : ''}</div>
             ${emp.work_role ? `<div class="team-role">${escapeHtml(emp.work_role)}</div>` : ''}
             ${h.custom_message ? `<div class="team-msg">${escapeHtml(h.custom_message)}</div>` : ''}
           </div>
