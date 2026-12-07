@@ -827,7 +827,7 @@
           } catch (_) { finish(null); }
         });
       }
-      loadTurnstile().catch(() => {});   // load early so the check is quick at Submit
+      if (!DEMO) loadTurnstile().catch(() => {});   // load early so the check is quick at Submit (not in demo)
 
       // ---------- Sticky header ----------
       const hdr = document.getElementById('site-header');
@@ -1105,6 +1105,6 @@
     })();
   </script>
   <!-- Victoria chat bubble (same chat as the home page) -->
-  <script src="victoria-chat.js"></script>
+  <script src="victoria-chat.js" data-auto-open="no"></script>
 </body>
 </html>
