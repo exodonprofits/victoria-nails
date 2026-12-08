@@ -93,7 +93,7 @@ img{ width:100%; display:block; height:auto; }
   color:var(--gold-light);
   transition:color var(--transition);
 }
-.topbar a:hover{ color:#fff; }
+.topbar a:hover{color:var(--gold-light,#d4b896);}
 .topbar-dot{ color:var(--gold); margin:0 6px; }
 
 /* ───────────────────────────────────────
