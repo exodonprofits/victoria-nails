@@ -8,15 +8,15 @@
   --blush:      #e8cfc3;
   --cream:      #faf7f4;
   --ivory:      #f2ede8;
-  --charcoal:   #1a1714;
+  --charcoal:   #342113;
   --ink:        #2c2520;
   --warm-gray:  #7a6e68;
   --border:     rgba(184,149,106,.18);
   --border-soft:rgba(184,149,106,.10);
 
-  --shadow-soft: 0 4px 24px rgba(26,23,20,.06);
-  --shadow-med:  0 8px 40px rgba(26,23,20,.10);
-  --shadow-lg:   0 20px 60px rgba(26,23,20,.14);
+  --shadow-soft: 0 4px 24px rgba(52,33,19,.06);
+  --shadow-med:  0 8px 40px rgba(52,33,19,.10);
+  --shadow-lg:   0 20px 60px rgba(52,33,19,.14);
   --shadow-gold: 0 8px 32px rgba(184,149,106,.22);
 
   --radius:   12px;
@@ -332,7 +332,7 @@ header.scrolled{
   inset:0;
   z-index:1;
   background:
-    linear-gradient(135deg, rgba(26,23,20,.75) 0%, rgba(26,23,20,.40) 60%, rgba(184,149,106,.10) 100%),
+    linear-gradient(135deg, rgba(52,33,19,.75) 0%, rgba(52,33,19,.40) 60%, rgba(184,149,106,.10) 100%),
     radial-gradient(ellipse 80% 60% at 60% 50%, rgba(184,149,106,.08) 0%, transparent 70%);
 }
 
@@ -595,7 +595,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
   content:'';
   position:absolute;
   inset:0;
-  background:linear-gradient(to top, rgba(26,23,20,.55) 0%, transparent 55%);
+  background:linear-gradient(to top, rgba(52,33,19,.55) 0%, transparent 55%);
 }
 
 .service-card-label{
