@@ -405,3 +405,14 @@ html:not(.vcp-home) .vcp-launcher { bottom: 24px; }
 /* compact phone greeting */
 .vcp-teaser.vcp-teaser-sm{max-width:none;width:auto;left:auto;right:84px;padding:10px 34px 10px 14px;font-size:.88rem;white-space:nowrap;border-radius:999px;}
 .vcp-teaser.vcp-teaser-sm .vcp-teaser-x{top:50%;transform:translateY(-50%);right:8px;}
+
+/* ═══ Victoria's photo as her avatar (Dec 2026) ═══
+   Her avatars carry aria-hidden="true" (the visitor's say "You"); the emoji
+   stays in the markup as a fallback and is hidden here. */
+.vcp-avatar,
+.msg-avatar[aria-hidden="true"] {
+  background: #ecd6c0 url('images/victoria-avatar.webp') center / cover no-repeat;
+  font-size: 0; color: transparent;
+}
+.vcp-avatar { border: 2px solid #fff; box-shadow: 0 2px 10px rgba(52,33,19,.22); }
+.msg-avatar[aria-hidden="true"] { border: 1.5px solid rgba(184,149,106,.45); }
