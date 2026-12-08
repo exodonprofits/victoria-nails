@@ -383,3 +383,21 @@ html:not(.vcp-home) .vcp-launcher { bottom: 24px; }
 .vcp-note { color: #7a6e68; }
 .vc-tech-btn { background: #fff; color: #2c2520; border: 1px solid #b8956a; }
 .vc-tech-btn:hover { background: #b8956a; color: #fff; }
+
+/* ═══ More distinct from the page (Dec 2026): tan-gold header, gold edge and halo ═══ */
+.victoria-chat-panel {
+  border: 1.5px solid rgba(184,149,106,.6);
+  box-shadow: 0 0 0 5px rgba(184,149,106,.14), 0 28px 80px rgba(52,33,19,.30), 0 6px 20px rgba(52,33,19,.12);
+}
+.vcp-header {
+  background: linear-gradient(135deg, #ecd6c0 0%, #d8b48e 100%);
+  border-bottom: 1px solid rgba(140,105,70,.35);
+}
+.vcp-name { color: #342113; }
+.vcp-status-text { color: #5a4232; }
+.vcp-status-dot { border-color: #ecd6c0; }
+.vcp-avatar { border-color: rgba(255,255,255,.75); box-shadow: 0 2px 8px rgba(52,33,19,.15); }
+.vcp-close { background: rgba(255,255,255,.55); color: #342113; }
+.vcp-close:hover { background: rgba(255,255,255,.85); }
+.vcp-prompts, .vcp-input-row, .vcp-note { background: #f1e2d5; }
+.vcp-prompts { border-top: 1px solid rgba(184,149,106,.4); }

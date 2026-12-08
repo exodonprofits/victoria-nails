@@ -273,7 +273,9 @@
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
     .cf-check{min-height:65px;margin:4px 0 12px;}
     .form-error{color:#b3261e;font-size:.85rem;margin:0 0 12px;}
-  </style>
+    /* phones: the walk-ins line always stays on one line; the font scales with the screen width */
+  @media(max-width:620px){ .topbar .inner > div:first-child{white-space:nowrap;font-size:min(.72rem,2.72vw);letter-spacing:.04em;} }
+</style>
 </head>
 
 <body>

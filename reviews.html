@@ -212,7 +212,9 @@
       main{padding-bottom:80px;}
     }
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
-  </style>
+    /* phones: the walk-ins line always stays on one line; the font scales with the screen width */
+  @media(max-width:620px){ .topbar .inner > div:first-child{white-space:nowrap;font-size:min(.72rem,2.72vw);letter-spacing:.04em;} }
+</style>
 </head>
 
 <body>

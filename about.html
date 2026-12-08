@@ -338,7 +338,9 @@
       .brand-name{font-size:1.1rem;}
       .brand-tagline{display:none;}
     }
-  </style>
+    /* phones: the walk-ins line always stays on one line; the font scales with the screen width */
+  @media(max-width:620px){ .topbar .inner > div:first-child{white-space:nowrap;font-size:min(.72rem,2.72vw);letter-spacing:.04em;} }
+</style>
 </head>
 
 <body>

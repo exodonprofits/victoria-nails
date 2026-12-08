@@ -301,7 +301,9 @@
     .party-fact .num.sym{font-size:2.4rem;line-height:1.25;}
     .svc-checks label{display:inline-flex;width:auto;margin:0;white-space:nowrap;text-transform:none;letter-spacing:0;font-weight:400;font-size:.9rem;color:var(--ink);}
     .form-label{display:block;font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--charcoal);margin-bottom:8px;}
-  </style>
+    /* phones: the walk-ins line always stays on one line; the font scales with the screen width */
+  @media(max-width:620px){ .topbar .inner > div:first-child{white-space:nowrap;font-size:min(.72rem,2.72vw);letter-spacing:.04em;} }
+</style>
 </head>
 
 <body>
