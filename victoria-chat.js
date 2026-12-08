@@ -52,7 +52,7 @@
 
   var panel = el('div', { cls: 'victoria-chat-panel', id: 'vcpPanel', role: 'region', 'aria-label': 'Chat with Victoria' }, [
     el('div', { cls: 'vcp-header' }, [
-      el('div', { cls: 'vcp-avatar' }, ['💅', el('div', { cls: 'vcp-status-dot' })]),
+      el('div', { cls: 'vcp-avatar' }, ['💁‍♀️', el('div', { cls: 'vcp-status-dot' })]),
       el('div', { cls: 'vcp-info' }, [
         el('div', { cls: 'vcp-name', text: "Hi, I'm Victoria 💅" }),
         el('div', { cls: 'vcp-status-text', text: 'Your personal nail concierge · Online & ready to help' }),
@@ -61,7 +61,7 @@
     ]),
     el('div', { cls: 'vcp-messages', id: 'vcpMessages', 'aria-live': 'polite', 'aria-label': 'Chat messages' }, [
       el('div', { cls: 'msg', id: 'openingMsg', style: 'opacity:0;transition:opacity .5s;' }, [
-        el('div', { cls: 'msg-avatar', 'aria-hidden': 'true', text: '💅' }),
+        el('div', { cls: 'msg-avatar', 'aria-hidden': 'true', text: '💁‍♀️' }),
         el('div', { cls: 'msg-bubble' }, [
           "Hi there! I'm Victoria, your personal nail concierge at ", el('strong', { text: 'Victoria Nails' }), ' in South Elgin. 🌸',
           el('br'), el('br'),
@@ -572,7 +572,7 @@
       const user = r && r.who === 'user';
       const av = document.createElement('div');
       av.className = 'msg-avatar';
-      av.textContent = user ? 'You' : '💅';
+      av.textContent = user ? 'You' : '💁‍♀️';
       if (!user) av.setAttribute('aria-hidden', 'true');
       const b = document.createElement('div');
       b.className = 'msg-bubble';
@@ -737,7 +737,7 @@
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
       .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
       .replace(/\n/g,'<br/>');
-    div.innerHTML = `<div class="msg-avatar" aria-hidden="true">💅</div><div class="msg-bubble">${formatted}</div>`;
+    div.innerHTML = `<div class="msg-avatar" aria-hidden="true">💁‍♀️</div><div class="msg-bubble">${formatted}</div>`;
     div.style.opacity = '0'; div.style.transition = 'opacity .4s';
     wrap.appendChild(div);
     requestAnimationFrame(() => { div.style.opacity = '1'; });
@@ -751,7 +751,7 @@
     const row = document.createElement('div');
     row.className = 'msg';
     row.id = 'typingRow';
-    row.innerHTML = `<div class="msg-avatar" aria-hidden="true">💅</div>
+    row.innerHTML = `<div class="msg-avatar" aria-hidden="true">💁‍♀️</div>
       <div class="typing-indicator" aria-label="Victoria is typing">
         <div class="typing-dot"></div>
         <div class="typing-dot"></div>
@@ -808,7 +808,7 @@
   function scroll() { var w = msgs(); if (w) w.scrollTop = w.scrollHeight; }
   function bubble(who, nodes) {
     var w = msgs(); if (!w) return;
-    var av = el('div', { cls: 'msg-avatar', text: who === 'user' ? 'You' : '💅' });
+    var av = el('div', { cls: 'msg-avatar', text: who === 'user' ? 'You' : '💁‍♀️' });
     if (who !== 'user') av.setAttribute('aria-hidden', 'true');
     var body = el('div', { cls: 'msg-bubble' }, nodes);
     var row = el('div', { cls: who === 'user' ? 'msg user' : 'msg' }, [av, body]);
