@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>Leave a Tip</title>
-<link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💅</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<title>Tip Your Technician | Victoria Nails, South Elgin</title>
+<meta name="description" content="Thank your Victoria Nails technician with a tip by Venmo, Cash App, PayPal or Zelle. Pick your tech and tap the app you use."/>
+<link rel="icon" href="images/victoria-logo-sm.png" type="image/png"/>
+<link rel="apple-touch-icon" href="images/victoria-logo-sm.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <meta name="gs-config" content="/shared/config.json"/>
 <style>
 /* ═══════════════════════════════════════════════════════════════
@@ -307,6 +309,43 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     margin-top: 0;
   }
 }
+
+/* ═══ Victoria Nails look (Dec 2026): site fonts and colors ═══ */
+:root{
+  --bg:#faf7f4; --s1:#ffffff; --s2:#f5ede4; --s3:#efe3d6;
+  --border:rgba(184,149,106,.20); --border2:rgba(184,149,106,.42);
+  --ink:#342113; --mid:#7a6e68; --muted:#9c8f86;
+  --blush:#b8956a; --amber:#b8956a;
+}
+body{font-family:'Jost',sans-serif;background:linear-gradient(180deg,#f5ede4 0,#faf7f4 260px);}
+.salon-header{margin-bottom:22px;}
+.salon-logo{width:76px;height:76px;border-radius:50%;background:#342113;padding:0;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 2px rgba(184,149,106,.55),0 8px 24px rgba(52,33,19,.18) !important;margin-bottom:12px;}
+.salon-logo img{width:100%;height:100%;object-fit:cover;display:block;}
+.salon-logo-link{border-radius:50%;}
+.salon-name{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;color:#342113;letter-spacing:.01em;}
+.salon-tagline{font-size:15px;color:var(--mid);margin-top:4px;}
+.prompt{font-family:'Cormorant Garamond',serif;font-size:22px;color:#342113;font-style:italic;margin-bottom:16px;}
+.team-row{border-radius:18px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(52,33,19,.04);}
+.team-row.is-direct{border:1.5px solid #b8956a;box-shadow:0 0 0 4px rgba(184,149,106,.14),0 8px 22px rgba(52,33,19,.10);}
+.team-name{font-family:'Cormorant Garamond',serif;font-weight:600;color:#342113;}
+.team-role{color:#9c8f86;}
+.team-avatar{box-shadow:0 0 0 2px #fff,0 0 0 3.5px rgba(184,149,106,.45);}
+.pay-chip{background:#faf5ef;border-color:rgba(184,149,106,.25);}
+.pay-chip:hover{background:#f5ede4;border-color:rgba(184,149,106,.5);}
+.state-card h2{font-family:'Cormorant Garamond',serif;font-weight:600;color:#342113;font-size:26px;}
+.toast{background:#342113;}
+.after-visit{margin-top:34px;text-align:center;background:#fff;border:1px solid var(--border);border-radius:20px;padding:26px 20px;box-shadow:0 4px 18px rgba(52,33,19,.06);}
+.after-visit h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;color:#342113;margin-bottom:6px;}
+.after-visit p{color:var(--mid);font-size:14.5px;max-width:420px;margin:0 auto 16px;}
+.after-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.av-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;}
+.av-gold{background:#b8956a;color:#fff;box-shadow:0 6px 20px rgba(184,149,106,.35);}
+.av-ghost{border:1px solid rgba(184,149,106,.6);color:#342113;background:#fff;}
+@media(max-width:480px){.after-actions{flex-direction:column;}.av-btn{width:100%;}}
+.footer{border-top-color:var(--border);color:var(--mid);font-size:13px;line-height:1.8;}
+.footer a{color:#342113;}
+.footer .powered{font-size:11.5px;color:var(--muted);}
+.footer .powered a{color:var(--mid);}
 </style>
 </head>
 <body>
@@ -316,10 +355,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   <!-- ── SALON HEADER ── -->
   <div class="salon-header">
     <a href="index.html" class="salon-logo-link">
-      <div class="salon-logo" id="salonLogo">💅</div>
+      <div class="salon-logo" id="salonLogo"><img src="images/victoria-logo-sm.png" alt="Victoria Nails"/></div>
     </a>
     <div class="salon-name" id="salonName">Loading…</div>
-    <div class="salon-tagline">Thank you for visiting — leave a tip below</div>
+    <div class="salon-tagline">Thank you for visiting! Leave a tip for your technician below.</div>
   </div>
 
   <!-- ── TEAM LIST (rows on desktop, cards on mobile) ── -->
@@ -338,8 +377,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <p>Ask your technician or the front desk — they'll get you sorted.</p>
   </div>
 
+  <div class="after-visit">
+    <h2>Loved your visit?</h2>
+    <p>A quick Google review helps your technician and our small salon more than you know.</p>
+    <div class="after-actions">
+      <a class="av-btn av-gold" href="https://www.google.com/search?q=Victoria+Nails+South+Elgin+IL#lrd=0x0:0x0,3" target="_blank" rel="noopener">Leave a Google Review</a>
+      <a class="av-btn av-ghost" href="https://booking.galaxyaccess.us/victoria349" target="_blank" rel="noopener">Book Your Next Visit</a>
+    </div>
+  </div>
+
   <div class="footer">
-    Powered by <a href="https://salongenie.ai" target="_blank">Salon Genie</a>
+    <a href="index.html">victorianailssalon.com</a> · <a href="tel:+18479319359">(847) 931-9359</a><br>
+    <span class="powered">Powered by <a href="https://salongenie.ai" target="_blank" rel="noopener">Salon Genie</a></span>
   </div>
 </div>
 
@@ -461,7 +510,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   
   // If no logo in database, use the default Victoria Nails logo
   if (!logoUrl) {
-    logoUrl = '/images/victoria-logo.png';
+    logoUrl = 'images/victoria-logo-sm.png';
     console.log('No logo in database, using default:', logoUrl);
   }
   
