@@ -659,7 +659,15 @@
       teaser.className = 'vcp-teaser';
       teaser.setAttribute('role', 'button');
       teaser.setAttribute('tabindex', '0');
-      teaser.textContent = "\u{1F44B} Hi! I'm Victoria. I can book your appointment, check openings, and answer questions about services, prices and specials.";
+      const small = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+      teaser.textContent = small
+        ? "\u{1F44B} Questions? Ask Victoria"
+        : "\u{1F44B} Hi! I'm Victoria. I can book your appointment, check openings, and answer questions about services, prices and specials.";
+      if (small) teaser.classList.add('vcp-teaser-sm');
+      // a hello, not a banner: it leaves by itself after 8 seconds or once the visitor scrolls a screen
+      setTimeout(() => hideTeaser(), 8000);
+      const onScroll = () => { if (window.scrollY > window.innerHeight) { hideTeaser(); window.removeEventListener('scroll', onScroll); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
       const x = document.createElement('button');
       x.className = 'vcp-teaser-x';
       x.setAttribute('aria-label', 'Dismiss');
@@ -674,8 +682,8 @@
       document.body.appendChild(teaser);
     }
 
-    // Open by default on every screen, phones included (Jimmy, Dec 5). Pages
-    // with a form (data-auto-open="no") show only the greeting bubble.
+    // New visitors see a short greeting next to the bubble on every page
+    // (Dec 8; it used to open full screen, Dec 5).
     // Once the visitor closes it, it stays closed on later pages and later
     // visits (localStorage) until they open it themselves.
     // Mid-conversation (restored from the last page): open again only if it
@@ -690,8 +698,8 @@
     } else if (!closedBefore) {
       setTimeout(() => {
         if (panel.classList.contains('vcp-open')) return;
-        if (noAutoOpen) showTeaser();
-        else openChat(true);
+        // Never opens over the page by itself (Dec 8): a short greeting instead.
+        showTeaser();
       }, 1200);
     }
     // Close on Escape

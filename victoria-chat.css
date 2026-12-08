@@ -401,3 +401,7 @@ html:not(.vcp-home) .vcp-launcher { bottom: 24px; }
 .vcp-close:hover { background: rgba(255,255,255,.85); }
 .vcp-prompts, .vcp-input-row, .vcp-note { background: #f1e2d5; }
 .vcp-prompts { border-top: 1px solid rgba(184,149,106,.4); }
+
+/* compact phone greeting */
+.vcp-teaser.vcp-teaser-sm{max-width:none;width:auto;left:auto;right:84px;padding:10px 34px 10px 14px;font-size:.88rem;white-space:nowrap;border-radius:999px;}
+.vcp-teaser.vcp-teaser-sm .vcp-teaser-x{top:50%;transform:translateY(-50%);right:8px;}
