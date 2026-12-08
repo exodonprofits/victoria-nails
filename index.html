@@ -405,7 +405,10 @@
   }
   @media(min-width:621px) { .book-float { display: inline-flex; align-items: center; gap: 7px; } }
   @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-  </style>
+    @media(max-width:620px){ .tb-long{display:none;} .topbar{letter-spacing:.05em;} }
+  /* phones: slideshow dots on the left, clear of the chat bubble */
+  @media(max-width:620px){ .hero-bottom-inner{flex-direction:column;align-items:flex-start;gap:12px;} .hero-dots{padding-left:2px;} }
+</style>
   <link rel="icon" href="victoria-logo.png" type="image/png"/>
   <link rel="apple-touch-icon" href="victoria-logo.png"/>
 </head>
@@ -416,7 +419,7 @@
   <!-- Topbar -->
   <div class="topbar">
     <div class="container inner">
-      <div>✦ Walk-ins welcome<span class="topbar-dot">·</span>Same-day appointments available</div>
+      <div>✦ Walk-ins welcome<span class="topbar-dot">·</span>Same-day appointments<span class="tb-long"> available</span></div>
       <div>
         <a href="tel:+18479319359">(847) 931-9359</a>
         <span class="topbar-dot">·</span>

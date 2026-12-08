@@ -289,7 +289,8 @@
       .menu-grid-4,.menu-grid-3,.menu-grid-2{grid-template-columns:1fr;}
     }
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
-  </style>
+    @media(max-width:620px){ .tb-long{display:none;} .topbar{letter-spacing:.05em;} }
+</style>
 </head>
 
 <body>
@@ -297,7 +298,7 @@
   <!-- Topbar -->
   <div class="topbar">
     <div class="container inner">
-      <div>✦ Walk-ins welcome<span class="topbar-dot">·</span>Same-day appointments available</div>
+      <div>✦ Walk-ins welcome<span class="topbar-dot">·</span>Same-day appointments<span class="tb-long"> available</span></div>
       <div>
         <a href="tel:+18479319359">(847) 931-9359</a>
         <span class="topbar-dot">·</span>
