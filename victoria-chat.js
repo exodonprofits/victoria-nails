@@ -54,7 +54,7 @@
     el('div', { cls: 'vcp-header' }, [
       el('div', { cls: 'vcp-avatar' }, ['💁‍♀️', el('div', { cls: 'vcp-status-dot' })]),
       el('div', { cls: 'vcp-info' }, [
-        el('div', { cls: 'vcp-name', text: "Hi, I'm Victoria 💅" }),
+        el('div', { cls: 'vcp-name', text: "Hi, I'm Victoria" }),
         el('div', { cls: 'vcp-status-text', text: 'Your personal nail concierge · Online & ready to help' }),
       ]),
       el('button', { cls: 'vcp-close', id: 'vcpClose', 'aria-label': 'Close chat', text: '✕' }),
@@ -243,7 +243,7 @@
     removeTyping();
     isBusy = false;
     if (!data) {
-      addVictoriaBubble("I'm having a little trouble right now — please try again, or call us at (847) 931-9359. We'd love to help! 💅");
+      addVictoriaBubble("I'm having a little trouble right now — please try again, or call us at (847) 931-9359. We'd love to help!");
       // The reason is for us, not the visitor: it goes to the browser console
       // (DevTools) instead of showing "code: network" under the message.
       console.warn('[victoria-chat] no reply:', why);
@@ -402,7 +402,7 @@
     form.style.cssText = 'margin:8px 12px 4px 12px;background:#1e1e1e;border:1px solid #d4a96a44;border-radius:14px;padding:16px;';
     form.innerHTML = `
       <div style="font-size:13px;color:#d4a96a;font-weight:600;margin-bottom:12px;">
-        📅 ${slot.label} &nbsp;·&nbsp; 💅 ${slot.tech_name}
+        📅 ${slot.label} &nbsp;·&nbsp; ${slot.tech_name}
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <input id="vc-name" type="text" placeholder="Your name *"
@@ -436,7 +436,7 @@
 
     document.getElementById('vc-cancel-btn').onclick = () => {
       form.remove();
-      addVictoriaBubble("No problem! Let me know if you'd like to try a different time. 💅");
+      addVictoriaBubble("No problem! Let me know if you'd like to try a different time.");
     };
 
     document.getElementById('vc-confirm-btn').onclick = async () => {
@@ -728,6 +728,8 @@
 
   /* Victoria reply bubble */
   function addVictoriaBubble(text) {
+    // No 💅 in Victoria's messages (the server's replies start with one)
+    text = String(text == null ? '' : text).replace(/\s*\u{1F485}\uFE0F?\s*/gu, ' ').replace(/ {2,}/g, ' ').trim();
     const wrap = document.getElementById('vcpMessages');
     if (!wrap) return;
     const div = document.createElement('div');
