@@ -273,7 +273,8 @@
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
     .cf-check{min-height:65px;margin:4px 0 12px;}
     .form-error{color:#b3261e;font-size:.85rem;margin:0 0 12px;}
-    @media(max-width:620px){ .tb-long{display:none;} .topbar{letter-spacing:.05em;} }
+    /* phones: the walk-ins line always stays on one line; the font scales with the screen width */
+  @media(max-width:620px){ .topbar .inner > div:first-child{white-space:nowrap;font-size:min(.72rem,2.72vw);letter-spacing:.04em;} }
 </style>
 </head>
 
@@ -282,7 +283,7 @@
   <!-- Topbar -->
   <div class="topbar">
     <div class="container inner">
-      <div>✦ Walk-ins welcome<span class="topbar-dot">·</span>Same-day appointments<span class="tb-long"> available</span></div>
+      <div>✦ Walk-ins welcome<span class="topbar-dot">·</span>Same-day appointments available</div>
       <div>
         <a href="tel:+18479319359">(847) 931-9359</a>
         <span class="topbar-dot">·</span>
