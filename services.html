@@ -391,6 +391,7 @@
       <div class="service-tabs" role="tablist">
         <button class="tab-btn active" data-target="manicure">Manicure</button>
         <button class="tab-btn" data-target="pedicure">Pedicure</button>
+        <button class="tab-btn" data-target="combos">Combos</button>
         <button class="tab-btn" data-target="enhancements">Enhancements</button>
         <button class="tab-btn" data-target="add-ons">Add-Ons</button>
         <button class="tab-btn" data-target="waxing">Waxing</button>
@@ -684,6 +685,71 @@
           <div class="feature-block-img"></div>
         </div>
 
+      </div>
+    </div>
+
+    <!-- ======================== COMBOS & PACKAGES ======================== -->
+    <div id="combos" class="svc-section svc-section-bg">
+      <div class="container">
+        <div class="svc-header reveal">
+          <div class="svc-header-left">
+            <div class="svc-eyebrow">Combos &amp; Packages</div>
+            <h2>Manicure + Pedicure, Together</h2>
+            <p>Hands and feet in one visit, for less than booking them separately. Bringing a group, a bridal party or a birthday? See our <a href="parties.html" style="color:var(--gold);text-decoration:underline;">party packages and perks</a>.</p>
+          </div>
+          <div class="svc-header-cta">
+            <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book a Combo</a>
+          </div>
+        </div>
+
+        <div class="menu-grid-3">
+
+          <article class="menu-card reveal" style="transition-delay:.04s">
+            <div class="menu-card-img">
+              <img src="images/classic-pedicure.jpeg" alt="Mani-Pedi Combo, Victoria Nails" loading="lazy"/>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Mani-Pedi Combo</div>
+              <div class="menu-card-desc">Our Classic Manicure and Classic Pedicure together, with regular polish in your choice of color.</div>
+              <div class="chip-row"><span class="chip">Classic Manicure</span><span class="chip">Classic Pedicure</span><span class="chip">Save $3</span></div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$60</span>
+                <span class="menu-card-time">75 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" style="transition-delay:.08s">
+            <div class="menu-card-img">
+              <img src="images/503109209_18357027343144778_7384205237066764042_n.jpg" alt="Bridal Mani-Pedi, Victoria Nails" loading="lazy"/>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Bridal Mani-Pedi</div>
+              <div class="menu-card-desc">A No-Chip Manicure for 2–3 weeks of shine and a relaxing Spa Pedicure. Perfect before the big day.</div>
+              <div class="chip-row"><span class="chip">No-Chip Manicure</span><span class="chip">Spa Pedicure</span><span class="chip">Save $3</span></div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$85</span>
+                <span class="menu-card-time">about 1 hr 45 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" style="transition-delay:.12s">
+            <div class="menu-card-img">
+              <img src="images/gel-pedicure.jpeg" alt="Wedding Glow, Victoria Nails" loading="lazy"/>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Wedding Glow</div>
+              <div class="menu-card-desc">No-Chip on both hands and toes, so your shine lasts from the wedding through the honeymoon.</div>
+              <div class="chip-row"><span class="chip">No-Chip Manicure</span><span class="chip">No-Chip Pedicure</span><span class="chip">Save $3</span></div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$95</span>
+                <span class="menu-card-time">about 2 hrs</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
       </div>
     </div>
 
@@ -1135,7 +1201,7 @@
 
       // Update active tab on scroll
       const sections = Array.from(document.querySelectorAll('[id]')).filter(el =>
-        ['manicure','pedicure','enhancements','add-ons','waxing'].includes(el.id)
+        ['manicure','pedicure','combos','enhancements','add-ons','waxing'].includes(el.id)
       );
       const tabMap = {};
       tabs.forEach(b => tabMap[b.dataset.target] = b);
