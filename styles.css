@@ -8,15 +8,15 @@
   --blush:      #e8cfc3;
   --cream:      #faf7f4;
   --ivory:      #f2ede8;
-  --charcoal:   #1a1714;
+  --charcoal:   #342113;
   --ink:        #2c2520;
   --warm-gray:  #7a6e68;
   --border:     rgba(184,149,106,.18);
   --border-soft:rgba(184,149,106,.10);
 
-  --shadow-soft: 0 4px 24px rgba(26,23,20,.06);
-  --shadow-med:  0 8px 40px rgba(26,23,20,.10);
-  --shadow-lg:   0 20px 60px rgba(26,23,20,.14);
+  --shadow-soft: 0 4px 24px rgba(52,33,19,.06);
+  --shadow-med:  0 8px 40px rgba(52,33,19,.10);
+  --shadow-lg:   0 20px 60px rgba(52,33,19,.14);
   --shadow-gold: 0 8px 32px rgba(184,149,106,.22);
 
   --radius:   12px;
@@ -76,7 +76,7 @@ img{ width:100%; display:block; height:auto; }
 ─────────────────────────────────────── */
 .topbar{
   background:var(--charcoal);
-  color:rgba(255,255,255,.72);
+  color:rgba(252,245,235,.88);
   font-size:.82rem;
   font-weight:400;
   letter-spacing:.08em;
@@ -332,7 +332,7 @@ header.scrolled{
   inset:0;
   z-index:1;
   background:
-    linear-gradient(135deg, rgba(26,23,20,.75) 0%, rgba(26,23,20,.40) 60%, rgba(184,149,106,.10) 100%),
+    linear-gradient(135deg, rgba(52,33,19,.75) 0%, rgba(52,33,19,.40) 60%, rgba(184,149,106,.10) 100%),
     radial-gradient(ellipse 80% 60% at 60% 50%, rgba(184,149,106,.08) 0%, transparent 70%);
 }
 
@@ -461,7 +461,7 @@ header.scrolled{
   font-size:.76rem;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:rgba(255,255,255,.6);
+  color:rgba(252,245,235,.88);
   margin-top:4px;
 }
 
@@ -474,7 +474,7 @@ header.scrolled{
   font-size:.72rem;
   letter-spacing:.2em;
   text-transform:uppercase;
-  color:rgba(255,255,255,.42);
+  color:rgba(252,245,235,.78);
   display:flex;
   align-items:center;
   gap:10px;
@@ -510,7 +510,7 @@ header.scrolled{
   font-size:.76rem;
   letter-spacing:.16em;
   text-transform:uppercase;
-  color:rgba(255,255,255,.52);
+  color:rgba(252,245,235,.88);
 }
 .marquee-track span::after{
   content:'✦';
@@ -595,7 +595,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
   content:'';
   position:absolute;
   inset:0;
-  background:linear-gradient(to top, rgba(26,23,20,.55) 0%, transparent 55%);
+  background:linear-gradient(to top, rgba(52,33,19,.55) 0%, transparent 55%);
 }
 
 .service-card-label{
@@ -670,7 +670,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
 }
 
 #why .section-title h2{ color:#fff; }
-#why .section-title p{ color:rgba(255,255,255,.55); }
+#why .section-title p{ color:rgba(252,245,235,.88); }
 #why .section-label{ color:var(--gold-light); }
 #why .section-label::before{ background:var(--gold-light); }
 
@@ -710,7 +710,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
   font-size:1.25rem;
   margin-bottom:10px;
 }
-.why-card p{ color:rgba(255,255,255,.52); font-size:.92rem; }
+.why-card p{ color:rgba(252,245,235,.88); font-size:.92rem; }
 
 /* ───────────────────────────────────────
    GALLERY
@@ -986,7 +986,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
 .page-hero-content{ position:relative; z-index:2; }
 .page-hero .hero-eyebrow{ color:var(--gold-light); margin-bottom:18px; }
 .page-hero h1{ color:#fff; margin-bottom:18px; }
-.page-hero p{ color:rgba(255,255,255,.6); font-size:1.05rem; max-width:50ch; margin:0 auto; }
+.page-hero p{ color:rgba(252,245,235,.88); font-size:1.05rem; max-width:50ch; margin:0 auto; }
 
 /* ── Quick-info strip ── */
 .quick-strip{ background:var(--gold); }
@@ -1122,7 +1122,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
   font-size:.78rem;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:rgba(255,255,255,.42);
+  color:rgba(252,245,235,.78);
   margin-bottom:4px;
 }
 .contact-detail-text span{
@@ -1148,7 +1148,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
   margin-bottom:10px;
 }
 .hours-status.open{ background:rgba(74,197,120,.14); color:#5fd98a; border:1px solid rgba(74,197,120,.22); }
-.hours-status.closed{ background:rgba(255,255,255,.08); color:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.1); }
+.hours-status.closed{ background:rgba(255,255,255,.08); color:rgba(252,245,235,.78); border:1px solid rgba(255,255,255,.1); }
 .hours-status-dot{ width:6px; height:6px; border-radius:50%; background:currentColor; }
 
 /* Hours table */
@@ -1162,7 +1162,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
   font-size:.9rem;
 }
 .hours-row:last-child{ border-bottom:none; }
-.hours-day{ color:rgba(255,255,255,.6); }
+.hours-day{ color:rgba(252,245,235,.88); }
 .hours-time{ color:rgba(255,255,255,.9); font-weight:500; }
 .hours-today{
   background:rgba(184,149,106,.08);
@@ -1187,7 +1187,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
   border:1px solid rgba(255,255,255,.12);
   font-size:.78rem; font-weight:500;
   letter-spacing:.06em; text-transform:uppercase;
-  color:rgba(255,255,255,.72);
+  color:rgba(252,245,235,.88);
   transition:background .2s, border-color .2s, color .2s;
 }
 .social-link:hover{
@@ -1304,7 +1304,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
 }
 .team-teaser-text .section-label{ color:var(--gold-light); margin-bottom:12px; }
 .team-teaser-text h2{ color:#fff; margin-bottom:10px; }
-.team-teaser-text p{ color:rgba(255,255,255,.6); max-width:42ch; }
+.team-teaser-text p{ color:rgba(252,245,235,.88); max-width:42ch; }
 .team-teaser-cta{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:24px; }
 .team-avatar-stack{ display:flex; }
 .team-avatar{
@@ -1405,7 +1405,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
   font-size:.82rem;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:rgba(255,255,255,.45);
+  color:rgba(252,245,235,.78);
   margin-bottom:2px;
 }
 .contact-detail-text span{
@@ -1436,7 +1436,7 @@ section{ padding:clamp(72px,8vw,120px) 0; }
   font-weight:500;
   letter-spacing:.06em;
   text-transform:uppercase;
-  color:rgba(255,255,255,.72);
+  color:rgba(252,245,235,.88);
   transition:background .2s, border-color .2s, color .2s;
 }
 .social-link:hover{
@@ -1502,7 +1502,7 @@ textarea{ resize:vertical; min-height:130px; }
 ─────────────────────────────────────── */
 footer{
   background:var(--charcoal);
-  color:rgba(255,255,255,.6);
+  color:rgba(252,245,235,.88);
   padding:clamp(48px,6vw,80px) 0 32px;
   border-top:1px solid rgba(255,255,255,.06);
 }
@@ -1529,7 +1529,7 @@ footer{
 }
 .footer-brand p{
   font-size:.88rem;
-  color:rgba(255,255,255,.45);
+  color:rgba(252,245,235,.78);
   max-width:32ch;
   line-height:1.7;
 }
@@ -1540,13 +1540,13 @@ footer{
   font-weight:600;
   letter-spacing:.18em;
   text-transform:uppercase;
-  color:rgba(255,255,255,.35);
+  color:var(--gold-light,#d4b896);
   margin-bottom:18px;
 }
 .footer-col a{
   display:block;
   font-size:.88rem;
-  color:rgba(255,255,255,.55);
+  color:rgba(252,245,235,.88);
   margin-bottom:10px;
   transition:color .2s;
 }
@@ -1559,10 +1559,10 @@ footer{
   gap:16px;
   flex-wrap:wrap;
   font-size:.78rem;
-  color:rgba(255,255,255,.3);
+  color:rgba(252,245,235,.62);
 }
-.footer-bottom a{ color:rgba(255,255,255,.4); }
-.footer-bottom a:hover{ color:rgba(255,255,255,.7); }
+.footer-bottom a{ color:rgba(252,245,235,.78); }
+.footer-bottom a:hover{ color:rgba(252,245,235,.88); }
 
 /* ───────────────────────────────────────
    FLOATING BOOK BTN
