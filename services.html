@@ -14,11 +14,11 @@
     :root{
       --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
-      --charcoal:#1a1714; --ink:#2c2520; --warm-gray:#7a6e68;
+      --charcoal:#342113; --ink:#2c2520; --warm-gray:#7a6e68;
       --border:rgba(184,149,106,.18); --border-soft:rgba(184,149,106,.10);
-      --shadow-soft:0 4px 24px rgba(26,23,20,.06);
-      --shadow-med:0 8px 40px rgba(26,23,20,.10);
-      --shadow-lg:0 20px 60px rgba(26,23,20,.14);
+      --shadow-soft:0 4px 24px rgba(52,33,19,.06);
+      --shadow-med:0 8px 40px rgba(52,33,19,.10);
+      --shadow-lg:0 20px 60px rgba(52,33,19,.14);
       --shadow-gold:0 8px 32px rgba(184,149,106,.22);
       --radius:12px; --radius-lg:20px;
       --ring:0 0 0 3px rgba(184,149,106,.22);
@@ -40,10 +40,10 @@
     .container{max-width:1220px;margin:0 auto;padding:0 28px;}
 
     /* Topbar */
-    .topbar{background:var(--charcoal);color:rgba(255,255,255,.6);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;}
+    .topbar{background:var(--charcoal);color:rgba(252,245,235,.88);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;}
     .topbar .inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;}
-    .topbar a{color:var(--gold-light);transition:color .2s;}
-    .topbar a:hover{color:#fff;}
+    .topbar a{color:#fcf5eb;font-weight:500;transition:color .2s;}
+    .topbar a:hover{color:var(--gold-light,#d4b896);}
     .topbar-dot{color:var(--gold);margin:0 6px;}
 
     /* Header */
@@ -88,7 +88,7 @@
       padding:clamp(72px,9vw,120px) 0;
       overflow:hidden;
       background:
-        linear-gradient(135deg, rgba(26,23,20,.78) 0%, rgba(44,37,32,.58) 50%, rgba(184,149,106,.12) 100%),
+        linear-gradient(135deg, rgba(52,33,19,.78) 0%, rgba(44,37,32,.58) 50%, rgba(184,149,106,.12) 100%),
         url('images/b8583971442d48568f1d10b9554b4238.jpg') center/cover no-repeat;
     }
     .page-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 65% 50%, rgba(184,149,106,.1) 0%, transparent 70%);}
@@ -97,7 +97,7 @@
     .eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);display:flex;align-items:center;gap:10px;margin-bottom:20px;}
     .eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold-light);}
     .page-hero h1{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.22);margin-bottom:18px;}
-    .page-hero .lead{font-size:1rem;color:rgba(255,255,255,.72);max-width:46ch;margin-bottom:32px;line-height:1.7;}
+    .page-hero .lead{font-size:1rem;color:rgba(252,245,235,.88);max-width:46ch;margin-bottom:32px;line-height:1.7;}
     .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
     .page-hero-photo{border-radius:var(--radius-lg);aspect-ratio:4/3;background:url('images/be0604d6040d0cb8768e97db94f49382.jpg') center/cover no-repeat;box-shadow:0 24px 60px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);animation:heroFadeUp .9s .3s ease-out both;}
     @keyframes heroFadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
@@ -107,7 +107,7 @@
     .stats-row{display:flex;justify-content:center;gap:clamp(28px,4vw,72px);flex-wrap:wrap;}
     .stat-item{text-align:center;}
     .stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;color:var(--gold-light);line-height:1;}
-    .stat-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:6px;}
+    .stat-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(252,245,235,.78);margin-top:6px;}
 
     /* Sections */
     section{padding:clamp(60px,7vw,100px) 0;}
@@ -197,8 +197,8 @@
     .feature-block-content .eyebrow{color:var(--gold-light);}
     .feature-block-content .eyebrow::before{background:var(--gold-light);}
     .feature-block-content h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,2.5vw,2.2rem);color:#fff;font-weight:500;}
-    .feature-block-content p{color:rgba(255,255,255,.6);font-size:.93rem;line-height:1.7;}
-    .feature-block-img{background:url('483447510_18347405995144778_3152467201551757641_n.jpg') center/cover no-repeat;min-height:300px;}
+    .feature-block-content p{color:rgba(252,245,235,.88);font-size:.93rem;line-height:1.7;}
+    .feature-block-img{background:url('images/483447510_18347405995144778_3152467201551757641_n.jpg') center/cover no-repeat;min-height:300px;}
 
     /* Chip tags */
     .chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
@@ -221,18 +221,18 @@
     /* CTA Banner */
     .cta-banner{background:var(--charcoal);padding:clamp(52px,6vw,80px) 0;text-align:center;}
     .cta-banner h2{color:#fff;margin-bottom:16px;}
-    .cta-banner p{color:rgba(255,255,255,.55);font-size:.95rem;margin-bottom:32px;max-width:50ch;margin-left:auto;margin-right:auto;}
+    .cta-banner p{color:rgba(252,245,235,.88);font-size:.95rem;margin-bottom:32px;max-width:50ch;margin-left:auto;margin-right:auto;}
     .cta-banner-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 
     /* Footer */
-    footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
+    footer{background:var(--charcoal);color:rgba(252,245,235,.88);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
     .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
-    .footer-brand p{font-size:.88rem;color:rgba(255,255,255,.45);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px;}
-    .footer-col a{display:block;font-size:.88rem;color:rgba(255,255,255,.55);margin-bottom:10px;transition:color .2s;}
+    .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
+    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
-    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(255,255,255,.3);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
 
     /* Float */
     .floatbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:999;display:none;width:min(500px,calc(100% - 24px));padding:10px;border-radius:18px;background:rgba(250,247,244,.96);border:1px solid var(--border);box-shadow:var(--shadow-lg);backdrop-filter:blur(12px);}
@@ -283,28 +283,24 @@
       .menu-list-item{padding:13px 16px;gap:10px;}
       .service-tabs-wrap{top:62px;}
       .svc-section{padding:clamp(40px,6vw,60px) 0;}
-      main{padding-bottom:80px;}
+      main{padding-bottom:0;}
     }
     @media(max-width:380px){
       .menu-grid-4,.menu-grid-3,.menu-grid-2{grid-template-columns:1fr;}
     }
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
-  </style>
+    /* phones: the walk-ins line always stays on one line; the font scales with the screen width */
+  @media(max-width:620px){ .topbar .inner > div:first-child{white-space:nowrap;font-size:min(.72rem,2.72vw);letter-spacing:.04em;} }
+
+  /* small phones: keep the header inside the screen (no sideways scroll) */
+  @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} .nav-cta{gap:8px;} }
+  @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
+  @media(max-width:370px){ .brand-text{display:none;} }
+</style>
 </head>
 
 <body>
 
-  <!-- Topbar -->
-  <div class="topbar">
-    <div class="container inner">
-      <div>✦ Walk-ins welcome<span class="topbar-dot">·</span>Same-day appointments available</div>
-      <div>
-        <a href="tel:+18479319359">(847) 931-9359</a>
-        <span class="topbar-dot">·</span>
-        <a href="contact.html">Hours &amp; Location</a>
-      </div>
-    </div>
-  </div>
 
   <!-- Header -->
   <header id="site-header">
@@ -320,6 +316,7 @@
         <a class="active" href="services.html">Services</a>
         <a href="gallery.html">Gallery</a>
         <a href="reviews.html">Reviews</a>
+        <a href="parties.html">Parties</a>
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-cta">
@@ -334,8 +331,10 @@
         <a href="services.html">Services <span>→</span></a>
         <a href="gallery.html">Gallery <span>→</span></a>
         <a href="reviews.html">Reviews <span>→</span></a>
+        <a href="parties.html">Parties &amp; Bridal <span>→</span></a>
         <a href="contact.html">Contact <span>→</span></a>
-        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Appointment <span>→</span></a>
+        <a href="tip.html">Tip Your Tech <span>→</span></a>
+        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
       </div>
     </div>
   </header>
@@ -349,7 +348,7 @@
           <h1>Every Service, Elevated</h1>
           <p class="lead">From classic manicures to elegant nail enhancements, luxury pedicures to full-service waxing — everything you need, all in one place.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Appointment</a>
+            <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           </div>
         </div>
         <div class="page-hero-photo" role="img" aria-label="Victoria Nails nail art service"></div>
@@ -387,6 +386,7 @@
       <div class="service-tabs" role="tablist">
         <button class="tab-btn active" data-target="manicure">Manicure</button>
         <button class="tab-btn" data-target="pedicure">Pedicure</button>
+        <button class="tab-btn" data-target="combos">Combos</button>
         <button class="tab-btn" data-target="enhancements">Enhancements</button>
         <button class="tab-btn" data-target="add-ons">Add-Ons</button>
         <button class="tab-btn" data-target="waxing">Waxing</button>
@@ -418,10 +418,10 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Classic Manicure</div>
-              <div class="menu-card-desc">Trim, shape, and buff nails followed by cuticle care and polish application.</div>
+              <div class="menu-card-desc">Nails trimmed, shaped and buffed, with cuticle care and your choice of regular polish.</div>
               <div class="chip-row"><span class="chip">Regular Polish</span><span class="chip">Cuticle Care</span></div>
               <div class="menu-card-footer">
-                <span class="menu-card-price">$20</span>
+                <span class="menu-card-price">$25</span>
                 <span class="menu-card-time">30 min</span>
               </div>
             </div>
@@ -429,28 +429,44 @@
 
           <article class="menu-card reveal" style="transition-delay:.08s">
             <div class="menu-card-img">
-              <img src="images/497194434_18353988445144778_1697815634990731622_n.jpg" alt="Gel Manicure — Victoria Nails"/>
+              <img src="images/497194434_18353988445144778_1697815634990731622_n.jpg" alt="No-Chip Manicure — Victoria Nails"/>
               <div class="menu-card-img-badge">Popular</div>
             </div>
             <div class="menu-card-body">
-              <div class="menu-card-name">Gel Manicure</div>
-              <div class="menu-card-desc">Nail shaping and cuticle care with gel polish application for long-lasting, high-shine color.</div>
+              <div class="menu-card-name">No-Chip Manicure</div>
+              <div class="menu-card-desc">Nails shaped and cuticles tidied, finished with no-chip gel polish cured under LED for glossy color that lasts 2–3 weeks.</div>
               <div class="chip-row"><span class="chip">Gel Polish</span><span class="chip">LED Cure</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$40</span>
-                <span class="menu-card-time">45 min</span>
+                <span class="menu-card-time">60 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" style="transition-delay:.10s">
+            <div class="menu-card-img">
+              <img src="images/469943597_18336432232144778_3129587160119934405_n.jpg" alt="No-Chip Manicure + Strengthener — Victoria Nails"/>
+              <div class="menu-card-img-badge">New</div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">No-Chip Manicure + Strengthener</div>
+              <div class="menu-card-desc">Nail shaping and cuticle care, then two thin layers of soft builder gel applied before your no-chip gel color, to strengthen weak, thin or peeling nails while they grow. Lasts 2–3 weeks.</div>
+              <div class="chip-row"><span class="chip chip-gold">Builder Gel Base</span><span class="chip">Weak Nails</span></div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$50</span>
+                <span class="menu-card-time">60 min</span>
               </div>
             </div>
           </article>
 
           <article class="menu-card reveal" style="transition-delay:.12s">
             <div class="menu-card-img">
-              <img src="images/500579432_18355554520144778_1408243905823369086_n.jpg" alt="Dipping Nails — Victoria Nails"/>
+              <img src="images/500579432_18355554520144778_1408243905823369086_n.jpg" alt="Dip Powder — Victoria Nails"/>
             </div>
             <div class="menu-card-body">
-              <div class="menu-card-name">Dipping Nails</div>
-              <div class="menu-card-desc">Classic French tip design with nail shaping, cuticle care, and polish application.</div>
-              <div class="chip-row"><span class="chip">Dip Powder</span><span class="chip">French Tip</span></div>
+              <div class="menu-card-name">Dip Powder</div>
+              <div class="menu-card-desc">Nails shaped and cuticles tidied, then layers of colored dip powder sealed for strong, long-lasting color (2–4 weeks).</div>
+              <div class="chip-row"><span class="chip">Dip Powder</span><span class="chip">Lasts 2–4 Weeks</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$50</span>
                 <span class="menu-card-time">60 min</span>
@@ -465,7 +481,7 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Gel X</div>
-              <div class="menu-card-desc">A popular soft gel extension system combining the ease of press-on nails with the durability and finish of gel nails.</div>
+              <div class="menu-card-desc">Soft gel extensions in one step: the ease of press-ons with the strength and shine of gel, shaped to the length you want.</div>
               <div class="chip-row"><span class="chip chip-gold">Soft Gel</span><span class="chip chip-gold">Extensions</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$65</span>
@@ -480,7 +496,7 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Builder Gel Fill</div>
-              <div class="menu-card-desc">Perfect for extending the life of your gel enhancements — filling the growth gap, reshaping, and reinforcing your nails for strength and durability.</div>
+              <div class="menu-card-desc">Fill the grown-out gap, reshape and reinforce your builder gel for strong, natural-looking nails.</div>
               <div class="chip-row"><span class="chip">Fill</span><span class="chip">Reshape</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$65</span>
@@ -495,7 +511,7 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Builder Gel Set</div>
-              <div class="menu-card-desc">A thicker, more viscous gel used to create strong, durable extensions or overlays — designed to build structure and shape on natural nails.</div>
+              <div class="menu-card-desc">A strong, structured gel built over your natural nails or as extensions, for a smooth shape that resists breaking.</div>
               <div class="chip-row"><span class="chip chip-gold">Full Set</span><span class="chip chip-gold">Strong Build</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$75</span>
@@ -530,11 +546,11 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Classic Pedicure</div>
-              <div class="menu-card-desc">Basic pedicure treatment including nail shaping, cuticle care, foot scrub, massage, and nail polish application.</div>
+              <div class="menu-card-desc">Warm soak, nails trimmed and shaped, cuticle care, foot scrub, a relaxing massage and regular polish.</div>
               <div class="chip-row"><span class="chip">Soak</span><span class="chip">Massage</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$38</span>
-                <span class="menu-card-time">30 min</span>
+                <span class="menu-card-time">45 min</span>
               </div>
             </div>
           </article>
@@ -545,7 +561,7 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Spa Pedicure</div>
-              <div class="menu-card-desc">Pedicure plus sea salt and foot mask. Ideal for exfoliating your feet and legs.</div>
+              <div class="menu-card-desc">Our Classic Pedicure plus a sea salt scrub and foot mask to exfoliate and refresh your feet and legs.</div>
               <div class="chip-row"><span class="chip">Sea Salt Scrub</span><span class="chip">Foot Mask</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$48</span>
@@ -560,7 +576,7 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Organic Dream Pedicure</div>
-              <div class="menu-card-desc">Classic pedicure with special organic aromatherapy, sugar scrubs, exfoliation mask, and lotion massage. <em>Add $5 for CBD.</em></div>
+              <div class="menu-card-desc">Our Classic Pedicure with organic aromatherapy, sugar scrub, exfoliating mask and lotion massage. Add CBD for $5.</div>
               <div class="chip-row"><span class="chip">Organic</span><span class="chip">Aromatherapy</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$50</span>
@@ -571,16 +587,16 @@
 
           <article class="menu-card reveal" style="transition-delay:.16s">
             <div class="menu-card-img">
-              <img src="images/gel-pedicure.jpeg" alt="Gel Pedicure — Victoria Nails"/>
+              <img src="images/gel-pedicure.jpeg" alt="No-Chip Pedicure — Victoria Nails"/>
               <div class="menu-card-img-badge">Popular</div>
             </div>
             <div class="menu-card-body">
-              <div class="menu-card-name">Gel Pedicure</div>
-              <div class="menu-card-desc">Long-lasting pedicure option using gel polish for a chip-free, glossy finish that can last up to 2–3 weeks.</div>
+              <div class="menu-card-name">No-Chip Pedicure</div>
+              <div class="menu-card-desc">Our Classic Pedicure finished with no-chip gel polish for glossy, chip-free toes that last 2–3 weeks.</div>
               <div class="chip-row"><span class="chip">Gel Polish</span><span class="chip">LED Cure</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$58</span>
-                <span class="menu-card-time">45 min</span>
+                <span class="menu-card-time">60 min</span>
               </div>
             </div>
           </article>
@@ -591,11 +607,11 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Volcano Pedicure</div>
-              <div class="menu-card-desc">Detox volcano crystal and activators combined with a collagen massage lotion made from organic base ingredients. <em>Add $5 for CBD.</em></div>
+              <div class="menu-card-desc">A fizzing volcano crystal soak, scrub, and a collagen lotion massage made with organic ingredients. Add CBD for $5.</div>
               <div class="chip-row"><span class="chip">Detox</span><span class="chip">Collagen</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$60</span>
-                <span class="menu-card-time">55 min</span>
+                <span class="menu-card-time">60 min</span>
               </div>
             </div>
           </article>
@@ -606,11 +622,11 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Platinum Pedicure</div>
-              <div class="menu-card-desc">Spa pedicure plus paraffin wax treatment — ideal for moisturizing and softening the skin.</div>
+              <div class="menu-card-desc">Our Spa Pedicure plus a warm paraffin wax treatment to deeply moisturize and soften dry skin.</div>
               <div class="chip-row"><span class="chip">Paraffin Wax</span><span class="chip">Hydrating</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$65</span>
-                <span class="menu-card-time">55 min</span>
+                <span class="menu-card-time">60 min</span>
               </div>
             </div>
           </article>
@@ -621,11 +637,11 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Collagen Pedicure</div>
-              <div class="menu-card-desc">Classic pedicure with collagen package — deeply nourishing for skin and cuticles.</div>
+              <div class="menu-card-desc">Our Classic Pedicure with a collagen mask and lotion to soften and nourish skin and cuticles.</div>
               <div class="chip-row"><span class="chip">Collagen</span><span class="chip">Nourishing</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$60</span>
-                <span class="menu-card-time">55 min</span>
+                <span class="menu-card-time">60 min</span>
               </div>
             </div>
           </article>
@@ -636,7 +652,7 @@
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Golden Pedicure</div>
-              <div class="menu-card-desc">Classic pedicure with our premium Golden Package — an indulgent, spa-grade experience.</div>
+              <div class="menu-card-desc">Our Classic Pedicure with the premium Golden package, for a more indulgent spa-style treatment.</div>
               <div class="chip-row"><span class="chip chip-gold">Premium</span><span class="chip chip-gold">Spa</span></div>
               <div class="menu-card-footer">
                 <span class="menu-card-price">$70</span>
@@ -652,10 +668,10 @@
           <div class="feature-block-content">
             <div class="eyebrow">Our Most Indulgent</div>
             <h3>Signature Pedicure</h3>
-            <p>Platinum Pedicure plus hot stone massage — ideal for achy, tired feet. The ultimate restorative ritual when you need to truly unwind and recover.</p>
+            <p>Our Platinum Pedicure plus a hot stone massage: the most relaxing choice for tired, achy feet, when you really need to unwind.</p>
             <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
               <span style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-light);">$75</span>
-              <span style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);">65 min</span>
+              <span style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(252,245,235,.78);">60 min</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
               <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
@@ -664,6 +680,71 @@
           <div class="feature-block-img"></div>
         </div>
 
+      </div>
+    </div>
+
+    <!-- ======================== COMBOS & PACKAGES ======================== -->
+    <div id="combos" class="svc-section svc-section-bg">
+      <div class="container">
+        <div class="svc-header reveal">
+          <div class="svc-header-left">
+            <div class="svc-eyebrow">Combos &amp; Packages</div>
+            <h2>Manicure + Pedicure, Together</h2>
+            <p>Hands and feet in one visit, for less than booking them separately. Bringing a group, a bridal party or a birthday? See our <a href="parties.html" style="color:var(--gold);text-decoration:underline;">party packages and perks</a>.</p>
+          </div>
+          <div class="svc-header-cta">
+            <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book a Combo</a>
+          </div>
+        </div>
+
+        <div class="menu-grid-3">
+
+          <article class="menu-card reveal" style="transition-delay:.04s">
+            <div class="menu-card-img">
+              <img src="images/classic-pedicure.jpeg" alt="Mani-Pedi Combo, Victoria Nails" loading="lazy"/>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Mani-Pedi Combo</div>
+              <div class="menu-card-desc">Our Classic Manicure and Classic Pedicure together, with regular polish in your choice of color.</div>
+              <div class="chip-row"><span class="chip">Classic Manicure</span><span class="chip">Classic Pedicure</span><span class="chip">Save $3</span></div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$60</span>
+                <span class="menu-card-time">75 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" style="transition-delay:.08s">
+            <div class="menu-card-img">
+              <img src="images/503109209_18357027343144778_7384205237066764042_n.jpg" alt="Bridal Mani-Pedi, Victoria Nails" loading="lazy"/>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Bridal Mani-Pedi</div>
+              <div class="menu-card-desc">A No-Chip Manicure for 2–3 weeks of shine and a relaxing Spa Pedicure. Perfect before the big day.</div>
+              <div class="chip-row"><span class="chip">No-Chip Manicure</span><span class="chip">Spa Pedicure</span><span class="chip">Save $3</span></div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$85</span>
+                <span class="menu-card-time">about 1 hr 45 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" style="transition-delay:.12s">
+            <div class="menu-card-img">
+              <img src="images/gel-pedicure.jpeg" alt="Wedding Glow, Victoria Nails" loading="lazy"/>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-name">Wedding Glow</div>
+              <div class="menu-card-desc">No-Chip on both hands and toes, so your shine lasts from the wedding through the honeymoon.</div>
+              <div class="chip-row"><span class="chip">No-Chip Manicure</span><span class="chip">No-Chip Pedicure</span><span class="chip">Save $3</span></div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">$95</span>
+                <span class="menu-card-time">about 2 hrs</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
       </div>
     </div>
 
@@ -689,28 +770,28 @@
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Acrylic Full Set</div>
-              <div class="menu-list-item-desc">Complete set of acrylic extensions with shaping and polish.</div>
+              <div class="menu-list-item-desc">A full set of acrylic extensions, shaped to your length and finished with regular polish.</div>
             </div>
             <div class="menu-list-price">$40</div>
           </div>
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Acrylic Fill</div>
-              <div class="menu-list-item-desc">Maintenance fill to keep your acrylics looking fresh.</div>
+              <div class="menu-list-item-desc">Fill the grown-out gap and reshape your acrylics, finished with regular polish.</div>
             </div>
             <div class="menu-list-price">$30</div>
           </div>
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Full Set with No-chip</div>
-              <div class="menu-list-item-desc">Full acrylic set finished with chip-resistant gel polish.</div>
+              <div class="menu-list-item-desc">A full set of acrylic extensions finished with no-chip gel polish for long-lasting shine.</div>
             </div>
             <div class="menu-list-price">$55</div>
           </div>
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Fill with No-chip</div>
-              <div class="menu-list-item-desc">Acrylic fill with a long-lasting no-chip finish.</div>
+              <div class="menu-list-item-desc">Fill and reshape your acrylics, finished with no-chip gel polish for long-lasting shine.</div>
             </div>
             <div class="menu-list-price">$45</div>
           </div>
@@ -726,21 +807,21 @@
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Ombre Full Set</div>
-              <div class="menu-list-item-desc">Complete set featuring a seamless ombre gradient finish.</div>
+              <div class="menu-list-item-desc">A full set with a soft, seamless color fade from base to tip.</div>
             </div>
             <div class="menu-list-price">$65</div>
           </div>
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Ombre Fill</div>
-              <div class="menu-list-item-desc">Fill service maintaining your ombre style and shape.</div>
+              <div class="menu-list-item-desc">Fill and refresh your ombre set so the fade stays smooth.</div>
             </div>
             <div class="menu-list-price">$55</div>
           </div>
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Pink Ombre Fill</div>
-              <div class="menu-list-item-desc">Ombre fill specifically in our signature pink gradient.</div>
+              <div class="menu-list-item-desc">Fill the pink base of your ombre set.</div>
             </div>
             <div class="menu-list-price">$45</div>
           </div>
@@ -756,21 +837,21 @@
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Pink &amp; White Full Set</div>
-              <div class="menu-list-item-desc">Full set with classic pink base and pristine white tips.</div>
+              <div class="menu-list-item-desc">The timeless French look in acrylic: a natural pink base with crisp white tips that won’t chip like polish.</div>
             </div>
             <div class="menu-list-price">$65</div>
           </div>
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Pink &amp; White Fill</div>
-              <div class="menu-list-item-desc">Fill maintaining your pink &amp; white enhancement.</div>
+              <div class="menu-list-item-desc">Fill both the pink base and the white tips to keep your set fresh.</div>
             </div>
             <div class="menu-list-price">$55</div>
           </div>
           <div class="menu-list-item">
             <div>
               <div class="menu-list-item-name">Pink Fill</div>
-              <div class="menu-list-item-desc">Fill service for the pink portion of your enhancement.</div>
+              <div class="menu-list-item-desc">Fill the pink base only, keeping your existing white tips.</div>
             </div>
             <div class="menu-list-price">$45</div>
           </div>
@@ -794,119 +875,119 @@
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Change Nail Shape</div>
-              <div class="addon-chip-desc">Reshape to your preferred style.</div>
+              <div class="addon-chip-desc">Reshape your nails to a new style.</div>
             </div>
             <div class="addon-chip-price">$5</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Cuticle Trim</div>
-              <div class="addon-chip-desc">Precision cuticle grooming.</div>
+              <div class="addon-chip-desc">Careful trimming of extra cuticle for a clean, neat finish.</div>
             </div>
             <div class="addon-chip-price">$10</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">3X Long Nails</div>
-              <div class="addon-chip-desc">Extra-long length upgrade.</div>
+              <div class="addon-chip-desc">Extra-extra-long length.</div>
             </div>
             <div class="addon-chip-price">$15</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">2X Long Nails</div>
-              <div class="addon-chip-desc">Longer length upgrade.</div>
+              <div class="addon-chip-desc">Extra-long length.</div>
             </div>
             <div class="addon-chip-price">$10</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">1X Long Nails</div>
-              <div class="addon-chip-desc">Slight length upgrade.</div>
+              <div class="addon-chip-desc">Long length.</div>
             </div>
             <div class="addon-chip-price">$5</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Almond French</div>
-              <div class="addon-chip-desc">Classic French on almond shape.</div>
+              <div class="addon-chip-desc">A French tip shaped to an almond nail.</div>
             </div>
             <div class="addon-chip-price">$15</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Regular French</div>
-              <div class="addon-chip-desc">Traditional white-tip finish.</div>
+              <div class="addon-chip-desc">A classic white-tip French finish.</div>
             </div>
             <div class="addon-chip-price">$10</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Stiletto</div>
-              <div class="addon-chip-desc">Pointed stiletto shape.</div>
+              <div class="addon-chip-desc">A long, pointed stiletto shape.</div>
             </div>
             <div class="addon-chip-price">$10</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Oval / Almond / Coffin / Tapered</div>
-              <div class="addon-chip-desc">Premium shape options.</div>
+              <div class="addon-chip-desc">Choose oval, almond, coffin or tapered.</div>
             </div>
             <div class="addon-chip-price">$5</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">No-Chip / Dip Removal Only</div>
-              <div class="addon-chip-desc">Gentle, safe product removal.</div>
+              <div class="addon-chip-desc">Gentle soak-off removal of no-chip gel or dip, without a new service.</div>
             </div>
             <div class="addon-chip-price">$20</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Acrylic Removal Only</div>
-              <div class="addon-chip-desc">Full acrylic removal.</div>
+              <div class="addon-chip-desc">Safe removal of acrylic or Gel X, without a new service.</div>
             </div>
             <div class="addon-chip-price">$20</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Buff Shine</div>
-              <div class="addon-chip-desc">Polish-free natural shine finish.</div>
+              <div class="addon-chip-desc">Buffed to a natural, polish-free shine.</div>
             </div>
             <div class="addon-chip-price">$7</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Toes Trim</div>
-              <div class="addon-chip-desc">Toenail trim &amp; tidy.</div>
+              <div class="addon-chip-desc">Toenails trimmed and tidied.</div>
             </div>
             <div class="addon-chip-price">$15</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">Nails Trim</div>
-              <div class="addon-chip-desc">Fingernail trim &amp; tidy.</div>
+              <div class="addon-chip-desc">Fingernails trimmed and tidied.</div>
             </div>
             <div class="addon-chip-price">$10</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">1 Repair Only</div>
-              <div class="addon-chip-desc">Single-nail repair service.</div>
+              <div class="addon-chip-desc">Fix one broken nail.</div>
             </div>
             <div class="addon-chip-price">$5</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">1–2 Nail Repairs w/ Service</div>
-              <div class="addon-chip-desc">Minor repairs during your appointment.</div>
+              <div class="addon-chip-desc">Fix 1–2 nails during your appointment.</div>
             </div>
             <div class="addon-chip-price">$5</div>
           </div>
           <div class="addon-chip">
             <div>
               <div class="addon-chip-name">3–4 Nail Repairs w/ Service</div>
-              <div class="addon-chip-desc">Multiple repairs during your appointment.</div>
+              <div class="addon-chip-desc">Fix 3–4 nails during your appointment.</div>
             </div>
             <div class="addon-chip-price">$10</div>
           </div>
@@ -938,56 +1019,56 @@
             <div class="menu-list-item">
               <div>
                 <div class="menu-list-item-name">Upper Lip</div>
-                <div class="menu-list-item-desc">Remove unwanted hair from the area above the upper lip.</div>
+                <div class="menu-list-item-desc">Hair removed from above the upper lip.</div>
               </div>
               <div class="menu-list-price">$8</div>
             </div>
             <div class="menu-list-item">
               <div>
                 <div class="menu-list-item-name">Chin</div>
-                <div class="menu-list-item-desc">Remove unwanted hair from the area below the lower lip, along the chin or jawline.</div>
+                <div class="menu-list-item-desc">Hair removed along the chin and jawline.</div>
               </div>
               <div class="menu-list-price">$10</div>
             </div>
             <div class="menu-list-item">
               <div>
                 <div class="menu-list-item-name">Eyebrow Waxing</div>
-                <div class="menu-list-item-desc">Shaping and grooming of eyebrows. <em>15 min.</em></div>
+                <div class="menu-list-item-desc">Brows cleaned up and shaped. <em>15 min.</em></div>
               </div>
               <div class="menu-list-price">$12</div>
             </div>
             <div class="menu-list-item">
               <div>
                 <div class="menu-list-item-name">Underarm Wax</div>
-                <div class="menu-list-item-desc">Hair removal from the underarm area. <em>20 min.</em></div>
+                <div class="menu-list-item-desc">Hair removed from both underarms. <em>20 min.</em></div>
               </div>
               <div class="menu-list-price">$20</div>
             </div>
             <div class="menu-list-item">
               <div>
                 <div class="menu-list-item-name">Full Face</div>
-                <div class="menu-list-item-desc">Facial waxing to eliminate unwanted hair from various areas of the face. <em>30 min.</em></div>
+                <div class="menu-list-item-desc">Unwanted hair removed from across the face. <em>45 min.</em></div>
               </div>
-              <div class="menu-list-price">$30</div>
+              <div class="menu-list-price">$45</div>
             </div>
             <div class="menu-list-item">
               <div>
                 <div class="menu-list-item-name">Back Wax</div>
-                <div class="menu-list-item-desc">Complete removal of hair from the back. <em>45 min.</em></div>
+                <div class="menu-list-item-desc">Hair removed from the full back. <em>45 min.</em></div>
               </div>
               <div class="menu-list-price">$40</div>
             </div>
             <div class="menu-list-item">
               <div>
                 <div class="menu-list-item-name">Brazilian Wax</div>
-                <div class="menu-list-item-desc">Removal of hair from the bikini area. <em>30 min.</em></div>
+                <div class="menu-list-item-desc">Hair removed from the bikini area. <em>30 min.</em></div>
               </div>
               <div class="menu-list-price">$50</div>
             </div>
             <div class="menu-list-item">
               <div>
                 <div class="menu-list-item-name">Full Leg Wax</div>
-                <div class="menu-list-item-desc">Removal of hair from both legs up to the bikini line. <em>60 min.</em></div>
+                <div class="menu-list-item-desc">Hair removed from both legs, up to the bikini line. <em>60 min.</em></div>
               </div>
               <div class="menu-list-price">$70</div>
             </div>
@@ -1002,7 +1083,7 @@
             <div class="tip-row"><div class="tip-icon">🧴</div><span>Apply soothing lotion after your session to reduce redness</span></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;">
               <a class="btn btn-dark btn-sm" href="tel:+18479319359">Call Us</a>
-              <a class="btn btn-ghost btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Online</a>
+              <a class="btn btn-ghost btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
             </div>
           </div>
         </div>
@@ -1018,7 +1099,7 @@
       <h2>Experience the Victoria Difference</h2>
       <p>Book online in seconds or call us to find the perfect service for you. Walk-ins always welcome.</p>
       <div class="cta-banner-actions">
-        <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Appointment</a>
+        <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.2);" href="contact.html">Hours &amp; Location</a>
       </div>
     </div>
@@ -1044,12 +1125,14 @@
           <h4>Info</h4>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
+          <a href="parties.html">Parties &amp; Bridal</a>
           <a href="contact.html">Contact</a>
+          <a href="tip.html">Tip Your Tech</a>
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
           <h4>Book</h4>
-          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Online</a>
+          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
           <a href="https://www.tiktok.com/@victorianailssouthelgin" rel="noopener" target="_blank">TikTok</a>
@@ -1062,11 +1145,6 @@
     </div>
   </footer>
 
-  <div class="floatbar" aria-label="Quick actions">
-    <div class="inner">
-      <a class="btn btn-primary btn-block" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Appointment</a>
-    </div>
-  </div>
 
   <script>
     (function(){
@@ -1114,7 +1192,7 @@
 
       // Update active tab on scroll
       const sections = Array.from(document.querySelectorAll('[id]')).filter(el =>
-        ['manicure','pedicure','enhancements','add-ons','waxing'].includes(el.id)
+        ['manicure','pedicure','combos','enhancements','add-ons','waxing'].includes(el.id)
       );
       const tabMap = {};
       tabs.forEach(b => tabMap[b.dataset.target] = b);

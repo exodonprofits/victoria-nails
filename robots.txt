@@ -1,0 +1,5 @@
+# Victoria Nails – victorianailssalon.com
+User-agent: *
+Allow: /
+
+Sitemap: https://victorianailssalon.com/sitemap.xml

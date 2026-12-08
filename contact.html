@@ -14,11 +14,11 @@
     :root{
       --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
-      --charcoal:#1a1714; --ink:#2c2520; --warm-gray:#7a6e68;
+      --charcoal:#342113; --ink:#2c2520; --warm-gray:#7a6e68;
       --border:rgba(184,149,106,.18); --border-soft:rgba(184,149,106,.10);
-      --shadow-soft:0 4px 24px rgba(26,23,20,.06);
-      --shadow-med:0 8px 40px rgba(26,23,20,.10);
-      --shadow-lg:0 20px 60px rgba(26,23,20,.14);
+      --shadow-soft:0 4px 24px rgba(52,33,19,.06);
+      --shadow-med:0 8px 40px rgba(52,33,19,.10);
+      --shadow-lg:0 20px 60px rgba(52,33,19,.14);
       --shadow-gold:0 8px 32px rgba(184,149,106,.22);
       --radius:12px; --radius-lg:20px;
       --ring:0 0 0 3px rgba(184,149,106,.22);
@@ -40,10 +40,10 @@
     .container{max-width:1220px;margin:0 auto;padding:0 28px;}
 
     /* Topbar */
-    .topbar{background:var(--charcoal);color:rgba(255,255,255,.6);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;}
+    .topbar{background:var(--charcoal);color:rgba(252,245,235,.88);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;}
     .topbar .inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;}
-    .topbar a{color:var(--gold-light);transition:color .2s;}
-    .topbar a:hover{color:#fff;}
+    .topbar a{color:#fcf5eb;font-weight:500;transition:color .2s;}
+    .topbar a:hover{color:var(--gold-light,#d4b896);}
     .topbar-dot{color:var(--gold);margin:0 6px;}
 
     /* Header */
@@ -90,7 +90,7 @@
       align-items:center;
       overflow:hidden;
       background:
-        linear-gradient(90deg, rgba(26,23,20,.58) 0%, rgba(26,23,20,.34) 32%, rgba(26,23,20,.16) 55%, rgba(255,255,255,.04) 100%),
+        linear-gradient(90deg, rgba(52,33,19,.58) 0%, rgba(52,33,19,.34) 32%, rgba(52,33,19,.16) 55%, rgba(255,255,255,.04) 100%),
         url('images/contact.png') center right / cover no-repeat;
     }
 
@@ -115,7 +115,7 @@
     .eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);display:flex;align-items:center;gap:10px;margin-bottom:20px;justify-content:center;}
     .eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold-light);}
     .page-hero h1{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.22);margin-bottom:18px;}
-    .page-hero .lead{font-size:1rem;color:rgba(255,255,255,.72);max-width:50ch;margin:0 auto 32px;line-height:1.7;}
+    .page-hero .lead{font-size:1rem;color:rgba(252,245,235,.88);max-width:50ch;margin:0 auto 32px;line-height:1.7;}
 
     /* Sections */
     section{padding:clamp(60px,7vw,100px) 0;}
@@ -224,18 +224,18 @@
 
     .cta-banner{background:var(--charcoal);padding:clamp(52px,6vw,80px) 0;text-align:center;}
     .cta-banner h2{color:#fff;margin-bottom:16px;}
-    .cta-banner p{color:rgba(255,255,255,.55);font-size:.95rem;margin-bottom:32px;max-width:50ch;margin-left:auto;margin-right:auto;}
+    .cta-banner p{color:rgba(252,245,235,.88);font-size:.95rem;margin-bottom:32px;max-width:50ch;margin-left:auto;margin-right:auto;}
     .cta-banner-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 
     /* Footer */
-    footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
+    footer{background:var(--charcoal);color:rgba(252,245,235,.88);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
     .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
-    .footer-brand p{font-size:.88rem;color:rgba(255,255,255,.45);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px;}
-    .footer-col a{display:block;font-size:.88rem;color:rgba(255,255,255,.55);margin-bottom:10px;transition:color .2s;}
+    .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
+    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
-    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(255,255,255,.3);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
 
     /* Float */
     .floatbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:999;display:none;width:min(500px,calc(100% - 24px));padding:10px;border-radius:18px;background:rgba(250,247,244,.96);border:1px solid var(--border);box-shadow:var(--shadow-lg);backdrop-filter:blur(12px);}
@@ -268,25 +268,23 @@
       .quick-item{font-size:.85rem;}
       .info-card,.form-card{padding:24px;}
       .contact-section{padding:clamp(40px,6vw,60px) 0;}
-      main{padding-bottom:80px;}
+      main{padding-bottom:0;}
     }
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
-  </style>
+    .cf-check{min-height:65px;margin:4px 0 12px;}
+    .form-error{color:#b3261e;font-size:.85rem;margin:0 0 12px;}
+    /* phones: the walk-ins line always stays on one line; the font scales with the screen width */
+  @media(max-width:620px){ .topbar .inner > div:first-child{white-space:nowrap;font-size:min(.72rem,2.72vw);letter-spacing:.04em;} }
+
+  /* small phones: keep the header inside the screen (no sideways scroll) */
+  @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} .nav-cta{gap:8px;} }
+  @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
+  @media(max-width:370px){ .brand-text{display:none;} }
+</style>
 </head>
 
 <body>
 
-  <!-- Topbar -->
-  <div class="topbar">
-    <div class="container inner">
-      <div>✦ Walk-ins welcome<span class="topbar-dot">·</span>Same-day appointments available</div>
-      <div>
-        <a href="tel:+18479319359">(847) 931-9359</a>
-        <span class="topbar-dot">·</span>
-        <a href="contact.html">Hours &amp; Location</a>
-      </div>
-    </div>
-  </div>
 
   <!-- Header -->
   <header id="site-header">
@@ -302,6 +300,7 @@
         <a href="services.html">Services</a>
         <a href="gallery.html">Gallery</a>
         <a href="reviews.html">Reviews</a>
+        <a href="parties.html">Parties</a>
         <a class="active" href="contact.html">Contact</a>
       </nav>
       <div class="nav-cta">
@@ -316,8 +315,10 @@
         <a href="services.html">Services <span>→</span></a>
         <a href="gallery.html">Gallery <span>→</span></a>
         <a href="reviews.html">Reviews <span>→</span></a>
+        <a href="parties.html">Parties &amp; Bridal <span>→</span></a>
         <a href="contact.html">Contact <span>→</span></a>
-        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Appointment <span>→</span></a>
+        <a href="tip.html">Tip Your Tech <span>→</span></a>
+        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
       </div>
     </div>
   </header>
@@ -478,7 +479,7 @@
               <div class="form-success" id="formSuccess">
                 <div class="form-success-icon">✦</div>
                 <h4>Message Sent!</h4>
-                <p>Thank you — we'll be in touch within one business day.</p>
+                <p id="formSuccessText">We have your message and will be in touch within one business day.</p>
               </div>
 
               <form id="contactForm" novalidate>
@@ -489,12 +490,21 @@
                   </div>
                   <div class="form-group">
                     <label for="phone">Phone</label>
-                    <input id="phone" name="phone" placeholder="(847) 000-0000" type="tel"/>
+                    <input id="phone" name="phone" placeholder="(847) 000-0000" type="tel" autocomplete="tel"/>
                   </div>
                 </div>
                 <div class="form-group">
                   <label for="email">Email</label>
-                  <input id="email" name="email" placeholder="you@example.com" required type="email"/>
+                  <input id="email" name="email" placeholder="you@example.com" required type="email" autocomplete="email"/>
+                </div>
+                <div class="form-group">
+                  <label for="contactPref">How should we reach you?</label>
+                  <select id="contactPref" name="contactPref">
+                    <option value="email">Email me</option>
+                    <option value="text">Text me</option>
+                    <option value="call">Call me</option>
+                    <option value="either">Call or text</option>
+                  </select>
                 </div>
                 <div class="form-group">
                   <label for="service">Service Interested In</label>
@@ -514,6 +524,9 @@
                   <textarea id="message" name="message" placeholder="Tell us what you'd like — service, preferred date, or any questions…" required maxlength="600"></textarea>
                   <div class="field-footer"><span class="char-count" id="charCount">0 / 600</span></div>
                 </div>
+                <!-- Cloudflare's "are you human" check (same as the chat's) -->
+                <div class="cf-check" id="cfCheck"></div>
+                <p class="form-error" id="formError" hidden></p>
                 <div class="form-actions">
                   <button class="btn btn-primary btn-block btn-submit" type="submit" id="submitBtn">Send Message</button>
                 </div>
@@ -549,7 +562,7 @@
       <h2>Book Your Appointment</h2>
       <p>Choose a service, pick your technician, and secure your time — available 24/7.</p>
       <div class="cta-banner-actions">
-        <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Online</a>
+        <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.2);" href="services.html">View Services</a>
       </div>
     </div>
@@ -574,12 +587,14 @@
           <h4>Info</h4>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
+          <a href="parties.html">Parties &amp; Bridal</a>
           <a href="contact.html">Contact</a>
+          <a href="tip.html">Tip Your Tech</a>
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
           <h4>Book</h4>
-          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Online</a>
+          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
           <a href="https://www.tiktok.com/@victorianailssouthelgin" rel="noopener" target="_blank">TikTok</a>
@@ -592,12 +607,9 @@
     </div>
   </footer>
 
-  <div class="floatbar" aria-label="Quick actions">
-    <div class="inner">
-      <a class="btn btn-primary btn-block" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Appointment</a>
-    </div>
-  </div>
 
+  <!-- Contact form → Salon Genie -->
+  <script src="site-contact.js"></script>
   <script>
     (function(){
       // Sticky header
@@ -654,27 +666,65 @@
         });
       }
 
-      // Form submit
+      // Form submit → Salon Genie (site-contact.js, function website-contact)
       const form = document.getElementById('contactForm');
       const btn = document.getElementById('submitBtn');
       const successEl = document.getElementById('formSuccess');
+      const errEl = document.getElementById('formError');
+      const phoneEl = document.getElementById('phone');
+      const prefEl = document.getElementById('contactPref');
+      const showError = text => { if (errEl) { errEl.textContent = text; errEl.hidden = !text; } };
+      let human = null;
+      // load the check once the visitor heads for the form
+      const startCheck = () => {
+        if (human || !window.vnContact) return;
+        human = window.vnContact.check(document.getElementById('cfCheck'), {
+          onReady: () => showError(''),
+          onError: () => showError('The security check could not load. Please refresh, or call or text us at (847) 931-9359.'),
+        });
+      };
       if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('focusin', startCheck, { once: true });
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); startCheck(); } });
+          io.observe(form);
+        } else startCheck();
+        // a call or text back needs a number
+        const syncPhone = () => { if (phoneEl && prefEl) phoneEl.required = prefEl.value !== 'email'; };
+        if (prefEl) prefEl.addEventListener('change', syncPhone);
+        syncPhone();
+
+        form.addEventListener('submit', async (e) => {
           e.preventDefault();
           if (!form.checkValidity()) { form.reportValidity(); return; }
+          if (!human || !human.token()) { startCheck(); showError('Please finish the security check above, then send.'); return; }
+          const v = id => (document.getElementById(id).value || '').trim();
+          const name = v('name').replace(/\s+/g, ' ');
+          const contact = v('contactPref') || 'email';
+          showError('');
           btn.classList.add('sending');
           btn.textContent = 'Sending…';
           btn.disabled = true;
-          setTimeout(() => {
+          const r = await window.vnContact.send({ name: name, email: v('email'), phone: v('phone'), contact: contact,
+                                                  service: v('service'), message: v('message'), token: human.token() });
+          btn.classList.remove('sending');
+          btn.textContent = 'Send Message';
+          btn.disabled = false;
+          if (r && r.ok) {
+            const txt = document.getElementById('formSuccessText');
+            if (txt) txt.textContent = window.vnContact.thanks(name.split(' ')[0], r, r.contact || contact);
             form.style.display = 'none';
             if (successEl) successEl.style.display = 'block';
-          }, 1200);
+            return;
+          }
+          human.reset();
+          showError(window.vnContact.problem(r && r.error));
         });
       }
 
     })();
   </script>
   <!-- Victoria chat bubble (same chat as the home page) -->
-  <script src="victoria-chat.js"></script>
+  <script src="victoria-chat.js" data-auto-open="no"></script>
 </body>
 </html>

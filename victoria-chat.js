@@ -1,10 +1,13 @@
 /* ═══════════════════════════════════════════════════════════════════
-   Victoria chat for the inner pages (services, gallery, contact, reviews).
+   Victoria chat — the one copy, used by every page.
    One tag per page, at the end of <body>:
      <script src="victoria-chat.js"></script>
+   (the home page adds data-page="home": its floating Book Now sits where
+   the bubble would, so the bubble rides higher there; pages with a form
+   add data-auto-open="no": the chat doesn't open over the form by itself,
+   only the greeting bubble shows).
    It loads victoria-chat.css, builds the floating bubble + panel, and runs
-   the same chat, in-chat booking and greeting code as index.html (copied
-   from there; index.html keeps its own copy, so change both together).
+   the chat, in-chat booking and greeting.
 ═══════════════════════════════════════════════════════════════════ */
 (function () {
   // The chat's booking and "My appointment" only work on https (the booking
@@ -13,15 +16,23 @@
     location.replace('https://' + location.host + location.pathname + location.search + location.hash);
     return;
   }
-  if (document.getElementById('vcpPanel')) return;   // the page has its own chat (index.html)
+  if (document.getElementById('vcpPanel')) return;   // already on the page
 
   var me = document.currentScript;
+  if (me && me.getAttribute('data-page') === 'home') document.documentElement.classList.add('vcp-home');
+  var noAutoOpen = !!(me && me.getAttribute('data-auto-open') === 'no');
   var css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = me && me.src ? me.src.replace(/victoria-chat\.js(\?.*)?$/, 'victoria-chat.css') : 'victoria-chat.css';
+  // hidden until the styles arrive, so the panel never flashes unstyled
+  css.onload = css.onerror = function () {
+    panel.style.visibility = ''; launcher.style.visibility = '';
+    var m = document.getElementById('vcpMessages');   // a restored conversation opens at its latest message
+    if (m) m.scrollTop = m.scrollHeight;
+  };
   document.head.appendChild(css);
 
-  // ── Markup (same as index.html's panel + launcher) ─────────────────
+  // ── Markup: the panel + launcher ──────────────────────────────────
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(function (k) {
@@ -41,16 +52,16 @@
 
   var panel = el('div', { cls: 'victoria-chat-panel', id: 'vcpPanel', role: 'region', 'aria-label': 'Chat with Victoria' }, [
     el('div', { cls: 'vcp-header' }, [
-      el('div', { cls: 'vcp-avatar' }, ['💅', el('div', { cls: 'vcp-status-dot' })]),
+      el('div', { cls: 'vcp-avatar' }, ['💁‍♀️', el('div', { cls: 'vcp-status-dot' })]),
       el('div', { cls: 'vcp-info' }, [
-        el('div', { cls: 'vcp-name', text: "Hi, I'm Victoria 💅" }),
+        el('div', { cls: 'vcp-name', text: "Hi, I'm Victoria" }),
         el('div', { cls: 'vcp-status-text', text: 'Your personal nail concierge · Online & ready to help' }),
       ]),
       el('button', { cls: 'vcp-close', id: 'vcpClose', 'aria-label': 'Close chat', text: '✕' }),
     ]),
     el('div', { cls: 'vcp-messages', id: 'vcpMessages', 'aria-live': 'polite', 'aria-label': 'Chat messages' }, [
       el('div', { cls: 'msg', id: 'openingMsg', style: 'opacity:0;transition:opacity .5s;' }, [
-        el('div', { cls: 'msg-avatar', 'aria-hidden': 'true', text: '💅' }),
+        el('div', { cls: 'msg-avatar', 'aria-hidden': 'true', text: '💁‍♀️' }),
         el('div', { cls: 'msg-bubble' }, [
           "Hi there! I'm Victoria, your personal nail concierge at ", el('strong', { text: 'Victoria Nails' }), ' in South Elgin. 🌸',
           el('br'), el('br'),
@@ -77,11 +88,13 @@
   ]);
   var launcher = el('button', { cls: 'vcp-launcher', id: 'vcpLauncher', 'aria-label': 'Chat with Victoria', 'aria-expanded': 'false' },
                     ['💬', el('span', { cls: 'vcp-l-dot', 'aria-hidden': 'true' })]);
+  panel.style.visibility = 'hidden';
+  launcher.style.visibility = 'hidden';
   document.body.appendChild(panel);
   document.body.appendChild(launcher);
 
 
-/* ══ Chat (from index.html) ══ */
+/* ══ Chat ══ */
 (function(){
 
   /* ══ Victoria's opening message — animated fade in ══ */
@@ -98,6 +111,16 @@
 
   const chatHistory = [];
   let   isBusy      = false;
+  // The booking steps below (My appointment, Book here…) talk in the same
+  // window but are their own script: what they say goes into Victoria's
+  // memory too, so "does he have openings?" after "booked … with Jimmy"
+  // means Jimmy (Nov 11 2026). Phone numbers are never sent.
+  window.vcRemember = function (role, text) {
+    const t = String(text || '').replace(/\+?\d[\d\s().-]{6,}\d/g, '[phone]').replace(/\s+/g, ' ').trim().slice(0, 600);
+    if (!t || (role !== 'user' && role !== 'assistant')) return;
+    chatHistory.push({ role, content: t });
+    if (chatHistory.length > 40) chatHistory.splice(0, chatHistory.length - 40);
+  };
 
   // Always use the live n8n webhook. Works on production AND localhost
   // (the n8n webhook allows all origins), so you can test the real chat
@@ -220,14 +243,10 @@
     removeTyping();
     isBusy = false;
     if (!data) {
-      addVictoriaBubble("I'm having a little trouble right now — please try again, or call us at (847) 931-9359. We'd love to help! 💅");
-      const w = document.getElementById('vcpMessages');
-      if (w) {
-        const code = document.createElement('div');
-        code.style.cssText = 'margin:-4px 0 8px 48px;font-size:11px;color:#a89c94;';
-        code.textContent = 'code: ' + why;
-        w.appendChild(code); w.scrollTop = w.scrollHeight;
-      }
+      addVictoriaBubble("I'm having a little trouble right now — please try again, or call us at (847) 931-9359. We'd love to help!");
+      // The reason is for us, not the visitor: it goes to the browser console
+      // (DevTools) instead of showing "code: network" under the message.
+      console.warn('[victoria-chat] no reply:', why);
       return;
     }
     const reply = extractReply(data);
@@ -235,12 +254,38 @@
     else { addVictoriaBubble("I received your message! You can also call us at (847) 931-9359 for the fastest help."); }
     // Buttons under the reply; a problem here must not turn into "having trouble"
     try {
-      if (window.vBook) window.vBook.afterReply(userMsg, reply, data && data.offer, data && data.handoff_note);   // ?book=v2: the button Victoria chose
+      if (data && Array.isArray(data.colors) && data.colors.length) renderColorDots(data.colors);
+      if (window.vBook) window.vBook.afterReply(userMsg, reply, data && data.offer, data && data.handoff_note, data && data.waitlist_tech);   // ?book=v2: the button Victoria chose
       // Booking happens on the Galaxy booking page (or in the chat with ?book=v2)
       if ((data.show_tech_picker && data.techs && data.techs.length) || (data.slots && data.slots.length)) {
         renderBookingLink();
       }
     } catch (e) { console.warn('[Victoria] buttons', e && e.message); }
+  }
+
+  // ── Color dots (Nov 11 2026): the shades Victoria's answer is about ──
+  // From the salon's own color list (victoria-chat → salon.victoria_colors).
+  function renderColorDots(colors) {
+    const wrap = document.getElementById('vcpMessages');
+    if (!wrap) return;
+    const row = document.createElement('div');
+    row.className = 'vc-colors';
+    colors.slice(0, 8).forEach(c => {
+      const chip = document.createElement('div');
+      chip.className = 'vc-color';
+      const dot = document.createElement('span');
+      dot.className = 'vc-color-dot' + (/^#[0-9A-Fa-f]{6}$/.test(c.hex || '') ? '' : ' none');
+      if (/^#[0-9A-Fa-f]{6}$/.test(c.hex || '')) dot.style.background = c.hex;
+      const txt = document.createElement('span');
+      txt.className = 'vc-color-txt';
+      const nm = document.createElement('strong'); nm.textContent = String(c.name || '').slice(0, 40);
+      const ty = document.createElement('small'); ty.textContent = (Array.isArray(c.types) ? c.types : []).join(' · ');
+      txt.append(nm, ty);
+      chip.append(dot, txt);
+      row.appendChild(chip);
+    });
+    wrap.appendChild(row);
+    wrap.scrollTop = wrap.scrollHeight;
   }
 
   // ── Book-online button (Galaxy booking page) ──────────────────────
@@ -274,7 +319,7 @@
 
     // "Anyone" option first
     const anyBtn = document.createElement('button');
-    anyBtn.style.cssText = 'background:#d4a96a;color:#1a1a1a;border:none;border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;';
+    anyBtn.style.cssText = 'background:#b8956a;color:#fff;border:none;border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;';
     anyBtn.textContent = '✦ Anyone Available';
     anyBtn.onclick = () => fetchSlotsForTech(null, detectedService);
     container.appendChild(anyBtn);
@@ -282,11 +327,9 @@
     // Individual techs
     techs.forEach(tech => {
       const btn = document.createElement('button');
-      btn.style.cssText = 'background:#1a1a1a;color:#d4a96a;border:1px solid #d4a96a;border-radius:20px;padding:7px 16px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;';
+      btn.className = 'vc-tech-btn'; btn.style.cssText = 'border-radius:20px;padding:7px 16px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s;';
       btn.textContent = tech.name;
-      btn.onmouseover = () => { btn.style.background='#d4a96a'; btn.style.color='#1a1a1a'; };
-      btn.onmouseout  = () => { btn.style.background='#1a1a1a'; btn.style.color='#d4a96a'; };
-      btn.onclick = () => fetchSlotsForTech(tech.id, detectedService, tech.name);
+                  btn.onclick = () => fetchSlotsForTech(tech.id, detectedService, tech.name);
       container.appendChild(btn);
     });
 
@@ -338,11 +381,9 @@
     container.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;padding:6px 12px 4px 48px;';
     slots.forEach(slot => {
       const btn = document.createElement('button');
-      btn.style.cssText = 'background:#1a1a1a;color:#d4a96a;border:1px solid #d4a96a;border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;';
+      btn.className = 'vc-tech-btn'; btn.style.cssText = 'border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;';
       btn.textContent = slot.label + ' · ' + slot.tech_name;
-      btn.onmouseover = () => { btn.style.background='#d4a96a'; btn.style.color='#1a1a1a'; };
-      btn.onmouseout  = () => { btn.style.background='#1a1a1a'; btn.style.color='#d4a96a'; };
-      btn.onclick = () => showBookingForm(slot, preselectedService || detectServiceFromHistory());
+                  btn.onclick = () => showBookingForm(slot, preselectedService || detectServiceFromHistory());
       container.appendChild(btn);
     });
     wrap.appendChild(container);
@@ -361,7 +402,7 @@
     form.style.cssText = 'margin:8px 12px 4px 12px;background:#1e1e1e;border:1px solid #d4a96a44;border-radius:14px;padding:16px;';
     form.innerHTML = `
       <div style="font-size:13px;color:#d4a96a;font-weight:600;margin-bottom:12px;">
-        📅 ${slot.label} &nbsp;·&nbsp; 💅 ${slot.tech_name}
+        📅 ${slot.label} &nbsp;·&nbsp; ${slot.tech_name}
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <input id="vc-name" type="text" placeholder="Your name *"
@@ -377,11 +418,11 @@
           style="background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;outline:none;width:100%;box-sizing:border-box;">
         <div style="display:flex;gap:8px;margin-top:4px;">
           <button id="vc-confirm-btn"
-            style="flex:1;background:#d4a96a;color:#1a1a1a;border:none;border-radius:20px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">
+            style="flex:1;background:#b8956a;color:#fff;border:none;border-radius:20px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">
             ✅ Confirm Booking
           </button>
           <button id="vc-cancel-btn"
-            style="background:#1a1a1a;color:#888;border:1px solid #444;border-radius:20px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:inherit;">
+            style="background:#fff;color:#7a6e68;border:1px solid rgba(184,149,106,.45);border-radius:20px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:inherit;">
             Cancel
           </button>
         </div>
@@ -395,7 +436,7 @@
 
     document.getElementById('vc-cancel-btn').onclick = () => {
       form.remove();
-      addVictoriaBubble("No problem! Let me know if you'd like to try a different time. 💅");
+      addVictoriaBubble("No problem! Let me know if you'd like to try a different time.");
     };
 
     document.getElementById('vc-confirm-btn').onclick = async () => {
@@ -449,6 +490,8 @@
   function handleSend(msg) {
     msg = (msg || '').trim();
     if (!msg || isBusy) return;
+    // Typed while the chat's own form waits for a pick (the waitlist's service): the form takes it
+    if (window.vBook && window.vBook.typed && window.vBook.typed(msg)) return;
     isBusy = true;
     addUserBubble(msg);
     showTyping();
@@ -477,6 +520,85 @@
   const snd = document.getElementById('vcpSend');
   if (snd) snd.addEventListener('click', () => { const v = inp.value.trim(); if (v) { inp.value = ''; handleSend(v); } });
   if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const v = inp.value.trim(); if (v) { inp.value = ''; handleSend(v); } } });
+
+  /* ── Keep the conversation across pages (this tab, this visit) ──
+     Every bubble is saved to sessionStorage and put back on the next page,
+     with chatHistory, so Victoria keeps the context. Booking cards and
+     buttons aren't kept: a booking left half-done starts over. */
+  const SAVE_KEY = 'vcp_transcript';
+  const SAVE_MAX = 60;   // bubbles kept
+  function saveTranscript() {
+    const wrap = document.getElementById('vcpMessages');
+    if (!wrap) return;
+    const rows = [];
+    Array.prototype.forEach.call(wrap.children, r => {
+      if (!r.classList.contains('msg') || r.id === 'openingMsg' || r.id === 'typingRow') return;
+      const b = r.querySelector('.msg-bubble');
+      if (b) rows.push({ who: r.classList.contains('user') ? 'user' : 'victoria', html: b.innerHTML });
+    });
+    try { sessionStorage.setItem(SAVE_KEY, JSON.stringify({ rows: rows.slice(-SAVE_MAX), history: chatHistory.slice(-20) })); } catch (e) {}
+  }
+  // Saved bubble markup goes back through a short allow-list (text, bold,
+  // line breaks, lists, https/tel links), never as raw HTML
+  function cleanNodes(html) {
+    const src = document.createElement('template');
+    src.innerHTML = html;
+    const out = document.createDocumentFragment();
+    (function copy(from, to) {
+      Array.prototype.forEach.call(from.childNodes, n => {
+        if (n.nodeType === 3) { to.appendChild(document.createTextNode(n.nodeValue)); return; }
+        if (n.nodeType !== 1) return;
+        const tag = n.tagName.toLowerCase();
+        if (tag === 'br') { to.appendChild(document.createElement('br')); return; }
+        if (['strong', 'b', 'em', 'i', 'ul', 'ol', 'li', 'span', 'a'].indexOf(tag) === -1) { copy(n, to); return; }
+        const e = document.createElement(tag);
+        if (tag === 'a') {
+          const href = n.getAttribute('href') || '';
+          if (/^https:\/\//i.test(href)) { e.setAttribute('href', href); e.setAttribute('target', '_blank'); e.setAttribute('rel', 'noopener'); }
+          else if (/^tel:/i.test(href)) e.setAttribute('href', href);
+        }
+        copy(n, e);
+        to.appendChild(e);
+      });
+    })(src.content, out);
+    return out;
+  }
+  function restoreTranscript() {
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {}
+    const wrap = document.getElementById('vcpMessages');
+    if (!wrap || !saved || !Array.isArray(saved.rows) || !saved.rows.length) return false;
+    saved.rows.forEach(r => {
+      const user = r && r.who === 'user';
+      const av = document.createElement('div');
+      av.className = 'msg-avatar';
+      av.textContent = user ? 'You' : '💁‍♀️';
+      if (!user) av.setAttribute('aria-hidden', 'true');
+      const b = document.createElement('div');
+      b.className = 'msg-bubble';
+      b.appendChild(cleanNodes(String(r && r.html || '')));
+      const row = document.createElement('div');
+      row.className = user ? 'msg user' : 'msg';
+      row.appendChild(av);
+      row.appendChild(b);
+      wrap.appendChild(row);
+    });
+    if (Array.isArray(saved.history)) saved.history.forEach(m => {
+      if (m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string') chatHistory.push({ role: m.role, content: m.content });
+    });
+    const om = document.getElementById('openingMsg');
+    if (om) om.style.opacity = '1';
+    wrap.scrollTop = wrap.scrollHeight;
+    return true;
+  }
+  window._vcpRestored = restoreTranscript();   // the greeting skips its typing when true
+  (function () {
+    const wrap = document.getElementById('vcpMessages');
+    if (!wrap || typeof MutationObserver !== 'function') return;
+    let t = null;
+    new MutationObserver(() => { clearTimeout(t); t = setTimeout(saveTranscript, 300); }).observe(wrap, { childList: true });
+    window.addEventListener('pagehide', saveTranscript);
+  })();
 
   /* ── Floating launcher: open / close the chat panel ── */
   (function () {
@@ -507,11 +629,17 @@
       const om = document.getElementById('openingMsg');
       if (om) om.style.opacity = '1';
       opened = true;
+      try { sessionStorage.setItem('vcp_open', '1'); } catch (e) {}
+      // opened by the visitor: it may open by itself again on later visits
+      if (auto !== true) { try { localStorage.removeItem('vcp_closed'); } catch (e) {} }
+      const w = document.getElementById('vcpMessages');
+      if (w) w.scrollTop = w.scrollHeight;
       if (auto !== true) setTimeout(() => { const i = document.getElementById('vcpInput'); if (i) i.focus(); }, 250);
     }
     function closeChat() {
-      // closed by the visitor: don't open it again on the next page of this visit
-      try { sessionStorage.setItem('vcp_closed', '1'); } catch (e) {}
+      // closed by the visitor: don't open it by itself again, on this visit or
+      // later ones, until they open it themselves
+      try { localStorage.setItem('vcp_closed', '1'); sessionStorage.setItem('vcp_open', '0'); } catch (e) {}
       panel.classList.remove('vcp-open');
       launcher.classList.remove('vcp-active');
       launcher.setAttribute('aria-expanded', 'false');
@@ -531,14 +659,22 @@
       teaser.className = 'vcp-teaser';
       teaser.setAttribute('role', 'button');
       teaser.setAttribute('tabindex', '0');
-      teaser.textContent = "\u{1F44B} Hi! I'm Victoria. Ask me about services, prices or openings.";
+      const small = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+      teaser.textContent = small
+        ? "\u{1F44B} Questions? Ask Victoria"
+        : "\u{1F44B} Hi! I'm Victoria. I can book your appointment, check openings, and answer questions about services, prices and specials.";
+      if (small) teaser.classList.add('vcp-teaser-sm');
+      // a hello, not a banner: it leaves by itself after 8 seconds or once the visitor scrolls a screen
+      setTimeout(() => hideTeaser(), 8000);
+      const onScroll = () => { if (window.scrollY > window.innerHeight) { hideTeaser(); window.removeEventListener('scroll', onScroll); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
       const x = document.createElement('button');
       x.className = 'vcp-teaser-x';
       x.setAttribute('aria-label', 'Dismiss');
       x.textContent = '\u2715';
       x.addEventListener('click', e => {
         e.stopPropagation(); hideTeaser();
-        try { sessionStorage.setItem('vcp_closed', '1'); } catch (err) {}
+        try { localStorage.setItem('vcp_closed', '1'); } catch (err) {}
       });
       teaser.appendChild(x);
       teaser.addEventListener('click', () => openChat());
@@ -546,16 +682,24 @@
       document.body.appendChild(teaser);
     }
 
-    // Open by default: the full chat on tablets and computers, the greeting
-    // bubble on phones (the full panel would cover most of a phone screen).
-    // Not again in this visit once the visitor has closed it.
-    let closedBefore = false;
-    try { closedBefore = sessionStorage.getItem('vcp_closed') === '1'; } catch (e) {}
-    if (!closedBefore) {
+    // New visitors see a short greeting next to the bubble on every page
+    // (Dec 8; it used to open full screen, Dec 5).
+    // Once the visitor closes it, it stays closed on later pages and later
+    // visits (localStorage) until they open it themselves.
+    // Mid-conversation (restored from the last page): open again only if it
+    // was open when they left, on any screen, and skip the greeting bubble.
+    let closedBefore = false, wasOpen = false;
+    try {
+      closedBefore = localStorage.getItem('vcp_closed') === '1';
+      wasOpen = sessionStorage.getItem('vcp_open') === '1';
+    } catch (e) {}
+    if (window._vcpRestored) {
+      if (wasOpen) openChat(true);
+    } else if (!closedBefore) {
       setTimeout(() => {
         if (panel.classList.contains('vcp-open')) return;
-        if (window.matchMedia('(max-width: 620px)').matches) showTeaser();
-        else openChat(true);
+        // Never opens over the page by itself (Dec 8): a short greeting instead.
+        showTeaser();
       }, 1200);
     }
     // Close on Escape
@@ -568,7 +712,14 @@
     if (!wrap) return;
     const div = document.createElement('div');
     div.className = 'msg user';
-    div.innerHTML = `<div class="msg-avatar">You</div><div class="msg-bubble">${text}</div>`;
+    const av = document.createElement('div');
+    av.className = 'msg-avatar';
+    av.textContent = 'You';
+    const bub = document.createElement('div');
+    bub.className = 'msg-bubble';
+    bub.textContent = text;
+    div.appendChild(av);
+    div.appendChild(bub);
     div.style.opacity = '0'; div.style.transition = 'opacity .3s';
     wrap.appendChild(div);
     requestAnimationFrame(() => { div.style.opacity = '1'; });
@@ -577,6 +728,8 @@
 
   /* Victoria reply bubble */
   function addVictoriaBubble(text) {
+    // No 💅 in Victoria's messages (the server's replies start with one)
+    text = String(text == null ? '' : text).replace(/\s*\u{1F485}\uFE0F?\s*/gu, ' ').replace(/ {2,}/g, ' ').trim();
     const wrap = document.getElementById('vcpMessages');
     if (!wrap) return;
     const div = document.createElement('div');
@@ -586,7 +739,7 @@
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
       .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
       .replace(/\n/g,'<br/>');
-    div.innerHTML = `<div class="msg-avatar" aria-hidden="true">💅</div><div class="msg-bubble">${formatted}</div>`;
+    div.innerHTML = `<div class="msg-avatar" aria-hidden="true">💁‍♀️</div><div class="msg-bubble">${formatted}</div>`;
     div.style.opacity = '0'; div.style.transition = 'opacity .4s';
     wrap.appendChild(div);
     requestAnimationFrame(() => { div.style.opacity = '1'; });
@@ -600,7 +753,7 @@
     const row = document.createElement('div');
     row.className = 'msg';
     row.id = 'typingRow';
-    row.innerHTML = `<div class="msg-avatar" aria-hidden="true">💅</div>
+    row.innerHTML = `<div class="msg-avatar" aria-hidden="true">💁‍♀️</div>
       <div class="typing-indicator" aria-label="Victoria is typing">
         <div class="typing-dot"></div>
         <div class="typing-dot"></div>
@@ -616,7 +769,7 @@
 
   })();
 
-/* ══ Victoria books in the chat (from index.html) ══ */
+/* ══ Victoria books in the chat ══ */
 (function () {
   // Live for every visitor (2026-10-14). ?book=off turns it off for this tab
   // (testing the old chat); ?book=v2 turns it back on. The salon's own
@@ -657,10 +810,12 @@
   function scroll() { var w = msgs(); if (w) w.scrollTop = w.scrollHeight; }
   function bubble(who, nodes) {
     var w = msgs(); if (!w) return;
-    var av = el('div', { cls: 'msg-avatar', text: who === 'user' ? 'You' : '💅' });
+    var av = el('div', { cls: 'msg-avatar', text: who === 'user' ? 'You' : '💁‍♀️' });
     if (who !== 'user') av.setAttribute('aria-hidden', 'true');
-    var row = el('div', { cls: who === 'user' ? 'msg user' : 'msg' }, [av, el('div', { cls: 'msg-bubble' }, nodes)]);
+    var body = el('div', { cls: 'msg-bubble' }, nodes);
+    var row = el('div', { cls: who === 'user' ? 'msg user' : 'msg' }, [av, body]);
     w.appendChild(row); scroll();
+    if (window.vcRemember) window.vcRemember(who === 'user' ? 'user' : 'assistant', body.textContent);
   }
   function say(text) { bubble('victoria', [text]); }
   function sayNodes(nodes) { bubble('victoria', nodes); }
@@ -668,11 +823,11 @@
   function galaxyLink(text) { return el('a', { href: GALAXY, target: '_blank', rel: 'noopener', text: text || 'our booking page' }); }
   function setCard(nodes, wide) {
     var w = msgs(); if (!w) return;
-    if (card) card.remove();
+    if (card) { dropChecks(card); card.remove(); }
     card = el('div', { cls: 'vb-card' + (wide ? ' vb-wide' : '') }, nodes);
     w.appendChild(card); scroll();
   }
-  function closeCard() { if (card) { card.remove(); card = null; } }
+  function closeCard() { if (card) { dropChecks(card); card.remove(); card = null; } }
   function call(body) {
     body.business_id = BIZ;
     return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -769,17 +924,22 @@
         sayNodes(['I can\'t book in the chat right now. You can book on ', galaxyLink(), ' or call us at ' + PHONE + '.']);
         return;
       }
-      st.services = r.services;
-      // the last day the chat can book (the posted schedule); undefined from an
-      // older booking function: offer every day as before
-      if ('bookable_through' in r) st.through = r.bookable_through || '';
-      // every bookable technician's name, so one named in the chat is known
-      // even on a day they have no open times
-      (r.tech_names || []).forEach(function (n) { if (typeof n === 'string' && n) st.known[n.toLowerCase()] = n; });
-      // "Pick a technician first": who the chat can book, by Galaxy id (older booking function: none)
-      st.techList = Array.isArray(r.techs) ? r.techs.filter(function (t) { return t && t.id && t.name; }) : [];
+      keepServices(r);
       pickService();
     });
+  }
+  function keepServices(r) {
+    st.services = r.services;
+    // the last day the chat can book (the posted schedule); undefined from an
+    // older booking function: offer every day as before
+    if ('bookable_through' in r) st.through = r.bookable_through || '';
+    // every bookable technician's name, so one named in the chat is known
+    // even on a day they have no open times
+    (r.tech_names || []).forEach(function (n) { if (typeof n === 'string' && n) st.known[n.toLowerCase()] = n; });
+    // "Pick a technician first": who the chat can book, by Galaxy id (older booking function: none)
+    st.techList = Array.isArray(r.techs) ? r.techs.filter(function (t) { return t && t.id && t.name; }) : [];
+    // the waitlist switch (Settings → Victoria); older booking function: only when Victoria offers it
+    if (r.waitlist === true) st.waitlistOn = true;
   }
   // What visitors say → words in Galaxy's service names. Used only to put
   // likely services first as buttons; the visitor still taps one.
@@ -827,7 +987,7 @@
     var pa = a.price != null ? Number(a.price) : Infinity, pb = b.price != null ? Number(b.price) : Infinity;
     return pa !== pb ? (pa < pb ? -1 : 1) : String(a.name).localeCompare(String(b.name));
   }
-  function chooseService(s) { st.service = s; you(s.name); pickDay(); }
+  function chooseService(s) { st.service = s; you(s.name); if (st.flow === 'waitlist') return waitlistForm(); pickDay(); }
 
   function pickService() {
     if (st.flow === 'change') {
@@ -838,7 +998,8 @@
     }
     var likely = likelyServices();
     if (likely.length) {
-      say(likely.length === 1 ? 'Happy to book you in! Is this the service you\'d like?' : 'Happy to book you in! Which of these would you like?');
+      var hi = st.flow === 'waitlist' ? 'Sure! ' : 'Happy to book you in! ';
+      say(likely.length === 1 ? hi + 'Is this the service you\'d like?' : hi + 'Which of these would you like?');
       var row = el('div', { cls: 'vb-row' });
       likely.forEach(function (s) {
         row.appendChild(el('button', { cls: 'vb-btn', type: 'button', text: serviceLabel(s), on: { click: function () { chooseService(s); } } }));
@@ -868,7 +1029,8 @@
     return 'Other';
   }
   function allServices(first) {
-    say(first === true ? 'Happy to book you in! What kind of service would you like?' : 'What kind of service would you like?');
+    say(first !== true ? 'What kind of service would you like?'
+        : st.flow === 'waitlist' ? 'Sure! Which service is it for?' : 'Happy to book you in! What kind of service would you like?');
     var groups = {}, order = CATEGORIES.map(function (c) { return c[0]; }).concat('Other');
     st.services.forEach(function (s) { var c = categoryOf(s); (groups[c] = groups[c] || []).push(s); });
     var cat = el('select', { cls: 'vb-field', 'aria-label': 'Type of service' }, [el('option', { value: '', text: 'Choose a type…' })]);
@@ -936,7 +1098,7 @@
     if (!days.length) {
       sayNodes([t.name + ' has no openings for ' + st.service.name + (st.through ? ' through ' + longDay(st.through) : '') +
                 '. You can pick someone else, see every technician\'s times, or call us at ' + PHONE + '.']);
-      setCard([back('Pick another technician', pickTechFirst), el('br'), back('Any technician', anyTech), el('br'), back('Change service', pickService)]);
+      setCard([waitlistLink(t.name, true), back('Pick another technician', pickTechFirst), el('br'), back('Any technician', anyTech), el('br'), back('Change service', pickService)]);
       return;
     }
     say('These are the days ' + t.name + ' has openings. Which works for you?');
@@ -1068,8 +1230,11 @@
     if (!st.allTechs && !st.onlyTech) st.onlyTech = techSaid();
     st.view = st.onlyTech ? st.slots.filter(function (s) { return s.tech === st.onlyTech; }) : st.slots;
     if (st.onlyTech && !st.view.length) {
-      say(st.onlyTech + ' has no opening for ' + st.service.name + ' (' + st.service.minutes + ' min) on ' + longDay(st.day) +
-          ' that can be booked online. Here is everyone who is free. To stay with ' + st.onlyTech + ', tap Pick another day or Change service.');
+      // the waitlist only for a technician who does this service online
+      st.autoAllWait = !!st.waitlistOn && !!techNamed(st.onlyTech);
+      say(st.onlyTech + ' has no opening for ' + st.service.name + ' (' + st.service.minutes + ' min) on ' + longDay(st.day) + ' that can be booked online. ' +
+          (st.autoAllWait ? 'I can tell you when ' + st.onlyTech + ' has one, or pick someone who is free below.'
+                         : 'Here is everyone who is free. To stay with ' + st.onlyTech + ', tap Pick another day or Change service.'));
       st.autoAll = st.onlyTech;                       // only for this day: another day looks for them again
       st.onlyTech = null; st.allTechs = true; st.view = st.slots;
     }
@@ -1091,7 +1256,8 @@
       b.addEventListener('click', function () { you(to12(t)); st.time = t; pickTech(); });
       row.appendChild(b);
     });
-    setCard([row, st.onlyTech ? back('See all technicians', function () { st.onlyTech = null; st.allTechs = true; st.autoAll = null; pickTime(); }) : null,
+    setCard([st.autoAll && st.autoAllWait ? waitlistLink(st.autoAll, true, st.day) : null, st.autoAll && st.autoAllWait ? el('p', { cls: 'vb-note', text: 'Or pick someone who is free:' }) : null,
+             row, st.onlyTech ? back('See all technicians', function () { st.onlyTech = null; st.allTechs = true; st.autoAll = null; pickTime(); }) : null,
              st.onlyTech ? el('br') : null,
              back('Pick another day', function () { if (st.autoAll) { st.allTechs = false; st.autoAll = null; } pickDay(); }),
              st.autoAll ? el('br') : null,
@@ -1124,13 +1290,37 @@
     ts.parentNode.insertBefore(el('p', { cls: 'vb-err vb-ts-err', role: 'alert',
       text: 'The security check couldn\'t verify this browser. Please refresh the page or try another browser (Safari or Chrome on your phone works best), or call us at ' + PHONE + '.' }), ts.nextSibling);
   }
+  // Cloudflare's script, once per page. It can take a while on a slow
+  // connection: wait up to 30 s; a failed load is fetched again on the next try.
   function loadTurnstile(cb) {
     if (window.turnstile) return cb();
-    if (!document.getElementById('vbTsScript')) {
-      document.head.appendChild(el('script', { id: 'vbTsScript', src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', async: '', defer: '' }));
+    var tag = document.getElementById('vbTsScript');
+    if (tag && tag.getAttribute('data-failed')) { tag.remove(); tag = null; }
+    if (!tag) {
+      tag = el('script', { id: 'vbTsScript', src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', async: '', defer: '' });
+      tag.addEventListener('error', function () { tag.setAttribute('data-failed', '1'); });
+      document.head.appendChild(tag);
     }
     var tries = 0;
-    (function wait() { if (window.turnstile) return cb(); if (++tries > 100) return cb(new Error('no turnstile')); setTimeout(wait, 100); })();
+    (function wait() {
+      if (window.turnstile) return cb();
+      if (tag.getAttribute('data-failed')) return cb(new Error('blocked'));
+      if (++tries > 300) { tag.setAttribute('data-failed', '1'); return cb(new Error('slow')); }
+      setTimeout(wait, 100);
+    })();
+  }
+  // The check didn't arrive: say so, with a way to try again (go = that form's own loader)
+  function tsFailed(ts, go) {
+    ts.textContent = '';
+    var again = el('button', { cls: 'vb-btn', type: 'button', text: '🔄 Try the security check again' });
+    again.addEventListener('click', function () { ts.textContent = 'Loading the security check…'; loadTurnstile(go); });
+    ts.appendChild(el('p', { cls: 'vb-err', role: 'alert', text: 'The security check didn\'t load. Tap to try again, or call ' + PHONE + '.' }));
+    ts.appendChild(again);
+  }
+  // A form being replaced: let Cloudflare forget its widget (else "Cannot find widget")
+  function dropChecks(node) {
+    if (!node || !window.turnstile) return;
+    node.querySelectorAll('.vb-ts').forEach(function (x) { try { window.turnstile.remove(x); } catch (e) {} });
   }
   // Before the form: may this visitor try now? (asking doesn't count as a try)
   function askWho(errText) {
@@ -1168,8 +1358,8 @@
       el('p', { cls: 'vb-note', style: 'margin-top:8px' }, ['For returning clients. First visit? Book on ', galaxyLink(), ' or call ' + PHONE + '.']),
       back('Pick another time', pickTime),
     ], true);
-    loadTurnstile(function (e) {
-      if (e || !window.turnstile) { ts.textContent = 'The security check could not load. Please refresh the page, or call ' + PHONE + '.'; return; }
+    loadTurnstile(function tsGo(e) {
+      if (e || !window.turnstile) return tsFailed(ts, tsGo);
       st.tsId = window.turnstile.render(ts, {
         sitekey: SITE_KEY, theme: 'light',
         size: ts.clientWidth >= 300 ? 'flexible' : 'compact',   // flexible fills the card; compact on very narrow phones
@@ -1182,14 +1372,17 @@
   }
 
   // ── step 6: book ──────────────────────────────────────────────────────
-  function book(phone, first, btn) {
+  function book(phone, first, btn, extra) {
     st.phone = phone; st.first = first;
     btn.setAttribute('disabled', 'disabled'); btn.textContent = 'Booking…';
     var tokenNow = st.token; st.token = '';
-    call({ action: 'book', service_id: st.service.id, tech_id: st.tech.tech_id, date: st.day, time: st.time,
-           phone: phone, first_name: first, turnstile_token: tokenNow }).then(function (r) {
+    var body = { action: 'book', service_id: st.service.id, tech_id: st.tech.tech_id, date: st.day, time: st.time,
+                 phone: phone, first_name: first, turnstile_token: tokenNow };
+    if (extra) Object.keys(extra).forEach(function (k) { body[k] = extra[k]; });
+    call(body).then(function (r) {
       if (r.ok) return done(r);
       var e = r.error;
+      if (e === 'possible_duplicate') return dupWarn(r, phone, first);
       // Doesn't say whether that cell or name is on file
       if (e === 'no_client') return askWho('We couldn\'t book with those details. Please check the cell and first name from your last visit. First time with us? Book on our booking page or call ' + PHONE + '.');
       if (e === 'human_check_failed') return askWho('The security check didn\'t go through. Please try again.');
@@ -1201,6 +1394,48 @@
       return say('I couldn\'t confirm your booking. Please call us at ' + PHONE + ' so we can check. Sorry about that!');
     });
   }
+  // Same service within 10 days, or a time that overlaps one they have:
+  // show it, and let them book anyway (a second visit, or someone else on
+  // this cell, whose first name goes in the appointment note)
+  function dupWarn(r, phone, first) {
+    st.token = '';
+    var list = (r.existing || []).map(function (a) {
+      return el('li', null, [el('strong', { text: a.services || 'An appointment' }), (a.tech ? ' with ' + a.tech : '') + ' — ' + longDay(a.date) + ' at ' + to12(a.time)
+        + (a.overlaps ? ' (same time)' : '')]);
+    });
+    var who = el('input', { cls: 'vb-field', type: 'text', autocomplete: 'off', maxlength: '30', placeholder: 'First name (leave blank if it\'s you)', id: 'vbFor' });
+    var ts = el('div', { cls: 'vb-ts' });
+    var go = el('button', { cls: 'vb-main', type: 'button', disabled: 'disabled', text: 'Yes, book it' });
+    var keep = el('button', { cls: 'vb-link', type: 'button', text: 'No, keep my current one' });
+    function ready() { if (st.token) go.removeAttribute('disabled'); else go.setAttribute('disabled', 'disabled'); }
+    go.addEventListener('click', function () {
+      var extra = { confirm_duplicate: true };
+      if (who.value.trim()) extra.for_name = who.value.trim();
+      book(phone, first, go, extra);
+    });
+    keep.addEventListener('click', function () {
+      you('No, keep my current one'); closeCard(); st.time = null;
+      say('No problem, nothing new was booked. To move your appointment instead, tap My appointment, then Change time.');
+    });
+    setCard([
+      el('p', null, ['Heads up, ' + (r.first_name || first) + ', you already have:']),
+      el('ul', { cls: 'vb-dups' }, list),
+      el('p', null, ['Book ', el('strong', { text: st.service.name }), ' with ' + st.tech.tech + ', ' + longDay(st.day) + ' at ' + to12(st.time) + ' anyway? For example, a second visit, or for someone else using this cell.']),
+      el('label', { cls: 'vb-label', 'for': 'vbFor', text: 'Who\'s it for?' }), who,
+      ts, el('div', { cls: 'vb-row' }, [go]), keep,
+    ], true);
+    loadTurnstile(function tsGo(e) {
+      if (e || !window.turnstile) return tsFailed(ts, tsGo);
+      st.tsId = window.turnstile.render(ts, {
+        sitekey: SITE_KEY, theme: 'light',
+        size: ts.clientWidth >= 300 ? 'flexible' : 'compact',
+        callback: function (t) { st.token = t; ready(); },
+        'expired-callback': function () { st.token = ''; ready(); },
+        'error-callback': function () { st.token = ''; ready(); tsTrouble(ts); },
+        'unsupported-callback': function () { st.token = ''; ready(); tsTrouble(ts); },
+      });
+    });
+  }
   function done(r) {
     closeCard();
     var b = r.booked || {};
@@ -1208,7 +1443,7 @@
     if (r.practice) {
       say('✅ Practice run passed: ' + line + '. (Practice mode is on, so nothing was booked.)');
     } else {
-      sayNodes(['You\'re booked, ' + (b.first_name || st.first) + '! 🎉 ', el('strong', { text: line }), '. You\'ll get a text from us. To change or cancel, use the link in that text or call ' + PHONE + '.']);
+      sayNodes([(b.for_name ? 'Booked for ' + b.for_name + ', ' : 'You\'re booked, ') + (b.first_name || st.first) + '! 🎉 ', el('strong', { text: line }), '. You\'ll get a text from us. To change or cancel, use the link in that text or call ' + PHONE + '.']);
     }
     st.time = null; st.tech = null;
   }
@@ -1223,7 +1458,7 @@
       return true;
     }
     if (e === 'busy') { say('We\'re getting a lot of online bookings right now. Please call us at ' + PHONE + ' and we\'ll get you in.'); return true; }
-    if (e === 'already_booked') { say('You already have an upcoming appointment booked online. To change it or add another, please call us at ' + PHONE + '.'); return true; }
+    if (e === 'already_booked') { say('You already have 3 upcoming appointments booked online. To add another, please call us at ' + PHONE + '.'); return true; }
     if (e === 'booking_off' || e === 'not_configured') { sayNodes(['Booking in the chat is closed right now. You can book on ', galaxyLink(), ' or call ' + PHONE + '.']); return true; }
     return false;
   }
@@ -1319,8 +1554,8 @@
       el('p', { cls: 'vb-note', style: 'margin-top:8px', text: 'Your current appointment stays as it is until the front desk texts you to confirm the new time.' }),
       back('Pick another time', pickTime),
     ], true);
-    loadTurnstile(function (e) {
-      if (e || !window.turnstile) { ts.textContent = 'The security check could not load. Please refresh the page, or call ' + PHONE + '.'; return; }
+    loadTurnstile(function tsGo(e) {
+      if (e || !window.turnstile) return tsFailed(ts, tsGo);
       window.turnstile.render(ts, {
         sitekey: SITE_KEY, theme: 'light',
         size: ts.clientWidth >= 300 ? 'flexible' : 'compact',
@@ -1392,8 +1627,8 @@
       ts, el('div', { cls: 'vb-row' }, [go]), err,
       el('p', { cls: 'vb-note', style: 'margin-top:8px', text: 'Use the cell number and name we have on file. After checking, you can ask to move it to another time.' }),
     ], true);
-    loadTurnstile(function (e) {
-      if (e || !window.turnstile) { ts.textContent = 'The security check could not load. Please refresh the page, or call ' + PHONE + '.'; return; }
+    loadTurnstile(function tsGo(e) {
+      if (e || !window.turnstile) return tsFailed(ts, tsGo);
       window.turnstile.render(ts, {
         sitekey: SITE_KEY, theme: 'light',
         size: ts.clientWidth >= 300 ? 'flexible' : 'compact',
@@ -1510,8 +1745,8 @@
       back('Never mind', function () { closeCard(); st.flow = null; say('No problem! Anything else I can help with?'); }),
     ], true);
     ready();
-    loadTurnstile(function (e) {
-      if (e || !window.turnstile) { ts.textContent = 'The security check could not load. Please refresh the page, or call ' + PHONE + '.'; return; }
+    loadTurnstile(function tsGo(e) {
+      if (e || !window.turnstile) return tsFailed(ts, tsGo);
       window.turnstile.render(ts, {
         sitekey: SITE_KEY, theme: 'light',
         size: ts.clientWidth >= 300 ? 'flexible' : 'compact',
@@ -1549,6 +1784,185 @@
     });
   }
 
+  // ── "Tell me when there's an opening" (docs/victoria-waitlist/plan.md) ──
+  // A returning client whose technician (or day) has nothing open picks the
+  // service, up to 3 posted days and a time of day. Nothing is booked: the
+  // front desk is alerted when a time opens and texts them. If something
+  // already fits, those times are shown instead.
+  var WINDOWS = [['any', 'Any time'], ['morning', 'Morning (before 12)'], ['afternoon', 'Afternoon (12–5)'], ['evening', 'Evening (after 5)']];
+  function waitLabel(tech) { return 'Tell me when ' + (tech ? tech + ' has' : 'there\'s') + ' an opening'; }
+  function waitlistLink(tech, main, day) {
+    if (!st.waitlistOn) return null;
+    return el('div', { style: 'margin-bottom:' + (main ? '10px' : '6px') }, [el('button', { cls: main ? 'vb-main' : 'vb-link', type: 'button', text: '⏳ ' + waitLabel(tech), on: { click: function () {
+      you(waitLabel(tech)); st.wlTech = tech || ''; st.wlTechId = ''; st.wlDays = day ? [day] : null; st.flow = 'waitlist'; waitlistForm();
+    } } })]);
+  }
+  function waitlistStart() {
+    if (offer) { offer.remove(); offer = null; }
+    st.flow = 'waitlist'; st.service = null; st.wlDays = null;
+    readWishes();
+    setCard([el('p', { cls: 'vb-note', text: st.services ? 'One moment…' : 'Loading services…' })]);
+    (st.services ? Promise.resolve(null) : call({ action: 'services' })).then(function (r) {
+      if (!st.services) {
+        if (!r || !r.ok || !r.services || !r.services.length) {
+          closeCard(); st.flow = null;
+          return say('I can\'t take waitlist requests in the chat right now. Please call us at ' + PHONE + ' and we\'ll help you.');
+        }
+        keepServices(r);
+      }
+      if (!st.through) {
+        closeCard(); st.flow = null;
+        return say('Our schedule for the coming days isn\'t posted yet, so there\'s nothing to wait for. Please call us at ' + PHONE + '.');
+      }
+      pickService();
+    });
+  }
+  function waitlistDays() {
+    var today = salonToday(), list = [];
+    for (var i = 0; i < 31 && addDays(today, i) <= st.through; i++) list.push(addDays(today, i));
+    return list;
+  }
+  function waitlistForm(errText) {
+    st.token = '';
+    var techs = techsForService(), days = waitlistDays(), today = salonToday();
+    if (!st.wlDays) st.wlDays = st.wantDay && days.indexOf(st.wantDay) >= 0 ? [st.wantDay] : [];
+    st.wlDays = st.wlDays.filter(function (d) { return days.indexOf(d) >= 0; });
+    var win = st.wlWindow || 'any';
+
+    var who = el('select', { cls: 'vb-field', id: 'vbWlTech', 'aria-label': 'Technician' }, [el('option', { value: '', text: 'Anyone' })]);
+    techs.forEach(function (t) { who.appendChild(el('option', { value: t.id, text: t.name })); });
+    var wanted = String(st.wlTechId || st.wlTech || '').toLowerCase();
+    techs.forEach(function (t) { if (t.id === st.wlTechId || t.name.toLowerCase() === wanted) who.value = t.id; });
+    var notHere = st.wlTech && !who.value && !st.wlTechId
+      ? el('p', { cls: 'vb-note', text: st.wlTech + ' doesn\'t do ' + st.service.name + ' online, so this is for anyone. You can pick someone else.' }) : null;
+
+    var dayRow = el('div', { cls: 'vb-row', role: 'group', 'aria-label': 'Days (up to 3)' });
+    var dayBtns = days.map(function (d, i) {
+      var b = el('button', { cls: 'vb-btn', type: 'button', text: dayLabel(d, i) });
+      b.addEventListener('click', function () {
+        var at = st.wlDays.indexOf(d);
+        if (at >= 0) st.wlDays.splice(at, 1); else if (st.wlDays.length < 3) st.wlDays.push(d);
+        paintDays(); ready();
+      });
+      dayRow.appendChild(b);
+      return b;
+    });
+    function paintDays() {
+      dayBtns.forEach(function (b, i) {
+        var on = st.wlDays.indexOf(days[i]) >= 0;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+        if (!on && st.wlDays.length >= 3) b.setAttribute('disabled', 'disabled'); else b.removeAttribute('disabled');
+      });
+    }
+    var winRow = el('div', { cls: 'vb-row', role: 'group', 'aria-label': 'Time of day' });
+    WINDOWS.forEach(function (o) {
+      var b = el('button', { cls: 'vb-btn' + (o[0] === win ? ' on' : ''), type: 'button', text: o[1], 'aria-pressed': String(o[0] === win) });
+      b.addEventListener('click', function () {
+        win = o[0];
+        Array.prototype.forEach.call(winRow.children, function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+      });
+      winRow.appendChild(b);
+    });
+
+    var first = el('input', { cls: 'vb-field', type: 'text', autocomplete: 'given-name', placeholder: 'First name', id: 'vbWlFirst', maxlength: '60' });
+    var phone = el('input', { cls: 'vb-field', type: 'tel', inputmode: 'tel', autocomplete: 'tel', placeholder: '(847) 555-0100', id: 'vbWlPhone' });
+    if (st.first) first.value = st.first;
+    if (st.phone) phone.value = st.phone;
+    var hint = el('p', { cls: 'vb-err', role: 'status', text: '' });
+    hint.style.display = 'none';
+    var ts = el('div', { cls: 'vb-ts' });
+    var go = el('button', { cls: 'vb-main', type: 'button', disabled: 'disabled', text: 'Add me to the waitlist' });
+    var err = el('p', { cls: 'vb-err', role: 'alert', text: errText || '' });
+    if (!errText) err.style.display = 'none';
+    function ready() {
+      var digits = phone.value.replace(/\D/g, '');
+      var badCell = digits.length > 0 && !cell10(phone.value) && (digits.length > 11 || document.activeElement !== phone);
+      hint.textContent = badCell ? 'Please enter a 10-digit cell number.' : '';
+      hint.style.display = badCell ? '' : 'none';
+      var okNow = st.token && cell10(phone.value) && first.value.trim() && st.wlDays.length;
+      if (okNow) go.removeAttribute('disabled'); else go.setAttribute('disabled', 'disabled');
+    }
+    [first, phone].forEach(function (f) { f.addEventListener('input', ready); f.addEventListener('blur', ready); });
+    go.addEventListener('click', function () {
+      var t = techs.filter(function (x) { return x.id === who.value; })[0] || null;
+      waitlistSend(first.value.trim(), phone.value.trim(), t, win, go);
+    });
+    setCard([
+      el('p', { cls: 'vb-note', text: st.service.name + ' (' + st.service.minutes + ' min). Nothing is booked yet: if a time opens, the front desk texts you.' }),
+      el('label', { cls: 'vb-label', 'for': 'vbWlTech', text: 'Technician' }), who, notHere,
+      el('div', { cls: 'vb-label', text: 'Which days? Pick up to 3' + (st.through ? ' (our schedule is posted through ' + longDay(st.through) + ')' : '') }), dayRow,
+      el('div', { cls: 'vb-label', text: 'What time of day?' }), winRow,
+      el('label', { cls: 'vb-label', 'for': 'vbWlFirst', text: 'First name' }), first,
+      el('label', { cls: 'vb-label', 'for': 'vbWlPhone', text: 'Cell phone' }), phone, hint,
+      el('p', { cls: 'vb-note', text: 'For returning clients: use the cell number and first name we have on file.' }),
+      ts, el('div', { cls: 'vb-row', style: 'margin-top:8px' }, [go]), err,
+      back('Change service', function () { st.service = null; pickService(); }), el('br'),
+      back('Never mind', function () { closeCard(); st.flow = null; say('No problem! Anything else I can help with?'); }),
+    ], true);
+    paintDays(); ready();
+    loadTurnstile(function tsGo(e) {
+      if (e || !window.turnstile) return tsFailed(ts, tsGo);
+      window.turnstile.render(ts, {
+        sitekey: SITE_KEY, theme: 'light',
+        size: ts.clientWidth >= 300 ? 'flexible' : 'compact',
+        callback: function (t) { st.token = t; ready(); },
+        'expired-callback': function () { st.token = ''; ready(); },
+        'error-callback': function () { st.token = ''; ready(); tsTrouble(ts); },
+        'unsupported-callback': function () { st.token = ''; ready(); tsTrouble(ts); },
+      });
+    });
+  }
+  function daysText(list) {
+    var names = list.slice().sort().map(function (d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }); });
+    return names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' or ' + names[names.length - 1];
+  }
+  function waitlistSend(first, phone, tech, win, btn) {
+    st.first = first; st.phone = phone; st.wlWindow = win; st.wlTechId = tech ? tech.id : '';
+    btn.setAttribute('disabled', 'disabled'); btn.textContent = 'Sending…';
+    var tokenNow = st.token; st.token = '';
+    call({ action: 'waitlist_join', phone: phone, first_name: first, service_id: st.service.id, tech_id: tech ? tech.id : undefined,
+           days: st.wlDays.slice(), window: win, session_id: chatId(), turnstile_token: tokenNow }).then(function (r) {
+      var e = r && r.error;
+      if (r && r.ok) {
+        closeCard(); st.flow = null;
+        var whenWin = win === 'any' ? '' : ' in the ' + win;
+        sayNodes([(r.updated ? 'Got it, I\'ve updated your waitlist request' : 'You\'re on the waitlist, ' + first) + '! If ',
+                  el('strong', { text: tech ? tech.name : 'anyone' }), ' gets an opening for ' + st.service.name + ' on ' + daysText(st.wlDays) + whenWin +
+                  ', the front desk will text you at ' + prettyPhone(phone) + '. Nothing is booked until they confirm it with you.']);
+        st.wlDays = null; st.wlTech = ''; st.wlTechId = '';
+        return;
+      }
+      if (e === 'slot_open' && r.slots && r.slots.length) return slotsOpen(r.slots);
+      if (e === 'human_check_failed') return waitlistForm('The security check didn\'t go through. Please try again.');
+      if (e === 'bad_request') return waitlistForm('Please check your first name and 10-digit cell, and pick 1 to 3 days.');
+      if (e === 'bad_days') { st.wlDays = []; return waitlistForm('Those days aren\'t on our posted schedule anymore. Please pick again.'); }
+      if (e === 'no_client') return waitlistForm('I couldn\'t find a client with that cell number and first name. The waitlist is for returning clients, so please check them, or call ' + PHONE + '.');
+      if (e === 'tech_unavailable') { st.wlTechId = ''; st.wlTech = ''; return waitlistForm((tech ? tech.name : 'That technician') + ' doesn\'t do ' + st.service.name + ' online. Pick Anyone or someone else.'); }
+      closeCard(); st.flow = null;
+      if (e === 'already_waiting') return say('You\'re already on the waitlist for that. The front desk will text you if something opens.');
+      if (e === 'too_many_tries') return say('You\'ve sent a few requests already. Please try again later, or call us at ' + PHONE + '.');
+      if (e === 'waitlist_off' || e === 'busy') return say('I can\'t take waitlist requests right now. Please call us at ' + PHONE + ' and we\'ll help you.');
+      return say('I couldn\'t add you to the waitlist right now. Please call us at ' + PHONE + ' and we\'ll help you.');
+    });
+  }
+  // Something already fits: book it in the chat instead of waiting
+  function slotsOpen(slots) {
+    closeCard(); st.flow = null;
+    say('Good news: something is open right now, so there\'s no need to wait. Tap one to book it:');
+    var row = el('div', { cls: 'vb-row' });
+    slots.forEach(function (x) {
+      var i = Math.round((Date.parse(x.date + 'T12:00:00Z') - Date.parse(salonToday() + 'T12:00:00Z')) / 86400000);
+      var label = dayLabel(x.date, i) + ' · ' + to12(x.time) + ' · ' + x.tech;
+      row.appendChild(el('button', { cls: 'vb-btn', type: 'button', text: label, on: { click: function () {
+        you(label);
+        st.flow = 'book'; st.onlyTech = x.tech; st.allTechs = false; st.autoAll = null; st.wantTime = mins(x.time);
+        loadTimes(x.date);
+      } } }));
+    });
+    setCard([row, back('Never mind', function () { closeCard(); say('No problem! Anything else I can help with?'); })]);
+  }
+
   // Nothing found: show back what they typed (typos are the usual reason),
   // offer to check again or stop, and point to Galaxy's confirmation text.
   function prettyPhone(v) {
@@ -1582,9 +1996,10 @@
   function showOffer(kind, evenWithCard) {
     var w = msgs(); if (!w || (card && !evenWithCard)) return;
     if (offer) offer.remove();
-    var mine = kind === 'lookup', desk = kind === 'handoff';
-    var b = el('button', { cls: 'vb-main', type: 'button', text: desk ? '📞 Have the front desk contact me' : mine ? '📋 Check my appointment' : '📅 Book here in the chat' });
+    var mine = kind === 'lookup', desk = kind === 'handoff', wait = kind === 'waitlist';
+    var b = el('button', { cls: 'vb-main', type: 'button', text: wait ? '⏳ ' + waitLabel(st.wlTech) : desk ? '📞 Have the front desk contact me' : mine ? '📋 Check my appointment' : '📅 Book here in the chat' });
     b.addEventListener('click', function () {
+      if (wait) { you(waitLabel(st.wlTech)); return waitlistStart(); }
       if (desk) { you('Have the front desk contact me'); return handoffStart(); }
       you(mine ? 'Check my appointment' : 'Book here in the chat'); if (mine) lookupStart(); else start();
     });
@@ -1609,8 +2024,12 @@
       return pickDay(), true;
     }
     if (w) { w.appendChild(card); scroll(); }          // keep the open card in view
+    // "Book here in the chat" with another card still open (e.g. Change time after
+    // My appointment): the reply points to that button, so it must be there
+    if (kind === 'book' && st.flow !== 'book') showOffer(undefined, true);
     if (kind === 'lookup' && st.flow !== 'lookup') showOffer('lookup', true);
     if (kind === 'handoff' && st.flow !== 'handoff') showOffer('handoff', true);
+    if (kind === 'waitlist' && st.flow !== 'waitlist') showOffer('waitlist', true);
     return kind !== 'none';
   }
 
@@ -1619,7 +2038,7 @@
     // The AI chooses the button (offer: "book" | "lookup" | "none", from the
     // hidden tag n8n strips). The phrase lists below are only a backup for
     // when that answer is missing (n8n down, old workflow, no tag).
-    afterReply: function (userMsg, reply, aiOffer, handoffNote) {
+    afterReply: function (userMsg, reply, aiOffer, handoffNote, waitlistTech) {
       st.said.push(String(userMsg || ''));
       st.lastReply = String(reply || '');
       if (st.said.length > 8) st.said.shift();
@@ -1627,16 +2046,19 @@
       // (renderBookingLink), since booking in the chat only covers posted days
       var online = aiOffer === 'online';
       var kind = online ? 'none'
-               : aiOffer === 'book' || aiOffer === 'lookup' || aiOffer === 'handoff' || aiOffer === 'none' ? aiOffer
+               : aiOffer === 'book' || aiOffer === 'lookup' || aiOffer === 'handoff' || aiOffer === 'waitlist' || aiOffer === 'none' ? aiOffer
                : MINE.test(String(userMsg || '')) || MINE_REPLY.test(String(reply || '')) ? 'lookup'
                : BOOKY.test(String(userMsg || '')) || BOOKY.test(String(reply || '')) ? 'book' : 'none';
       st.turnKind = online ? 'online' : kind;
       // last turn's Galaxy link goes once this turn offers something else
       if (!online) document.querySelectorAll('.vc-slot-row').forEach(function (el) { el.remove(); });
       if (kind === 'handoff') st.handoffNote = typeof handoffNote === 'string' ? handoffNote.slice(0, 300) : '';
+      // Victoria only offers the waitlist while its switch is on
+      if (kind === 'waitlist') { st.waitlistOn = true; st.wlTech = typeof waitlistTech === 'string' ? waitlistTech.slice(0, 40) : ''; }
       if (card) return midFlow(kind);
       if (kind === 'lookup') showOffer('lookup');
       else if (kind === 'handoff') showOffer('handoff');
+      else if (kind === 'waitlist') showOffer('waitlist');
       else if (kind === 'book') showOffer();
       else if (offer) { offer.remove(); offer = null; }   // nothing to offer: clear the last turn's button
       return kind !== 'none';
@@ -1644,6 +2066,25 @@
     // the chat calls this instead of its "Book online" link (n8n's own
     // booking guess): this turn's choice above wins
     offer: function () { if (st.turnKind === 'online') return false; if (!st.turnKind) showOffer(); return true; },
+    // A service typed while the waitlist asks "Which service is it for?" ("fill"):
+    // picked like a tap; several matches → those as buttons. Nothing matched: Victoria answers.
+    typed: function (text) {
+      if (st.flow !== 'waitlist' || st.service || !st.services) return false;
+      var t = String(text || '').toLowerCase().trim();
+      var exact = st.services.filter(function (x) { return String(x.name).toLowerCase() === t; });
+      st.text = ' ' + t.replace(/[^a-z0-9&+:' ]+/g, ' ') + ' ';
+      var list = exact.length ? exact : likelyServices();
+      if (!list.length) return false;
+      you(text);
+      if (list.length === 1) { st.service = list[0]; waitlistForm(); return true; }
+      say('Which one?');
+      var row = el('div', { cls: 'vb-row' });
+      list.slice().sort(byPriceThenName).slice(0, 12).forEach(function (x) {
+        row.appendChild(el('button', { cls: 'vb-btn', type: 'button', text: serviceLabel(x), on: { click: function () { chooseService(x); } } }));
+      });
+      setCard([row, back('Something else', allServices)]);
+      return true;
+    },
     start: start,
   };
 
@@ -1671,12 +2112,13 @@
   }
 })();
 
-/* ══ Victoria's greeting types itself out the first time the chat opens (from index.html) ══ */
+/* ══ Victoria's greeting types itself out the first time the chat opens ══ */
 (function () {
   var msg = document.getElementById('openingMsg');
   var panel = document.getElementById('vcpPanel');
   var bubble = msg && msg.querySelector('.msg-bubble');
   if (!bubble || !panel) return;
+  if (window._vcpRestored) return;   // mid-conversation: the greeting is already there
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // The greeting as a list of steps: open an element, or type a piece of text into it
