@@ -422,6 +422,16 @@
   .mk-gold{background:var(--gold);color:#fff;box-shadow:0 8px 28px rgba(184,149,106,.45);}
   .mk-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.6);}
   @media(max-width:620px){ .mk-actions{width:100%;} .mk-btn{flex:1;text-align:center;padding:14px 10px;} }
+
+  /* phones: a bigger header Book Now (the only one now) and a header that fits small phones */
+  @media(max-width:620px){
+    .nav-cta{gap:8px;}
+    .nav-cta .btn{min-height:50px;padding:12px 22px;font-size:.92rem;letter-spacing:.1em;display:inline-flex;align-items:center;justify-content:center;}
+    .brand-name{font-size:1rem;}
+  }
+  @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} }
+  @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding:12px 15px;letter-spacing:.08em;} }
+  @media(max-width:370px){ .brand-text{display:none;} }
 </style>
   <link rel="icon" href="victoria-logo.png" type="image/png"/>
   <link rel="apple-touch-icon" href="victoria-logo.png"/>

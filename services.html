@@ -291,6 +291,16 @@
     @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
     /* phones: the walk-ins line always stays on one line; the font scales with the screen width */
   @media(max-width:620px){ .topbar .inner > div:first-child{white-space:nowrap;font-size:min(.72rem,2.72vw);letter-spacing:.04em;} }
+
+  /* phones: a bigger header Book Now (the only one now) and a header that fits small phones */
+  @media(max-width:620px){
+    .nav-cta{gap:8px;}
+    .nav-cta .btn{min-height:50px;padding:12px 22px;font-size:.92rem;letter-spacing:.1em;display:inline-flex;align-items:center;justify-content:center;}
+    .brand-name{font-size:1rem;}
+  }
+  @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} }
+  @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding:12px 15px;letter-spacing:.08em;} }
+  @media(max-width:370px){ .brand-text{display:none;} }
 </style>
 </head>
 
