@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" role="img" aria-label="Illustration of a Victoria Nails party gift bag with a $40 gift card, chocolates and hand cream">
+  <defs>
+    <radialGradient id="gold" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f6e1a8"/><stop offset=".55" stop-color="#d4a94f"/><stop offset="1" stop-color="#9c7430"/></radialGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3ece4"/></linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b7b3"/><stop offset=".5" stop-color="#e39a98"/><stop offset="1" stop-color="#cf8584"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a3020"/><stop offset="1" stop-color="#2a190e"/></linearGradient>
+    <clipPath id="win"><rect x="128" y="168" width="144" height="102" rx="14"/></clipPath>
+  </defs>
+  <ellipse cx="200" cy="306" rx="128" ry="12" fill="#342113" opacity=".08"/>
+  <!-- handles -->
+  <path d="M150 128 C150 52 250 52 250 128" fill="none" stroke="#c9a77c" stroke-width="12" stroke-linecap="round"/>
+  <path d="M150 128 C150 52 250 52 250 128" fill="none" stroke="#b8956a" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 5" opacity=".5"/>
+  <!-- bag -->
+  <path d="M96 120 H304 L314 300 H86 Z" fill="url(#bag)" stroke="#e6d7c6" stroke-width="2"/>
+  <path d="M96 120 H304 L300 134 H100 Z" fill="#efe3d6"/>
+  <!-- window contents -->
+  <rect x="128" y="168" width="144" height="102" rx="14" fill="#fbf4f2"/>
+  <g clip-path="url(#win)">
+    <!-- hand cream tube -->
+    <rect x="140" y="176" width="40" height="96" rx="8" fill="#ffffff" stroke="#ead8cc"/>
+    <rect x="146" y="168" width="28" height="14" rx="3" fill="#e39a98"/>
+    <text x="160" y="214" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#b8956a" font-style="italic">hand</text>
+    <text x="160" y="225" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#b8956a" font-style="italic">cream</text>
+    <!-- gift card -->
+    <g transform="rotate(-8 228 214)">
+      <rect x="184" y="186" width="88" height="56" rx="7" fill="url(#card)"/>
+      <rect x="189" y="191" width="78" height="46" rx="5" fill="none" stroke="#b8956a" stroke-width=".8" opacity=".8"/>
+      <text x="228" y="211" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8cfa4" font-style="italic">Victoria Nails</text>
+      <text x="228" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#f3dfb6">$40</text>
+    </g>
+    <!-- chocolates -->
+    <circle cx="200" cy="258" r="17" fill="url(#gold)"/>
+    <path d="M188 252 l8 4 l6 -6 l6 7 l6 -3" stroke="#9c7430" stroke-width="1" fill="none" opacity=".6"/>
+    <circle cx="236" cy="262" r="16" fill="url(#gold)"/>
+    <path d="M225 258 l7 3 l6 -5 l6 6" stroke="#9c7430" stroke-width="1" fill="none" opacity=".6"/>
+    <!-- shred -->
+    <path d="M128 268 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#f0b7b3" stroke-width="3" fill="none"/>
+    <path d="M128 274 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#e8a9a6" stroke-width="3" fill="none"/>
+  </g>
+  <rect x="128" y="168" width="144" height="102" rx="14" fill="#ffffff" opacity=".12" stroke="#e6d7c6" stroke-width="2"/>
+  <path d="M138 176 l30 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <!-- bow, tied on the left handle -->
+  <g transform="translate(-44 -6) scale(.82) translate(36 24)">
+    <path d="M196 132 C150 86 112 104 122 134 C130 158 168 150 196 136 Z" fill="url(#ribbon)"/>
+    <path d="M204 132 C250 86 288 104 278 134 C270 158 232 150 204 136 Z" fill="url(#ribbon)"/>
+    <path d="M194 140 C184 160 174 174 160 186 L176 190 L184 178 C192 166 198 154 200 146 Z" fill="#dd9290"/>
+    <path d="M206 140 C214 160 222 172 234 182 L218 188 L212 176 C206 166 202 154 200 146 Z" fill="#e39a98"/>
+    <ellipse cx="200" cy="136" rx="14" ry="12" fill="#d98886"/>
+    <path d="M136 120 C150 112 170 118 186 130" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+  </g>
+  <!-- tag -->
+  <text x="200" y="292" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#b8956a">VICTORIA NAILS</text>
+</svg>
