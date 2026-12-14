@@ -8,15 +8,40 @@
     if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace('https://' + location.host + location.pathname + location.search + location.hash);
   </script>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <!-- Preload the hero image (it is the largest thing on the first screen) -->
+  <link rel="preload" as="image" href="images/627189785_18192958141342389_1506933766013420966_n-800.webp" media="(max-width: 620px)" fetchpriority="high"/>
+  <link rel="preload" as="image" href="images/627189785_18192958141342389_1506933766013420966_n-1600.webp" media="(min-width: 621px)" fetchpriority="high"/>
   <meta content="Victoria Nails — luxury nail care in South Elgin, IL. Talk to Victoria, our AI receptionist, book online, or visit us today." name="description"/>
   <meta name="theme-color" content="#e8cfc3"/>
   <title>Victoria Nails | Luxury Nail Care</title>
+  <!-- Canonical address, and the preview shown when this page is shared (texts, Facebook) -->
+  <link rel="canonical" href="https://victorianailssalon.com/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Victoria Nails"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:title" content="Victoria Nails | Luxury Nail Care"/>
+  <meta property="og:description" content="Victoria Nails — luxury nail care in South Elgin, IL. Talk to Victoria, our AI receptionist, book online, or visit us today."/>
+  <meta property="og:url" content="https://victorianailssalon.com/"/>
+  <meta property="og:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Victoria Nails | Luxury Nail Care"/>
+  <meta name="twitter:description" content="Victoria Nails — luxury nail care in South Elgin, IL. Talk to Victoria, our AI receptionist, book online, or visit us today."/>
+  <meta name="twitter:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta name="twitter:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"/></noscript>
 
   <style>
+    /* Fallback fonts sized to match Cormorant Garamond and Jost (size-adjust), so the
+       page doesn't jump when the web fonts arrive. Metrics from the font files, Dec 14. */
+    @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
   /* ═══════════════════════════════════════
      DESIGN TOKENS
   ═══════════════════════════════════════ */
@@ -27,12 +52,12 @@
     --cream:      #faf7f4;
     --ivory:      #f5f0eb;
     --petal:      #fdf6f2;
-    --gold:       #b8956a;
+    --gold:       #81623d;
     --gold-lt:    #d4b896;
     --gold-pale:  #f5ede4;
     --charcoal:   #342113;
     --ink:        #2c2520;
-    --muted:      #8a7a72;
+    --muted:      #655953;
     --border:     rgba(184,149,106,.15);
     --border-s:   rgba(184,149,106,.08);
     --sh-s:  0 4px 24px rgba(184,149,106,.10);
@@ -46,12 +71,12 @@
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Jost',sans-serif;
+    font-family:'Jost','Jost Fallback',sans-serif;
     color:var(--ink);background:var(--cream);
     line-height:1.65;-webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.08;color:var(--charcoal);}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-weight:400;line-height:1.08;color:var(--charcoal);}
   h1{font-size:clamp(2.6rem,5vw,4.8rem);letter-spacing:-.02em;}
   h2{font-size:clamp(1.9rem,3vw,3rem);letter-spacing:-.01em;}
   h3{font-size:clamp(1.2rem,2vw,1.65rem);}
@@ -85,7 +110,7 @@
   .brand:hover{background:rgba(184,149,106,.07);}
   .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:0 8px 32px rgba(184,149,106,.22);background:var(--ivory);}
   .brand-text{display:flex;flex-direction:column;gap:1px;}
-  .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
+  .brand-name{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
   .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
   .nav-links{display:flex;align-items:center;gap:2px;}
   .nav-links a{padding:9px 14px;border-radius:8px;font-size:.88rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);transition:background var(--ease),color var(--ease);}
@@ -93,9 +118,9 @@
   .nav-cta{display:flex;align-items:center;gap:9px;}
 
   /* Buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--ease),transform var(--ease),box-shadow var(--ease),color var(--ease),border-color var(--ease);user-select:none;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--ease),transform var(--ease),box-shadow var(--ease),color var(--ease),border-color var(--ease);user-select:none;}
   .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:0 5px 20px rgba(184,149,106,.28);}
-  .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 10px 32px rgba(184,149,106,.36);}
+  .btn-primary:hover{background:#6b5132;border-color:#6b5132;transform:translateY(-2px);box-shadow:0 10px 32px rgba(184,149,106,.36);}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
   .btn-ghost:hover{background:rgba(184,149,106,.08);border-color:var(--gold-lt);}
   .btn-dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
@@ -132,10 +157,14 @@
   .hero-slide {
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
+    background-image: var(--bg);
     opacity: 0; transition: opacity 1.5s ease;
     pointer-events: none;
   }
   .hero-slide.active { opacity: 1; }
+  @media (max-width: 620px) { .hero-slide { background-image: var(--bg-s); } }
+  /* Slides 2-4 load after the page, so they don't compete with the first one */
+  .hero-slide:not(.active):not(.ready) { background-image: none; }
   .hero-overlay {
     position: absolute; inset: 0; z-index: 1;
     pointer-events: none;
@@ -171,7 +200,7 @@
   .hero-tagline { color: #fff; }
   .hero-tagline h2 {
     color: #fff;   /* the site-wide heading color made it dark-on-dark */
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif;
     font-size: clamp(1.5rem,2.8vw,2.4rem);
     font-weight: 300; line-height: 1.15;
     text-shadow: 0 3px 18px rgba(0,0,0,.35);
@@ -248,7 +277,7 @@
   .sc-img img { height: 100%; object-fit: cover; transition: transform .7s ease; }
   .sc:hover .sc-img img { transform: scale(1.06); }
   .sc-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(52,33,19,.52) 0%, transparent 52%); }
-  .sc-lbl { position: absolute; bottom: 13px; left: 15px; z-index: 2; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: #fff; font-weight: 400; text-shadow: 0 2px 10px rgba(0,0,0,.3); }
+  .sc-lbl { position: absolute; bottom: 13px; left: 15px; z-index: 2; font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.35rem; color: #fff; font-weight: 400; text-shadow: 0 2px 10px rgba(0,0,0,.3); }
   .sc-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
   .sc-body p { font-size: .82rem; line-height: 1.58; flex: 1; }
   .chip-row { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -285,11 +314,15 @@
   .rev { width: 300px; flex-shrink: 0; background: var(--ivory); border: 1px solid var(--border-s); border-radius: var(--rl); padding: 24px 22px; display: flex; flex-direction: column; gap: 13px; transition: transform var(--ease), box-shadow var(--ease); }
   .rev:hover { transform: translateY(-3px); box-shadow: var(--sh-s); }
   .rev-stars { color: var(--gold); font-size: .86rem; letter-spacing: 3px; }
-  .rev-text { font-family: 'Cormorant Garamond', serif; font-size: 1.06rem; font-style: italic; color: var(--charcoal); line-height: 1.62; flex: 1; }
+  .rev-text { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.06rem; font-style: italic; color: var(--charcoal); line-height: 1.62; flex: 1; }
   .rev-author { display: flex; align-items: center; gap: 10px; }
-  .rev-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold-pale); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: .86rem; color: var(--gold); flex-shrink: 0; }
+  .rev-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold-pale); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: .86rem; color: var(--gold); flex-shrink: 0; }
   .rev-name { font-size: .79rem; font-weight: 500; color: var(--charcoal); }
   .rev-source { font-size: .67rem; color: var(--muted); margin-top: 1px; }
+  .rev-rating { margin-top: 10px; font-size: .9rem; color: var(--ink); }
+  .rev-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .rev-more { font-size: .78rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .rev-rating a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   /* ═══════════════════════════════════════
      GIFT CARDS — compact
@@ -299,8 +332,8 @@
   .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
   .gift-card { background: linear-gradient(135deg,var(--charcoal) 0%,#2c2218 100%); border-radius: var(--rx); padding: 36px; box-shadow: var(--sh-l); color: #fff; position: relative; overflow: hidden; }
   .gift-card::before { content: ''; position: absolute; top:-50px; right:-50px; width:200px; height:200px; background: radial-gradient(circle, rgba(184,149,106,.28) 0%, transparent 70%); }
-  .gc-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; position: relative; z-index: 1; }
-  .gc-amount { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; margin: 18px 0 6px; position: relative; z-index: 1; }
+  .gc-logo { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.3rem; position: relative; z-index: 1; }
+  .gc-amount { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 3.5rem; font-weight: 300; margin: 18px 0 6px; position: relative; z-index: 1; }
   .gc-tag { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-lt); position: relative; z-index: 1; }
   .gc-chips { display: flex; gap: 8px; margin-top: 24px; position: relative; z-index: 1; flex-wrap: wrap; }
   .gc-chip { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); font-size: .74rem; color: rgba(252,245,235,.88); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
@@ -325,7 +358,7 @@
   .c-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: var(--rl); padding: 28px 24px; display: flex; flex-direction: column; gap: 13px; transition: background var(--ease), border-color var(--ease), transform var(--ease); }
   .c-card:hover { background: rgba(255,255,255,.09); border-color: rgba(184,149,106,.28); transform: translateY(-4px); }
   .c-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(184,149,106,.16); border: 1px solid rgba(184,149,106,.24); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-  .c-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: #fff; font-weight: 400; }
+  .c-card h3 { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.25rem; color: #fff; font-weight: 400; }
   .c-card p { font-size: .82rem; color: rgba(252,245,235,.78); line-height: 1.65; }
   .c-card a { color: var(--gold-lt); }
   .c-card a:hover { color: #fff; }
@@ -335,9 +368,9 @@
   ═══════════════════════════════════════ */
   footer { background: var(--charcoal); color: rgba(252,245,235,.78); padding: clamp(36px,4vw,56px) 0 24px; border-top: 1px solid rgba(255,255,255,.06); }
   .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.07); }
-  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: #fff; margin-bottom: 10px; }
+  .footer-logo { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.45rem; color: #fff; margin-bottom: 10px; }
   .footer-brand p { font-size: .8rem; color: rgba(252,245,235,.78); max-width: 28ch; line-height: 1.7; }
-  .footer-col h4 { font-size: .65rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light,#d4b896); margin-bottom: 13px; }
+  .footer-col h3 { font-size: .65rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light,#d4b896); margin-bottom: 13px; }
   .footer-col a { display: block; font-size: .8rem; color: rgba(252,245,235,.78); margin-bottom: 8px; transition: color .2s; }
   .footer-col a:hover { color: var(--gold-lt); }
   .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .7rem; color: rgba(252,245,235,.62); }
@@ -349,7 +382,7 @@
   .floatbar .inner { display: flex; gap: 9px; }
   .floatbar .inner button { flex: 1; text-align: center; }
   .book-float { position: fixed; bottom: 24px; right: 24px; z-index: 9998; background: var(--gold); color: #fff; padding: 12px 20px; border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; border: none; display: none; box-shadow: 0 8px 28px rgba(184,149,106,.4); transition: background .2s, transform .2s, box-shadow .2s; }
-  .book-float:hover { background: #a07d55; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(184,149,106,.5); }
+  .book-float:hover { background: #6b5132; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(184,149,106,.5); }
 
   /* Hide SalonGenie floating widget — Victoria's embedded chat handles everything */
   #sg-widget-root,
@@ -411,7 +444,7 @@
   @media(max-width:620px){ .hero-bottom-inner{flex-direction:column;align-items:flex-start;gap:12px;} .hero-dots{padding-left:2px;} }
 
   /* ── Hero: H1, live open status, call/directions, two actions (no top/bottom bars) ── */
-  .mk-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:300;line-height:1.08;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.35);margin-bottom:8px;}
+  .mk-h1{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:300;line-height:1.08;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.35);margin-bottom:8px;}
   .hero-tagline p{font-size:.9rem;color:rgba(252,245,235,.9);}
   .mk-info{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px;}
   .mk-info a,.mk-open{font-size:.78rem;letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px;text-decoration:none;}
@@ -430,8 +463,87 @@
   @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
   @media(max-width:370px){ .brand-text{display:none;} }
 </style>
-  <link rel="icon" href="victoria-logo.png" type="image/png"/>
-  <link rel="apple-touch-icon" href="victoria-logo.png"/>
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
+  <!-- Business details for Google (NailSalon). Sources: Google Places API (name, address, phone,
+       hours, coordinates; checked 2026-12-14) and this site (social links, booking link).
+       No rating or review markup: Google does not allow it for a business's own site. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NailSalon",
+  "@id": "https://victorianailssalon.com/#salon",
+  "name": "Victoria Nails",
+  "url": "https://victorianailssalon.com/",
+  "telephone": "+1-847-931-9359",
+  "image": [
+    "https://victorianailssalon.com/images/627189785_18192958141342389_1506933766013420966_n-1200.webp",
+    "https://victorianailssalon.com/images/622741997_18038123933721288_9135156174576298987_n-1440.webp"
+  ],
+  "logo": "https://victorianailssalon.com/images/apple-touch-icon.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "349 S Randall Rd",
+    "addressLocality": "South Elgin",
+    "addressRegion": "IL",
+    "postalCode": "60177",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 41.9875449,
+    "longitude": -88.3391439
+  },
+  "hasMap": "https://maps.google.com/?cid=15837423226954492191",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:00",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "11:00",
+      "closes": "16:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/victorianailssouthelgin",
+    "https://www.facebook.com/victorianailssalon",
+    "https://www.tiktok.com/@victorianailssouthelgin"
+  ],
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://booking.galaxyaccess.us/victoria349",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform"
+      ]
+    },
+    "result": {
+      "@type": "Reservation",
+      "name": "Nail appointment"
+    }
+  }
+}
+  </script>
+  <script src="booking.js" defer></script>
 </head>
 
 <body>
@@ -442,7 +554,7 @@
   <header id="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Victoria Nails home">
-        <img class="brand-logo" src="victoria-logo.png" alt="Victoria Nails"/>
+        <img class="brand-logo" src="images/victoria-logo-96.webp" srcset="images/victoria-logo-96.webp 2x, images/victoria-logo-144.webp 3x" width="48" height="48" alt="Victoria Nails"/>
         <div class="brand-text">
           <span class="brand-name">Victoria Nails</span>
           <span class="brand-tagline">Luxury Nail Care</span>
@@ -465,7 +577,7 @@
         <!-- Gift Cards hidden for now
         <a class="btn btn-ghost btn-sm" href="https://giftcardv2.azurewebsites.net/victoria349" rel="noopener" target="_blank">Gift Cards</a>
         -->
-        <a class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+        <a data-book class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open navigation" class="hamburger" id="menuBtn" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -485,7 +597,7 @@
         <a href="__PORTAL__/client-portal.html?business_id=0af9e368-f488-449b-8013-7f44361be462">My Account <span>→</span></a>
         -->
         <a href="tip.html">Tip Your Tech <span>→</span></a>
-        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
+        <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
       </div>
     </div>
   </header>
@@ -506,10 +618,10 @@
 
       <!-- Slideshow background -->
       <div class="hero-slides" aria-hidden="true">
-        <div class="hero-slide active" style="background-image:url('images/627189785_18192958141342389_1506933766013420966_n.jpg')"></div>
-        <div class="hero-slide"        style="background-image:url('images/622741997_18038123933721288_9135156174576298987_n.jpg')"></div>
-        <div class="hero-slide"        style="background-image:url('images/622760995_18110262514638030_4182652389593374442_n.jpg')"></div>
-        <div class="hero-slide"        style="background-image:url('images/494742323_18352891606144778_1100083571970231908_n.jpg')"></div>
+        <div class="hero-slide active" style="--bg:url('images/627189785_18192958141342389_1506933766013420966_n-1600.webp');--bg-s:url('images/627189785_18192958141342389_1506933766013420966_n-800.webp')"></div>
+        <div class="hero-slide"        style="--bg:url('images/622741997_18038123933721288_9135156174576298987_n-1440.webp');--bg-s:url('images/622741997_18038123933721288_9135156174576298987_n-800.webp')"></div>
+        <div class="hero-slide"        style="--bg:url('images/622760995_18110262514638030_4182652389593374442_n-1440.webp');--bg-s:url('images/622760995_18110262514638030_4182652389593374442_n-800.webp')"></div>
+        <div class="hero-slide"        style="--bg:url('images/494742323_18352891606144778_1100083571970231908_n-1600.webp');--bg-s:url('images/494742323_18352891606144778_1100083571970231908_n-800.webp')"></div>
       </div>
       <div class="hero-overlay"></div>
 
@@ -524,8 +636,27 @@
               <a href="tel:+18479319359">(847) 931-9359</a>
               <a href="https://maps.google.com/?q=Victoria+Nails+349+Randall+Rd+South+Elgin+IL" target="_blank" rel="noopener">Directions</a>
             </div>
+            <script>
+  // Runs here, not at the end of the page: setting the chip text before the first
+  // paint keeps the hero from jumping when it changes length
+  (function(){
+    // Open now / closed, from the salon's hours in Chicago time
+    var H={0:[11,16],1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[9,18]};
+    var el=document.getElementById('mkOpen'); if(!el) return;
+    try {
+      var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+      var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.find(function(x){return x.type==='weekday';}).value];
+      var h=+p.find(function(x){return x.type==='hour';}).value, t=H[d];
+      var fmt=function(n){return (n%12||12)+(n<12?'am':'pm');};
+      if(h>=t[0]&&h<t[1]){ el.textContent='Open now · until '+fmt(t[1]); }
+      else { var nd=h<t[0]?d:(d+1)%7; el.textContent='Closed · opens '+(nd===d?'':(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nd]+' '))+fmt(H[nd][0]); el.classList.add('closed'); }
+    } catch(e) { el.textContent='Hours & location'; }
+    document.addEventListener('DOMContentLoaded',function(){ var ask=document.getElementById('mkAsk');
+      if(ask) ask.addEventListener('click',function(){ var l=document.getElementById('vcpLauncher'); if(l) l.click(); else if(window.vnLoadChat) window.vnLoadChat(true); }); });
+  })();
+  </script>
             <div class="mk-actions">
-              <a class="mk-btn mk-gold" href="https://booking.galaxyaccess.us/victoria349" target="_blank" rel="noopener">Book Now</a>
+              <a data-book class="mk-btn mk-gold" href="https://booking.galaxyaccess.us/victoria349" target="_blank" rel="noopener">Book Now</a>
               <button class="mk-btn mk-ghost" type="button" id="mkAsk"><img class="mk-ask-face" src="images/victoria-avatar.webp" alt="" width="26" height="26"/>Ask Victoria</button>
             </div>
           </div>
@@ -557,7 +688,7 @@
         </div>
         <div class="services-grid">
           <article class="sc reveal" style="transition-delay:.05s">
-            <div class="sc-img"><img alt="Manicure" src="images/manicure.jpg"/><div class="sc-lbl">Manicure</div></div>
+            <div class="sc-img"><img loading="lazy" fetchpriority="low" decoding="async" alt="Manicure" src="images/manicure-478.webp" srcset="images/manicure-400.webp 400w, images/manicure-478.webp 478w" sizes="(max-width: 620px) 170px, 274px" width="478" height="477" /><div class="sc-lbl">Manicure</div></div>
             <div class="sc-body">
               <p>Classic and deluxe manicures to keep your hands radiant and flawlessly finished.</p>
               <div class="chip-row"><span class="chip">Classic</span><span class="chip">Gel</span><span class="chip">French</span></div>
@@ -565,7 +696,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.1s">
-            <div class="sc-img"><img alt="Pedicure" src="images/pedicure.jpg"/><div class="sc-lbl">Pedicure</div></div>
+            <div class="sc-img"><img loading="lazy" fetchpriority="low" decoding="async" alt="Pedicure" src="images/pedicure-800.webp" srcset="images/pedicure-400.webp 400w, images/pedicure-800.webp 800w" sizes="(max-width: 620px) 170px, 274px" width="800" height="323" /><div class="sc-lbl">Pedicure</div></div>
             <div class="sc-body">
               <p>Indulgent pedicure rituals with premium products and restorative massage.</p>
               <div class="chip-row"><span class="chip">Spa</span><span class="chip">Callus Care</span><span class="chip">Hot Towel</span></div>
@@ -573,7 +704,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.15s">
-            <div class="sc-img"><img alt="Enhancements" src="images/509742562_18359055826144778_7584536179642383889_n.jpg"/><div class="sc-lbl">Enhancements</div></div>
+            <div class="sc-img"><img loading="lazy" fetchpriority="low" decoding="async" alt="Enhancements" src="images/509742562_18359055826144778_7584536179642383889_n-800.webp" srcset="images/509742562_18359055826144778_7584536179642383889_n-400.webp 400w, images/509742562_18359055826144778_7584536179642383889_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="800" /><div class="sc-lbl">Enhancements</div></div>
             <div class="sc-body">
               <p>Gel, acrylic, dip powder, and bespoke nail art — elegance to bold statement looks.</p>
               <div class="chip-row"><span class="chip">Acrylic</span><span class="chip">Dip</span><span class="chip">Nail Art</span></div>
@@ -581,7 +712,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.2s">
-            <div class="sc-img"><img alt="Waxing" src="images/waxing.jpeg"/><div class="sc-lbl">Waxing</div></div>
+            <div class="sc-img"><img loading="lazy" fetchpriority="low" decoding="async" alt="Waxing" src="images/waxing-478.webp" srcset="images/waxing-400.webp 400w, images/waxing-478.webp 478w" sizes="(max-width: 620px) 170px, 274px" width="478" height="477" /><div class="sc-lbl">Waxing</div></div>
             <div class="sc-body">
               <p>Gentle, precise waxing for beautifully smooth skin — brows, facial, and body.</p>
               <div class="chip-row"><span class="chip">Brows</span><span class="chip">Face</span><span class="chip">Body</span></div>
@@ -609,14 +740,14 @@
           </div>
         </div>
         <div class="gallery-grid reveal">
-          <div class="g g1"><img alt="Christmas candy cane nails" loading="lazy" src="images/469858612_18336432220144778_8509147941250348687_n.jpg"/></div>
-          <div class="g g2"><img alt="Rose gold glitter coffin" loading="lazy" src="images/616323163_17983519490941278_2792885671280036707_n.jpg"/></div>
-          <div class="g g3"><img alt="Blue botanical French tips" loading="lazy" src="images/536680583_18365507653144778_196045055992439212_n.jpg"/></div>
-          <div class="g g4"><img alt="Pink polka dot gel nails" loading="lazy" src="images/522982128_18362199499144778_3526248675514403837_n.jpg"/></div>
-          <div class="g g5"><img alt="Red star gel nails" loading="lazy" src="images/524150801_18362200273144778_8642025132739864632_n.jpg"/></div>
-          <div class="g g6"><img alt="Dark chrome cat-eye nails" loading="lazy" src="images/523494220_10077633299031930_1143960427301651205_n.jpg"/></div>
-          <div class="g g7"><img alt="French 3D flower nails" loading="lazy" src="images/629104300_18325101058223606_835889720167239434_n.jpg"/></div>
-          <div class="g g8"><img alt="White snowflake knit nails" loading="lazy" src="images/627189785_18192958141342389_1506933766013420966_n.jpg"/></div>
+          <div class="g g1"><img alt="Christmas candy cane nails" loading="lazy" fetchpriority="low" src="images/469858612_18336432220144778_8509147941250348687_n-800.webp" srcset="images/469858612_18336432220144778_8509147941250348687_n-400.webp 400w, images/469858612_18336432220144778_8509147941250348687_n-800.webp 800w, images/469858612_18336432220144778_8509147941250348687_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 759px" width="800" height="800" /></div>
+          <div class="g g2"><img alt="Rose gold glitter coffin" loading="lazy" fetchpriority="low" src="images/616323163_17983519490941278_2792885671280036707_n-800.webp" srcset="images/616323163_17983519490941278_2792885671280036707_n-400.webp 400w, images/616323163_17983519490941278_2792885671280036707_n-800.webp 800w" sizes="(max-width: 620px) 356px, 373px" width="800" height="1000" /></div>
+          <div class="g g3"><img alt="Blue botanical French tips" loading="lazy" fetchpriority="low" src="images/536680583_18365507653144778_196045055992439212_n-800.webp" srcset="images/536680583_18365507653144778_196045055992439212_n-400.webp 400w, images/536680583_18365507653144778_196045055992439212_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="800" /></div>
+          <div class="g g4"><img alt="Pink polka dot gel nails" loading="lazy" fetchpriority="low" src="images/522982128_18362199499144778_3526248675514403837_n-800.webp" srcset="images/522982128_18362199499144778_3526248675514403837_n-400.webp 400w, images/522982128_18362199499144778_3526248675514403837_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="802" /></div>
+          <div class="g g5"><img alt="Red star gel nails" loading="lazy" fetchpriority="low" src="images/524150801_18362200273144778_8642025132739864632_n-800.webp" srcset="images/524150801_18362200273144778_8642025132739864632_n-400.webp 400w, images/524150801_18362200273144778_8642025132739864632_n-800.webp 800w, images/524150801_18362200273144778_8642025132739864632_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 558px" width="800" height="802" /></div>
+          <div class="g g6"><img alt="Dark chrome cat-eye nails" loading="lazy" fetchpriority="low" src="images/523494220_10077633299031930_1143960427301651205_n-640.webp" srcset="images/523494220_10077633299031930_1143960427301651205_n-400.webp 400w, images/523494220_10077633299031930_1143960427301651205_n-640.webp 640w" sizes="(max-width: 620px) 356px, 279px" width="640" height="852" /></div>
+          <div class="g g7"><img alt="French 3D flower nails" loading="lazy" fetchpriority="low" src="images/629104300_18325101058223606_835889720167239434_n-800.webp" srcset="images/629104300_18325101058223606_835889720167239434_n-400.webp 400w, images/629104300_18325101058223606_835889720167239434_n-800.webp 800w" sizes="(max-width: 620px) 356px, 470px" width="800" height="1000" /></div>
+          <div class="g g8"><img alt="White snowflake knit nails" loading="lazy" fetchpriority="low" src="images/627189785_18192958141342389_1506933766013420966_n-800.webp" srcset="images/627189785_18192958141342389_1506933766013420966_n-400.webp 400w, images/627189785_18192958141342389_1506933766013420966_n-800.webp 800w, images/627189785_18192958141342389_1506933766013420966_n-1200.webp 1200w, images/627189785_18192958141342389_1506933766013420966_n-1600.webp 1600w, images/627189785_18192958141342389_1506933766013420966_n-2000.webp 2000w" sizes="(max-width: 620px) 100vw, 100vw" width="800" height="800" /></div>
         </div>
         <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px;">
           <a class="btn btn-primary" href="gallery.html">View Full Gallery</a>
@@ -634,6 +765,8 @@
           <div>
             <div class="section-eyebrow">Client Stories</div>
             <h2>What They Say</h2>
+            <!-- Rating from the Google Places API, checked 2026-12-14; update when it changes -->
+            <p class="rev-rating"><a href="https://maps.google.com/?cid=15837423226954492191" target="_blank" rel="noopener">4.4★ from 446 Google reviews</a></p>
           </div>
           <a class="btn btn-ghost btn-sm" href="reviews.html">All Reviews →</a>
         </div>
@@ -641,12 +774,9 @@
       <div class="container" style="overflow:visible;">
         <div class="reviews-scroll reveal" id="reviewsScroll">
           <div class="reviews-track">
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"Absolutely the best nail salon experience I've had. Impeccably clean, deeply relaxing, and so professional."</p><div class="rev-author"><div class="rev-avatar">SL</div><div><div class="rev-name">Sarah L.</div><div class="rev-source">Google</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"My go-to for manicures and pedicures. The staff is warm, detail-oriented, and always delivers exactly what I picture."</p><div class="rev-author"><div class="rev-avatar">JM</div><div><div class="rev-name">Jessica M.</div><div class="rev-source">Google</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"Beautiful results every visit. The salon feels serene, unhurried, and beautifully managed."</p><div class="rev-author"><div class="rev-avatar">AR</div><div><div class="rev-name">Amanda R.</div><div class="rev-source">Yelp</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"The gel nails lasted three full weeks with zero chipping. That tells you everything about their quality."</p><div class="rev-author"><div class="rev-avatar">NW</div><div><div class="rev-name">Nicole W.</div><div class="rev-source">Google</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"I chatted with Victoria the AI before booking — she answered everything instantly. So convenient and impressive!"</p><div class="rev-author"><div class="rev-avatar">KT</div><div><div class="rev-name">Katie T.</div><div class="rev-source">Google</div></div></div></div>
-            <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">"Two years of coming here and not one bad experience. The consistency is what keeps me coming back."</p><div class="rev-author"><div class="rev-avatar">LD</div><div><div class="rev-name">Lauren D.</div><div class="rev-source">Google</div></div></div></div>
+            <!-- Real Google reviews, copied word for word from the Google Places API on 2026-12-14 (owner picked these two) -->
+            <div class="rev"><div class="rev-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="rev-text">Always a 5 plus star experience!<br/>Christina is amaZING!<br/>I am often gone in the Summer months and my out of town nail techs often ask “ who does your nails, as this person is very good”<br/>Victoria Nails will not disappoint!</p><div class="rev-author"><div class="rev-avatar">CG</div><div><div class="rev-name">Christine Groves</div><div class="rev-source"><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT205d1EzWm1VelJCUjB0S00yZENPSFJmTm5CM1VWRRAB!2m1!1s0x880f1b5f7496b949:0xdbc9d483c024a91f" target="_blank" rel="noopener">Google · Nov 2026</a></div></div></div></div>
+            <div class="rev"><div class="rev-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="rev-text">…I had separate technicians for my pedicure and nails and both were incredible. I don’t get my nails done often as I tend to not love the final result. Both techs were checking shaping, making sure nails were even and asking if I liked the color and shape before continuing.…</p><a class="rev-more" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tkWE5XZFpRa0pJZVdSUFJ6TkRiQzFpZG5SeGNYYxAB!2m1!1s0x880f1b5f7496b949:0xdbc9d483c024a91f" target="_blank" rel="noopener">Read the full review on Google →</a><div class="rev-author"><div class="rev-avatar">PP</div><div><div class="rev-name">Paige Puccio</div><div class="rev-source"><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tkWE5XZFpRa0pJZVdSUFJ6TkRiQzFpZG5SeGNYYxAB!2m1!1s0x880f1b5f7496b949:0xdbc9d483c024a91f" target="_blank" rel="noopener">Google · Aug 2026</a></div></div></div></div>
           </div>
         </div>
       </div>
@@ -702,19 +832,19 @@
         <div class="c3col">
           <div class="c-card reveal" style="transition-delay:.05s">
             <div class="c-icon">🤖</div>
-            <h4>Chat with Victoria</h4>
+            <h3>Chat with Victoria</h3>
             <p>Ask anything — services, pricing, availability, promotions. Victoria answers 24/7, instantly. No waiting, no hold music.</p>
-            <button class="btn btn-outline-light btn-sm" onclick="window.sgOpenChat && window.sgOpenChat()" style="width:fit-content;margin-top:auto;">Chat Now →</button>
+            <button class="btn btn-outline-light btn-sm" onclick="window.sgOpenChat ? window.sgOpenChat() : (window.vnLoadChat && window.vnLoadChat(true))" style="width:fit-content;margin-top:auto;">Chat Now →</button>
           </div>
           <div class="c-card reveal" style="transition-delay:.1s">
             <div class="c-icon">📅</div>
-            <h4>Book Online</h4>
+            <h3>Book Online</h3>
             <p>Choose your service, pick your time, confirm instantly. Available 24/7 — no phone call needed.</p>
-            <button class="btn btn-primary btn-sm" onclick="window.open('https://booking.galaxyaccess.us/victoria349', '_blank', 'noopener')" style="width:fit-content;margin-top:auto;">Book Now →</button>
+            <button class="btn btn-primary btn-sm" onclick="window.open(window.VN_BOOKING_URL || 'https://booking.galaxyaccess.us/victoria349', '_blank', 'noopener')" style="width:fit-content;margin-top:auto;">Book Now →</button>
           </div>
           <div class="c-card reveal" style="transition-delay:.15s">
             <div class="c-icon">📍</div>
-            <h4>Visit the Salon</h4>
+            <h3>Visit the Salon</h3>
             <p>
               <a href="https://maps.google.com/?q=349+Randall+Rd+South+Elgin+IL" rel="noopener" target="_blank">349 Randall Rd, South Elgin, IL</a><br/><br/>
               Mon–Fri: 10am – 8pm<br/>
@@ -737,14 +867,14 @@
           <p>A luxury nail salon dedicated to impeccable craft, genuine care, and a serene experience every visit.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h3>Services</h3>
           <a href="services.html#manicure">Manicure</a>
           <a href="services.html#pedicure">Pedicure</a>
           <a href="services.html#enhancements">Enhancements</a>
           <a href="services.html#waxing-menu">Waxing</a>
         </div>
         <div class="footer-col">
-          <h4>Info</h4>
+          <h3>Info</h3>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
           <!-- Gift Cards hidden for now
@@ -756,8 +886,8 @@
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
-          <h4>Connect</h4>
-          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+          <h3>Connect</h3>
+          <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
           <a href="https://www.tiktok.com/@victorianailssouthelgin" rel="noopener" target="_blank">TikTok</a>
@@ -766,7 +896,7 @@
       <div class="footer-bottom">
         <span>© 2026 Victoria Nails · South Elgin, IL · All rights reserved.</span>
         <span>Powered by SalonGenie AI ✦</span>
-        <a id="staffLoginLink" href="#" style="font-size:.68rem;color:rgba(255,255,255,.2);transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.5)'" onmouseout="this.style.color='rgba(255,255,255,.2)'">Staff Login</a>
+        <a id="staffLoginLink" href="#" style="font-size:.68rem;color:rgba(255,255,255,.55);transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.85)'" onmouseout="this.style.color='rgba(255,255,255,.55)'">Staff Login</a>
       </div>
       <script>
         (function(){
@@ -785,7 +915,7 @@
   <!-- Booking link: open Zota booking page in a new tab -->
   <script>
     window.sgOpenBooking = function () {
-      window.open('https://booking.galaxyaccess.us/victoria349', '_blank', 'noopener');
+      window.open(window.VN_BOOKING_URL || 'https://booking.galaxyaccess.us/victoria349', '_blank', 'noopener');
     };
   </script>
 
@@ -794,6 +924,7 @@
 
     /* ══ Photo slideshow ══ */
     const pSlides = document.querySelectorAll('.hero-slide');
+    window.addEventListener('load', () => pSlides.forEach(sl => sl.classList.add('ready')));
     const pDots   = document.querySelectorAll('.hero-dot');
     let pCur = 0, pTimer;
     function pGoTo(n) {
@@ -870,24 +1001,29 @@
   })();
   </script>
   <!-- Victoria chat bubble: victoria-chat.js (shared with the other pages) -->
-  <script src="victoria-chat.js" data-page="home" data-auto-open="no"></script>
-
   <script>
-  (function(){
-    // Open now / closed, from the salon's hours in Chicago time
-    var H={0:[11,16],1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[9,18]};
-    var el=document.getElementById('mkOpen'); if(!el) return;
-    try {
-      var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
-      var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.find(function(x){return x.type==='weekday';}).value];
-      var h=+p.find(function(x){return x.type==='hour';}).value, t=H[d];
-      var fmt=function(n){return (n%12||12)+(n<12?'am':'pm');};
-      if(h>=t[0]&&h<t[1]){ el.textContent='Open now · until '+fmt(t[1]); }
-      else { var nd=h<t[0]?d:(d+1)%7; el.textContent='Closed · opens '+(nd===d?'':(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nd]+' '))+fmt(H[nd][0]); el.classList.add('closed'); }
-    } catch(e) { el.textContent='Hours & location'; }
-    var ask=document.getElementById('mkAsk');
-    if(ask) ask.addEventListener('click',function(){ var l=document.getElementById('vcpLauncher'); if(l) l.click(); });
+  // Victoria chat loads after the page, so its 126 KB script doesn't slow the
+  // first screen. vnLoadChat(true) loads it now and opens it (buttons tapped early).
+  (function () {
+    var s;
+    function load() {
+      if (s) return s;
+      s = document.createElement('script');
+      s.src = 'victoria-chat.js';
+      s.setAttribute('data-page', 'home');
+      s.setAttribute('data-auto-open', 'no');
+      document.body.appendChild(s);
+      return s;
+    }
+    window.vnLoadChat = function (open) {
+      var el = load();
+      if (!open) return;
+      if (window.sgOpenChat) window.sgOpenChat();
+      else el.addEventListener('load', function () { if (window.sgOpenChat) window.sgOpenChat(); });
+    };
+    if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
   })();
   </script>
+
 </body>
 </html>

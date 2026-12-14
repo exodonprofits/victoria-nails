@@ -8,12 +8,12 @@
   --blush:      #f0e0d6;
   --blush-deep: #e8cfc3;
   --ivory:      #f5f0eb;
-  --gold:       #b8956a;
+  --gold:       #81623d;
   --gold-lt:    #d4b896;
   --gold-pale:  #f5ede4;
   --charcoal:   #342113;
   --ink:        #2c2520;
-  --muted:      #8a7a72;
+  --muted:      #655953;
   --border:     rgba(184,149,106,.15);
   --border-s:   rgba(184,149,106,.08);
   --rx: 32px;
@@ -202,7 +202,7 @@
   font-size: 1rem;
   transition: background var(--ease), transform var(--ease);
 }
-.vcp-send:hover { background: #a07d55; transform: scale(1.08); }
+.vcp-send:hover { background: #6b5132; transform: scale(1.08); }
 
 @media(max-width:620px) {
   .victoria-chat-panel { min-height: 420px; max-height: 460px; }
@@ -403,7 +403,7 @@ html:not(.vcp-home) .vcp-launcher { bottom: 24px; }
 .vcp-prompts { border-top: 1px solid rgba(184,149,106,.4); }
 
 /* compact phone greeting */
-.vcp-teaser.vcp-teaser-sm{max-width:none;width:auto;left:auto;right:84px;padding:10px 34px 10px 14px;font-size:.88rem;white-space:nowrap;border-radius:999px;}
+.vcp-teaser.vcp-teaser-sm{max-width:none;width:auto;left:auto;right:84px;padding:7px 30px 7px 12px;font-size:.8rem;white-space:nowrap;border-radius:999px;}
 .vcp-teaser.vcp-teaser-sm .vcp-teaser-x{top:50%;transform:translateY(-50%);right:8px;}
 
 /* ═══ Victoria's photo as her avatar (Dec 2026) ═══

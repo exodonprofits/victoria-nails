@@ -5,16 +5,38 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <meta content="Join the Victoria Nails team — open positions for nail technicians, receptionists, and housekeepers in South Elgin, IL. Apply today." name="description"/>
   <title>Careers | Victoria Nails</title>
+  <!-- Canonical address, and the preview shown when this page is shared (texts, Facebook) -->
+  <link rel="canonical" href="https://victorianailssalon.com/careers.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Victoria Nails"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:title" content="Careers | Victoria Nails"/>
+  <meta property="og:description" content="Join the Victoria Nails team — open positions for nail technicians, receptionists, and housekeepers in South Elgin, IL. Apply today."/>
+  <meta property="og:url" content="https://victorianailssalon.com/careers.html"/>
+  <meta property="og:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Careers | Victoria Nails"/>
+  <meta name="twitter:description" content="Join the Victoria Nails team — open positions for nail technicians, receptionists, and housekeepers in South Elgin, IL. Apply today."/>
+  <meta name="twitter:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta name="twitter:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"/></noscript>
 
   <style>
+    /* Fallback fonts sized to match Cormorant Garamond and Jost (size-adjust), so the
+       page doesn't jump when the web fonts arrive. Metrics from the font files, Dec 14. */
+    @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
     :root{
-      --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
+      --gold:#81623d; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
-      --charcoal:#342113; --ink:#2c2520; --warm-gray:#7a6e68;
+      --charcoal:#342113; --ink:#2c2520; --warm-gray:#746963;
       --border:rgba(184,149,106,.18); --border-soft:rgba(184,149,106,.10);
       --shadow-soft:0 4px 24px rgba(52,33,19,.06);
       --shadow-med:0 8px 40px rgba(52,33,19,.10);
@@ -26,8 +48,8 @@
     }
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
-    body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
-    h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
+    body{font-family:'Jost','Jost Fallback',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
+    h1,h2,h3,h4{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
     h1{font-size:clamp(2.4rem,4.5vw,3.8rem);letter-spacing:-.01em;}
     h2{font-size:clamp(1.8rem,2.8vw,2.7rem);letter-spacing:-.01em;}
     h3{font-size:clamp(1.15rem,1.6vw,1.4rem);}
@@ -54,16 +76,16 @@
     .brand:hover{background:rgba(184,149,106,.08);}
     .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:var(--shadow-gold);background:var(--ivory);}
     .brand-text{display:flex;flex-direction:column;gap:2px;}
-    .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
+    .brand-name{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
     .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
     .nav-links{display:flex;align-items:center;gap:2px;}
     .nav-links a{padding:9px 14px;border-radius:8px;font-size:.88rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);transition:background var(--transition),color var(--transition);}
     .nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(184,149,106,.08);}
     .nav-cta{display:flex;align-items:center;gap:10px;}
 
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
     .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow-gold);}
-    .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
+    .btn-primary:hover{background:#6b5132;border-color:#6b5132;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
     .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
     .btn-ghost:hover{background:rgba(184,149,106,.08);border-color:var(--gold-light);}
     .btn-dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
@@ -137,8 +159,8 @@
     /* Form section */
     .form-section{background:var(--ivory);}
     .form-card{background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:clamp(28px,4vw,48px);box-shadow:var(--shadow-soft);max-width:840px;margin:0 auto;}
-    .form-step-heading{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--charcoal);padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:12px;}
-    .form-step-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--gold-pale);color:var(--gold);font-family:'Jost',sans-serif;font-size:.85rem;font-weight:600;}
+    .form-step-heading{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.45rem;font-weight:600;color:var(--charcoal);padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:12px;}
+    .form-step-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--gold-pale);color:var(--gold);font-family:'Jost','Jost Fallback',sans-serif;font-size:.85rem;font-weight:600;}
     .form-block{margin-bottom:36px;}
     .form-block:last-of-type{margin-bottom:0;}
 
@@ -148,7 +170,7 @@
     .form-group label,.form-legend{display:block;font-size:.82rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--charcoal);margin-bottom:8px;}
     .form-legend{margin-bottom:12px;}
     .form-required{color:var(--gold);margin-left:3px;}
-    .form-group input,.form-group select,.form-group textarea{width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Jost',sans-serif;font-size:.9rem;color:var(--ink);background:#fff;transition:border-color var(--transition),box-shadow var(--transition);}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Jost','Jost Fallback',sans-serif;font-size:.9rem;color:var(--ink);background:#fff;transition:border-color var(--transition),box-shadow var(--transition);}
     .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);box-shadow:var(--ring);outline:none;}
     .form-group textarea{resize:vertical;min-height:110px;line-height:1.6;}
     .form-help{font-size:.78rem;color:var(--warm-gray);margin-top:6px;line-height:1.5;}
@@ -209,7 +231,7 @@
     /* EEO statement */
     .eeo-strip{background:#fff;padding:36px 0;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);}
     .eeo-inner{max-width:760px;margin:0 auto;text-align:center;}
-    .eeo-inner h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--charcoal);margin-bottom:10px;}
+    .eeo-inner h3{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.3rem;color:var(--charcoal);margin-bottom:10px;}
     .eeo-inner p{font-size:.86rem;color:var(--warm-gray);line-height:1.7;}
 
     /* Reveal */
@@ -225,9 +247,9 @@
     /* Footer */
     footer{background:var(--charcoal);color:rgba(252,245,235,.88);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
-    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
+    .footer-logo{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
     .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col h3{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
     .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
     .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
@@ -277,6 +299,9 @@
   @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
   @media(max-width:370px){ .brand-text{display:none;} }
 </style>
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
+  <script src="booking.js" defer></script>
 </head>
 
 <body>
@@ -286,7 +311,7 @@
   <header id="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Victoria Nails home">
-        <img class="brand-logo" src="images/victoria-logo.png" alt="Victoria Nails"/>
+        <img class="brand-logo" src="images/victoria-logo-96.webp" srcset="images/victoria-logo-96.webp 2x, images/victoria-logo-144.webp 3x" width="48" height="48" alt="Victoria Nails"/>
         <div class="brand-text">
           <span class="brand-name">Victoria Nails</span>
           <span class="brand-tagline">Luxury Nail Care</span>
@@ -300,7 +325,7 @@
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+        <a data-book class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open navigation" class="hamburger" id="menuBtn" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -314,7 +339,7 @@
         <a href="parties.html">Parties &amp; Bridal <span>→</span></a>
         <a href="contact.html">Contact <span>→</span></a>
         <a href="tip.html">Tip Your Tech <span>→</span></a>
-        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
+        <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
       </div>
     </div>
   </header>
@@ -669,7 +694,7 @@
     <section class="eeo-strip">
       <div class="container">
         <div class="eeo-inner">
-          <h4>Equal Opportunity Employer</h4>
+          <h3>Equal Opportunity Employer</h3>
           <p>Victoria Nails is an equal-opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all team members regardless of race, religion, color, national origin, sex, sexual orientation, gender identity, age, disability, or veteran status.</p>
         </div>
       </div>
@@ -698,14 +723,14 @@
           <p>A luxury nail salon dedicated to impeccable craft, genuine care, and a serene experience every visit.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h3>Services</h3>
           <a href="services.html#manicure">Manicure</a>
           <a href="services.html#pedicure">Pedicure</a>
           <a href="services.html#enhancements">Enhancements</a>
           <a href="services.html#waxing">Waxing</a>
         </div>
         <div class="footer-col">
-          <h4>Info</h4>
+          <h3>Info</h3>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
           <a href="parties.html">Parties &amp; Bridal</a>
@@ -714,8 +739,8 @@
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
-          <h4>Book</h4>
-          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+          <h3>Book</h3>
+          <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
           <a href="https://www.tiktok.com/@victorianailssouthelgin" rel="noopener" target="_blank">TikTok</a>
@@ -1049,6 +1074,26 @@
     })();
   </script>
   <!-- Victoria chat bubble (same chat as the home page) -->
-  <script src="victoria-chat.js"></script>
+  <script>
+  // Victoria chat loads after the page, so its 126 KB script doesn't slow the
+  // first screen. vnLoadChat(true) loads it now and opens it (buttons tapped early).
+  (function () {
+    var s;
+    function load() {
+      if (s) return s;
+      s = document.createElement('script');
+      s.src = 'victoria-chat.js';
+      document.body.appendChild(s);
+      return s;
+    }
+    window.vnLoadChat = function (open) {
+      var el = load();
+      if (!open) return;
+      if (window.sgOpenChat) window.sgOpenChat();
+      else el.addEventListener('load', function () { if (window.sgOpenChat) window.sgOpenChat(); });
+    };
+    if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+  })();
+  </script>
 </body>
 </html>

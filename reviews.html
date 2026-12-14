@@ -3,18 +3,43 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <!-- Preload the hero image (it is the largest thing on the first screen) -->
+  <link rel="preload" as="image" href="images/review-800.webp" media="(max-width: 620px)" fetchpriority="high"/>
+  <link rel="preload" as="image" href="images/review-1440.webp" media="(min-width: 621px)" fetchpriority="high"/>
   <meta content="Reviews — Victoria Nails. Read what our clients say about their nail care experience in South Elgin, IL." name="description"/>
   <title>Reviews | Victoria Nails</title>
+  <!-- Canonical address, and the preview shown when this page is shared (texts, Facebook) -->
+  <link rel="canonical" href="https://victorianailssalon.com/reviews.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Victoria Nails"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:title" content="Reviews | Victoria Nails"/>
+  <meta property="og:description" content="Reviews — Victoria Nails. Read what our clients say about their nail care experience in South Elgin, IL."/>
+  <meta property="og:url" content="https://victorianailssalon.com/reviews.html"/>
+  <meta property="og:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Reviews | Victoria Nails"/>
+  <meta name="twitter:description" content="Reviews — Victoria Nails. Read what our clients say about their nail care experience in South Elgin, IL."/>
+  <meta name="twitter:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta name="twitter:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"/></noscript>
 
   <style>
+    /* Fallback fonts sized to match Cormorant Garamond and Jost (size-adjust), so the
+       page doesn't jump when the web fonts arrive. Metrics from the font files, Dec 14. */
+    @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
     :root{
-      --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
+      --gold:#81623d; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
-      --charcoal:#342113; --ink:#2c2520; --warm-gray:#7a6e68;
+      --charcoal:#342113; --ink:#2c2520; --warm-gray:#746963;
       --border:rgba(184,149,106,.18); --border-soft:rgba(184,149,106,.10);
       --shadow-soft:0 4px 24px rgba(52,33,19,.06);
       --shadow-med:0 8px 40px rgba(52,33,19,.10);
@@ -26,8 +51,8 @@
     }
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
-    body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
-    h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
+    body{font-family:'Jost','Jost Fallback',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
+    h1,h2,h3,h4{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
     h1{font-size:clamp(2.4rem,4.5vw,3.8rem);letter-spacing:-.01em;}
     h2{font-size:clamp(1.8rem,2.8vw,2.7rem);letter-spacing:-.01em;}
     h3{font-size:clamp(1.15rem,1.6vw,1.4rem);}
@@ -54,16 +79,16 @@
     .brand:hover{background:rgba(184,149,106,.08);}
     .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:var(--shadow-gold);background:var(--ivory);}
     .brand-text{display:flex;flex-direction:column;gap:2px;}
-    .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
+    .brand-name{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
     .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
     .nav-links{display:flex;align-items:center;gap:2px;}
     .nav-links a{padding:9px 14px;border-radius:8px;font-size:.88rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);transition:background var(--transition),color var(--transition);}
     .nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(184,149,106,.08);}
     .nav-cta{display:flex;align-items:center;gap:10px;}
 
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
     .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow-gold);}
-    .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
+    .btn-primary:hover{background:#6b5132;border-color:#6b5132;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
     .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
     .btn-ghost:hover{background:rgba(184,149,106,.08);border-color:var(--gold-light);}
     .btn-dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
@@ -90,7 +115,7 @@
       overflow:hidden;
       background:
         linear-gradient(135deg, rgba(52,33,19,.78) 0%, rgba(44,37,32,.58) 50%, rgba(184,149,106,.12) 100%),
-        url('images/review.png') center/cover no-repeat;
+        var(--img-review) center/cover no-repeat;
     }
 
     .page-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 65% 50%, rgba(184,149,106,.1) 0%, transparent 70%);}
@@ -104,7 +129,7 @@
     .stats-strip{background:var(--charcoal);padding:28px 0;}
     .stats-row{display:flex;justify-content:center;gap:clamp(28px,4vw,72px);flex-wrap:wrap;}
     .stat-item{text-align:center;}
-    .stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;color:var(--gold-light);line-height:1;}
+    .stat-num{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;color:var(--gold-light);line-height:1;}
     .stat-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(252,245,235,.78);margin-top:6px;}
 
     /* Sections */
@@ -132,7 +157,7 @@
     .testimonial.featured .testimonial-avatar{background:rgba(184,149,106,.2);border:2px solid rgba(184,149,106,.35);color:var(--gold-light);}
 
     /* Regular testimonials */
-    .testimonial-quote{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--gold);opacity:.4;line-height:1;margin-bottom:12px;}
+    .testimonial-quote{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:3rem;color:var(--gold);opacity:.4;line-height:1;margin-bottom:12px;}
     .testimonial-text{font-size:.95rem;color:var(--ink);line-height:1.7;margin-bottom:20px;}
 
     /* Testimonial author */
@@ -140,6 +165,10 @@
     .testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--gold-pale);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:600;color:var(--gold);letter-spacing:.05em;flex-shrink:0;}
     .testimonial-name{font-size:.9rem;font-weight:600;color:var(--charcoal);margin-bottom:2px;}
     .testimonial-stars{color:var(--gold);font-size:.8rem;letter-spacing:2px;}
+    .testimonial.featured .review-source{color:var(--gold-light);}
+    .review-source a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
+    .reviews-google-link{grid-column:1/-1;text-align:center;margin-top:8px;}
+    .reviews-google-link a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 
     /* Review source */
     .review-source{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:16px;}
@@ -166,9 +195,9 @@
     /* Footer */
     footer{background:var(--charcoal);color:rgba(252,245,235,.88);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
-    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
+    .footer-logo{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
     .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col h3{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
     .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
     .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
@@ -219,7 +248,13 @@
   @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} .nav-cta{gap:8px;} }
   @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
   @media(max-width:370px){ .brand-text{display:none;} }
-</style>
+    /* WebP backgrounds: desktop size, and a smaller file on phones */
+    :root{ --img-review: url('images/review-1440.webp'); }
+    @media (max-width: 620px){ :root{ --img-review: url('images/review-800.webp'); } }
+  </style>
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
+  <script src="booking.js" defer></script>
 </head>
 
 <body>
@@ -229,7 +264,7 @@
   <header id="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Victoria Nails home">
-        <img class="brand-logo" src="images/victoria-logo.png" alt="Victoria Nails"/>
+        <img class="brand-logo" src="images/victoria-logo-96.webp" srcset="images/victoria-logo-96.webp 2x, images/victoria-logo-144.webp 3x" width="48" height="48" alt="Victoria Nails"/>
         <div class="brand-text">
           <span class="brand-name">Victoria Nails</span>
           <span class="brand-tagline">Luxury Nail Care</span>
@@ -243,7 +278,7 @@
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+        <a data-book class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open navigation" class="hamburger" id="menuBtn" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -257,7 +292,7 @@
         <a href="parties.html">Parties &amp; Bridal <span>→</span></a>
         <a href="contact.html">Contact <span>→</span></a>
         <a href="tip.html">Tip Your Tech <span>→</span></a>
-        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
+        <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
       </div>
     </div>
   </header>
@@ -278,20 +313,13 @@
     <div class="container">
       <div class="stats-row">
         <div class="stat-item">
-          <div class="stat-num">5.0</div>
-          <div class="stat-label">Average Rating</div>
+          <!-- Rating from the Google Places API, checked 2026-12-14; update when it changes -->
+          <div class="stat-num">4.4★</div>
+          <div class="stat-label">from 446 Google reviews</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">500+</div>
-          <div class="stat-label">Happy Clients</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">6+</div>
-          <div class="stat-label">Years in Business</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Would Return</div>
+          <div class="stat-num">2002</div>
+          <div class="stat-label">In South Elgin since</div>
         </div>
       </div>
     </div>
@@ -310,115 +338,36 @@
         </div>
 
         <div class="reviews-grid">
-
-          <!-- Featured Review -->
+          <!-- Real Google reviews, copied word for word from the Google Places API on 2026-12-14 (owner picked these two) -->
           <div class="testimonial featured reveal">
             <div class="testimonial-quote">"</div>
             <div>
-              <div class="review-source"><div class="review-source-dot"></div>Google Review</div>
-              <p class="testimonial-text">Absolutely the best nail salon experience I've ever had. From the moment you walk in, the atmosphere is calming and elegant. The staff are not only incredibly talented but genuinely warm. My nails have never looked or lasted better. I won't go anywhere else.</p>
+              <div class="review-source"><div class="review-source-dot"></div><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tkWE5XZFpRa0pJZVdSUFJ6TkRiQzFpZG5SeGNYYxAB!2m1!1s0x880f1b5f7496b949:0xdbc9d483c024a91f" target="_blank" rel="noopener">Google Review · Aug 2026</a></div>
+              <p class="testimonial-text">First time here today. I called asking if they could take a walk in for a no chip pedicure and manicure. I arrived and they quickly checked me in, showed me where the polish options were and escorted me to start my pedicure. They were super busy and still made sure I got in and were super kind to me. I had separate technicians for my pedicure and nails and both were incredible. I don’t get my nails done often as I tend to not love the final result. Both techs were checking shaping, making sure nails were even and asking if I liked the color and shape before continuing. You can tell people enjoy their services because there seemed to be a lot of regulars as well as steady business as I was there. I’m sad to be moving away as I finally found a salon I enjoy and is worth every penny. Thank you for squeezing me in and the exceptional service!</p>
               <div class="testimonial-author" style="margin-top:24px;">
-                <div class="testimonial-avatar">SL</div>
+                <div class="testimonial-avatar">PP</div>
                 <div>
-                  <div class="testimonial-name">Sarah L.</div>
-                  <div class="testimonial-stars">★★★★★</div>
+                  <div class="testimonial-name">Paige Puccio</div>
+                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
                 </div>
               </div>
             </div>
           </div>
-
-          <!-- Regular Reviews -->
-          <div class="testimonial reveal" style="transition-delay:.04s">
-            <div class="review-source"><div class="review-source-dot"></div>Google Review</div>
+          <div class="testimonial featured reveal">
             <div class="testimonial-quote">"</div>
-            <p class="testimonial-text">My absolute go-to for manicures and pedicures. The staff is warm, detail-oriented, and always delivers exactly what I picture.</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">JM</div>
-              <div>
-                <div class="testimonial-name">Jessica M.</div>
-                <div class="testimonial-stars">★★★★★</div>
+            <div>
+              <div class="review-source"><div class="review-source-dot"></div><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT205d1EzWm1VelJCUjB0S00yZENPSFJmTm5CM1VWRRAB!2m1!1s0x880f1b5f7496b949:0xdbc9d483c024a91f" target="_blank" rel="noopener">Google Review · Nov 2026</a></div>
+              <p class="testimonial-text">Always a 5 plus star experience!<br/>Christina is amaZING!<br/>I am often gone in the Summer months and my out of town nail techs often ask “ who does your nails, as this person is very good”<br/>Victoria Nails will not disappoint!</p>
+              <div class="testimonial-author" style="margin-top:24px;">
+                <div class="testimonial-avatar">CG</div>
+                <div>
+                  <div class="testimonial-name">Christine Groves</div>
+                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                </div>
               </div>
             </div>
           </div>
-
-          <div class="testimonial reveal" style="transition-delay:.08s">
-            <div class="review-source"><div class="review-source-dot"></div>Yelp</div>
-            <div class="testimonial-quote">"</div>
-            <p class="testimonial-text">Beautiful results every single visit. The salon feels serene, unhurried, and beautifully managed. I recommend it to everyone I know.</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">AR</div>
-              <div>
-                <div class="testimonial-name">Amanda R.</div>
-                <div class="testimonial-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial reveal" style="transition-delay:.12s">
-            <div class="review-source"><div class="review-source-dot"></div>Google Review</div>
-            <div class="testimonial-quote">"</div>
-            <p class="testimonial-text">I've tried so many salons in the area and Victoria Nails is by far the most consistent. Clean, professional, and the nail art is stunning every time.</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">KT</div>
-              <div>
-                <div class="testimonial-name">Katie T.</div>
-                <div class="testimonial-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial reveal" style="transition-delay:.16s">
-            <div class="review-source"><div class="review-source-dot"></div>Google Review</div>
-            <div class="testimonial-quote">"</div>
-            <p class="testimonial-text">The attention to detail is remarkable. They take their time, never rush, and the results speak for themselves. A true hidden gem in South Elgin.</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">MK</div>
-              <div>
-                <div class="testimonial-name">Maria K.</div>
-                <div class="testimonial-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial reveal" style="transition-delay:.20s">
-            <div class="review-source"><div class="review-source-dot"></div>Yelp</div>
-            <div class="testimonial-quote">"</div>
-            <p class="testimonial-text">I brought my mom here for her birthday and we both left absolutely delighted. The space is gorgeous and everyone is so kind. We'll be back monthly!</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">RP</div>
-              <div>
-                <div class="testimonial-name">Rachel P.</div>
-                <div class="testimonial-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial reveal" style="transition-delay:.24s">
-            <div class="review-source"><div class="review-source-dot"></div>Google Review</div>
-            <div class="testimonial-quote">"</div>
-            <p class="testimonial-text">The gel nails lasted three full weeks with zero chipping. That alone tells you everything about the quality of their work and products.</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">NW</div>
-              <div>
-                <div class="testimonial-name">Nicole W.</div>
-                <div class="testimonial-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial reveal" style="transition-delay:.28s">
-            <div class="review-source"><div class="review-source-dot"></div>Google Review</div>
-            <div class="testimonial-quote">"</div>
-            <p class="testimonial-text">I've been coming here for over two years and have never had a bad experience. The consistency is what keeps me coming back season after season.</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">LD</div>
-              <div>
-                <div class="testimonial-name">Lauren D.</div>
-                <div class="testimonial-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
+          <p class="reviews-google-link"><a href="https://maps.google.com/?cid=15837423226954492191" target="_blank" rel="noopener">Read all 446 reviews on Google →</a></p>
         </div>
       </div>
     </section>
@@ -433,8 +382,8 @@
             <p>Your words mean the world to our team and help new clients discover us. Leave us a review on Google — it only takes a minute.</p>
           </div>
           <div class="review-cta-actions">
-            <a class="btn btn-primary" href="https://www.google.com/search?q=Victoria+Nails+South+Elgin+IL#lrd=0x0:0x0,3" rel="noopener" target="_blank">Leave a Google Review</a>
-            <a class="btn btn-ghost" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Again</a>
+            <a class="btn btn-primary" href="https://search.google.com/local/writereview?placeid=ChIJSbmWdF8bD4gRH6kkwIPUyds" rel="noopener" target="_blank">Leave a Google Review</a>
+            <a data-book class="btn btn-ghost" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Again</a>
           </div>
         </div>
       </div>
@@ -449,7 +398,7 @@
       <h2>Book Your Appointment</h2>
       <p>Join our community of happy clients. Choose a service, pick your technician, and secure your time — available 24/7.</p>
       <div class="cta-banner-actions">
-        <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+        <a data-book class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.2);" href="services.html">View Services</a>
       </div>
     </div>
@@ -464,14 +413,14 @@
           <p>A luxury nail salon dedicated to impeccable craft, genuine care, and a serene experience every visit.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h3>Services</h3>
           <a href="services.html#manicure">Manicure</a>
           <a href="services.html#pedicure">Pedicure</a>
           <a href="services.html#enhancements">Enhancements</a>
           <a href="services.html#waxing">Waxing</a>
         </div>
         <div class="footer-col">
-          <h4>Info</h4>
+          <h3>Info</h3>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
           <a href="parties.html">Parties &amp; Bridal</a>
@@ -480,8 +429,8 @@
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
-          <h4>Book</h4>
-          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+          <h3>Book</h3>
+          <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
           <a href="https://www.tiktok.com/@victorianailssouthelgin" rel="noopener" target="_blank">TikTok</a>
@@ -527,6 +476,26 @@
     })();
   </script>
   <!-- Victoria chat bubble (same chat as the home page) -->
-  <script src="victoria-chat.js"></script>
+  <script>
+  // Victoria chat loads after the page, so its 126 KB script doesn't slow the
+  // first screen. vnLoadChat(true) loads it now and opens it (buttons tapped early).
+  (function () {
+    var s;
+    function load() {
+      if (s) return s;
+      s = document.createElement('script');
+      s.src = 'victoria-chat.js';
+      document.body.appendChild(s);
+      return s;
+    }
+    window.vnLoadChat = function (open) {
+      var el = load();
+      if (!open) return;
+      if (window.sgOpenChat) window.sgOpenChat();
+      else el.addEventListener('load', function () { if (window.sgOpenChat) window.sgOpenChat(); });
+    };
+    if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+  })();
+  </script>
 </body>
 </html>

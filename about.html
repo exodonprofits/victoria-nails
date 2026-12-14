@@ -3,18 +3,43 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <!-- Preload the hero image (it is the largest thing on the first screen) -->
+  <link rel="preload" as="image" href="images/469943597_18336432232144778_3129587160119934405_n-800.webp" media="(max-width: 620px)" fetchpriority="high"/>
+  <link rel="preload" as="image" href="images/469943597_18336432232144778_3129587160119934405_n-1440.webp" media="(min-width: 621px)" fetchpriority="high"/>
   <meta content="Meet the talented team at Victoria Nails Salon in South Elgin, IL. Skilled nail technicians dedicated to exceptional service." name="description"/>
   <title>About Us | Victoria Nails Salon</title>
+  <!-- Canonical address, and the preview shown when this page is shared (texts, Facebook) -->
+  <link rel="canonical" href="https://victorianailssalon.com/about.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Victoria Nails"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:title" content="About Us | Victoria Nails Salon"/>
+  <meta property="og:description" content="Meet the talented team at Victoria Nails Salon in South Elgin, IL. Skilled nail technicians dedicated to exceptional service."/>
+  <meta property="og:url" content="https://victorianailssalon.com/about.html"/>
+  <meta property="og:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="About Us | Victoria Nails Salon"/>
+  <meta name="twitter:description" content="Meet the talented team at Victoria Nails Salon in South Elgin, IL. Skilled nail technicians dedicated to exceptional service."/>
+  <meta name="twitter:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta name="twitter:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"/></noscript>
 
   <style>
+    /* Fallback fonts sized to match Cormorant Garamond and Jost (size-adjust), so the
+       page doesn't jump when the web fonts arrive. Metrics from the font files, Dec 14. */
+    @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
     :root{
-      --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
+      --gold:#81623d; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
-      --charcoal:#342113; --ink:#2c2520; --warm-gray:#7a6e68;
+      --charcoal:#342113; --ink:#2c2520; --warm-gray:#746963;
       --border:rgba(184,149,106,.18); --border-soft:rgba(184,149,106,.10);
       --shadow-soft:0 4px 24px rgba(52,33,19,.06);
       --shadow-med:0 8px 40px rgba(52,33,19,.10);
@@ -26,8 +51,8 @@
     }
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
-    body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
-    h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
+    body{font-family:'Jost','Jost Fallback',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
+    h1,h2,h3,h4{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
     h1{font-size:clamp(2.4rem,4.5vw,3.8rem);letter-spacing:-.01em;}
     h2{font-size:clamp(1.8rem,2.8vw,2.7rem);letter-spacing:-.01em;}
     h3{font-size:clamp(1.2rem,1.8vw,1.55rem);}
@@ -53,16 +78,16 @@
     .brand{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:var(--radius);padding:6px 10px;transition:background var(--transition);}
     .brand:hover{background:rgba(184,149,106,.08);}
     .brand-text{display:flex;flex-direction:column;gap:2px;}
-    .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
+    .brand-name{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
     .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
     .nav-links{display:flex;align-items:center;gap:2px;}
     .nav-links a{padding:9px 14px;border-radius:8px;font-size:.88rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);transition:background var(--transition),color var(--transition);}
     .nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(184,149,106,.08);}
     .nav-cta{display:flex;align-items:center;gap:10px;}
 
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
     .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow-gold);}
-    .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
+    .btn-primary:hover{background:#6b5132;border-color:#6b5132;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
     .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
     .btn-ghost:hover{background:rgba(184,149,106,.08);border-color:var(--gold-light);}
     .btn-dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
@@ -86,7 +111,7 @@
       overflow:hidden;
       background:
         linear-gradient(135deg, rgba(52,33,19,.78) 0%, rgba(44,37,32,.58) 50%, rgba(184,149,106,.15) 100%),
-        url('images/469943597_18336432232144778_3129587160119934405_n.jpg') center/cover no-repeat;
+        var(--img-469943597-18336432232144) center/cover no-repeat;
     }
     .page-hero::after{
       content:'';position:absolute;inset:0;
@@ -106,12 +131,12 @@
     .btn-white:hover{background:rgba(255,255,255,.9);transform:translateY(-2px);}
     .hero-stats{display:flex;gap:32px;margin-top:36px;}
     .hero-stat{display:flex;flex-direction:column;gap:4px;}
-    .hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:500;color:#fff;line-height:1;}
+    .hero-stat-num{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:2.2rem;font-weight:500;color:#fff;line-height:1;}
     .hero-stat-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(252,245,235,.78);}
     .page-hero-photo{
       border-radius:var(--radius-lg);
       aspect-ratio:4/3;
-      background:url('images/524150801_18362200273144778_8642025132739864632_n.jpg') center/cover no-repeat;
+      background:var(--img-524150801-18362200273144) center/cover no-repeat;
       box-shadow:0 24px 60px rgba(0,0,0,.3);
       border:1px solid rgba(255,255,255,.12);
       animation:heroFadeUp .9s .3s ease-out both;
@@ -138,7 +163,7 @@
     .about-values{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
     .about-value{background:var(--cream);border:1px solid var(--border-soft);border-radius:var(--radius);padding:18px 20px;}
     .about-value-icon{font-size:1.3rem;margin-bottom:8px;}
-    .about-value-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--charcoal);margin-bottom:4px;}
+    .about-value-title{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.05rem;font-weight:600;color:var(--charcoal);margin-bottom:4px;}
     .about-value-desc{font-size:.82rem;color:var(--warm-gray);line-height:1.5;}
 
     /* Team */
@@ -174,7 +199,7 @@
     }
     .team-card-name-overlay{
       position:absolute;bottom:14px;left:16px;z-index:2;
-      font-family:'Cormorant Garamond',serif;
+      font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;
       font-size:1.45rem;color:#fff;font-weight:500;
       text-shadow:0 2px 12px rgba(0,0,0,.3);
       line-height:1.1;
@@ -189,15 +214,15 @@
     .team-card-actions{display:flex;gap:8px;margin-top:auto;}
 
     .btn-tip{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:999px;background:var(--gold);color:#fff;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-decoration:none;transition:background .2s,transform .2s;}
-    .btn-tip:hover{background:#a07d55;transform:translateY(-1px);}
+    .btn-tip:hover{background:#6b5132;transform:translateY(-1px);}
     .btn-tip svg{width:14px;height:14px;stroke:#fff;flex-shrink:0;}
-    .team-card-initial{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:5rem;color:#fff;background:linear-gradient(150deg,var(--gold-light,#d4b896),var(--gold,#b8956a));}
+    .team-card-initial{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:5rem;color:#fff;background:linear-gradient(150deg,var(--gold-light,#d4b896),var(--gold,#b8956a));}
     .btn-phone{
       flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
       padding:9px 10px;border-radius:8px;
       font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
       background:var(--cream);border:1px solid var(--border);color:var(--ink);
-      cursor:pointer;font-family:'Jost',sans-serif;
+      cursor:pointer;font-family:'Jost','Jost Fallback',sans-serif;
       transition:background var(--transition),border-color var(--transition),transform var(--transition);
     }
     .btn-phone:hover{background:var(--gold-pale);border-color:var(--gold);transform:translateY(-1px);}
@@ -269,7 +294,7 @@
     .form-field input,.form-field textarea,.form-field select{
       width:100%;padding:13px 16px;border-radius:var(--radius);
       background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
-      color:#fff;font-family:'Jost',sans-serif;font-size:.92rem;
+      color:#fff;font-family:'Jost','Jost Fallback',sans-serif;font-size:.92rem;
       transition:border-color var(--transition),background var(--transition);
     }
     .form-field input::placeholder,.form-field textarea::placeholder{color:rgba(252,245,235,.62);}
@@ -280,9 +305,9 @@
     /* Footer */
     footer{background:var(--charcoal);color:rgba(252,245,235,.88);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
-    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
+    .footer-logo{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
     .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col h3{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
     .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
     .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
@@ -345,7 +370,13 @@
   @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} .nav-cta{gap:8px;} }
   @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
   @media(max-width:370px){ .brand-text{display:none;} }
-</style>
+    /* WebP backgrounds: desktop size, and a smaller file on phones */
+    :root{ --img-469943597-18336432232144: url('images/469943597_18336432232144778_3129587160119934405_n-1440.webp'); --img-524150801-18362200273144: url('images/524150801_18362200273144778_8642025132739864632_n-1200.webp'); }
+    @media (max-width: 620px){ :root{ --img-469943597-18336432232144: url('images/469943597_18336432232144778_3129587160119934405_n-800.webp'); --img-524150801-18362200273144: url('images/524150801_18362200273144778_8642025132739864632_n-800.webp'); } }
+  </style>
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
+  <script src="booking.js" defer></script>
 </head>
 
 <body>
@@ -354,7 +385,7 @@
   <header id="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Victoria Nails home">
-        <img class="brand-logo" src="victoria-logo.png" alt="Victoria Nails"/>
+        <img class="brand-logo" src="images/victoria-logo-96.webp" srcset="images/victoria-logo-96.webp 2x, images/victoria-logo-144.webp 3x" width="48" height="48" alt="Victoria Nails"/>
         <div class="brand-text">
           <span class="brand-name">Victoria Nails</span>
           <span class="brand-tagline">Luxury Nail Care</span>
@@ -369,7 +400,7 @@
         <a class="active" href="about.html">About Us</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+        <a data-book class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open navigation" class="hamburger" id="menuBtn" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -383,7 +414,7 @@
         <a href="parties.html">Parties &amp; Bridal <span>→</span></a>
         <a href="contact.html">Contact <span>→</span></a>
         <a href="tip.html">Tip Your Tech <span>→</span></a>
-        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
+        <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
       </div>
     </div>
   </header>
@@ -397,7 +428,7 @@
           <h1>The Faces Behind Every Perfect Finish</h1>
           <p class="lead">Meet the talented team at Victoria Nails — skilled technicians who bring creativity, precision, and genuine warmth to every single visit.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+            <a data-book class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
             <a class="btn btn-white" href="#team">Meet the Team</a>
           </div>
           <div class="hero-stats">
@@ -406,12 +437,13 @@
               <span class="hero-stat-label">Technicians</span>
             </div>
             <div class="hero-stat">
-              <span class="hero-stat-num">10+</span>
-              <span class="hero-stat-label">Years Experience</span>
+              <span class="hero-stat-num">2002</span>
+              <span class="hero-stat-label">Open since</span>
             </div>
             <div class="hero-stat">
-              <span class="hero-stat-num">5★</span>
-              <span class="hero-stat-label">Rated Salon</span>
+              <!-- Rating from the Google Places API, checked 2026-12-14; update when it changes -->
+              <span class="hero-stat-num">4.4★</span>
+              <span class="hero-stat-label">446 Google reviews</span>
             </div>
           </div>
         </div>
@@ -428,16 +460,16 @@
         <div class="about-split">
           <div class="about-image-wrap reveal">
             <img class="about-main-img"
-              src="images/469858612_18336432220144778_8509147941250348687_n.jpg"
-              alt="Holiday nail art by Victoria Nails"/>
-            <img class="about-accent-img"
-              src="images/490995501_18352015072144778_1071678050029813891_n.jpg"
-              alt="Floral nail art close-up by Victoria Nails"/>
+              src="images/469858612_18336432220144778_8509147941250348687_n-800.webp" srcset="images/469858612_18336432220144778_8509147941250348687_n-400.webp 400w, images/469858612_18336432220144778_8509147941250348687_n-800.webp 800w, images/469858612_18336432220144778_8509147941250348687_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 759px"
+              alt="Holiday nail art by Victoria Nails" width="800" height="800" />
+            <img loading="lazy" fetchpriority="low" decoding="async" class="about-accent-img"
+              src="images/490995501_18352015072144778_1071678050029813891_n-800.webp" srcset="images/490995501_18352015072144778_1071678050029813891_n-400.webp 400w, images/490995501_18352015072144778_1071678050029813891_n-800.webp 800w" sizes="(max-width: 620px) 303px, 303px"
+              alt="Floral nail art close-up by Victoria Nails" width="800" height="800" />
           </div>
           <div class="about-text reveal" style="transition-delay:.1s">
             <div class="section-label">Our Story</div>
             <h2>Beauty Crafted With Intention</h2>
-            <p>At Victoria Nails, we believe every visit should feel like a personal retreat. With over a decade of experience serving the South Elgin community, our team has built a reputation for impeccable nail care, warmth, and professionalism.</p>
+            <p>At Victoria Nails, we believe every visit should feel like a personal retreat. Serving the South Elgin community since 2002, our team has built a reputation for impeccable nail care, warmth, and professionalism.</p>
             <p>From a classic manicure to a bold set of enhancements, every service is performed with genuine care and attention to detail. We take pride in a clean, welcoming environment where you always feel at home.</p>
             <div class="about-values">
               <div class="about-value">
@@ -480,7 +512,7 @@
           <!-- Annie -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="images/team/annie.jpg" alt="Annie, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/annie-600.webp" srcset="images/team/annie-400.webp 400w, images/team/annie-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Annie, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Annie</div>
             </div>
             <div class="team-card-body">
@@ -494,7 +526,7 @@
           <!-- Chase -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/chase.jpg" alt="Chase, nail technician at Victoria Nails" loading="lazy" width="300" height="360" onerror="this.outerHTML='&lt;div class=&quot;team-card-initial&quot; aria-hidden=&quot;true&quot;&gt;C&lt;/div&gt;'"/>
+              <img src="images/team/chase-329.webp" srcset="images/team/chase-329.webp 329w" sizes="(max-width: 620px) 352px, 274px" alt="Chase, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360" onerror="this.outerHTML='&lt;div class=&quot;team-card-initial&quot; aria-hidden=&quot;true&quot;&gt;C&lt;/div&gt;'"/>
               <div class="team-card-name-overlay">Chase</div>
             </div>
             <div class="team-card-body">
@@ -507,7 +539,7 @@
           <!-- Christina -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/christina.jpg" alt="Christina, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/christina-600.webp" srcset="images/team/christina-400.webp 400w, images/team/christina-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Christina, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Christina</div>
             </div>
             <div class="team-card-body">
@@ -520,7 +552,7 @@
           <!-- Crystal -->
           <article class="team-card reveal" style="transition-delay:.11s">
             <div class="team-card-img">
-              <img src="images/team/crystal.jpg" alt="Crystal, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/crystal-600.webp" srcset="images/team/crystal-400.webp 400w, images/team/crystal-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Crystal, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Crystal</div>
             </div>
             <div class="team-card-body">
@@ -533,7 +565,7 @@
           <!-- Dan -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="images/team/dan.jpg" alt="Dan, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/dan-600.webp" srcset="images/team/dan-400.webp 400w, images/team/dan-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Dan, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Dan</div>
             </div>
             <div class="team-card-body">
@@ -546,7 +578,7 @@
           <!-- Jenny -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="images/team/jenny.jpg" alt="Jenny, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/jenny-600.webp" srcset="images/team/jenny-400.webp 400w, images/team/jenny-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Jenny, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Jenny</div>
             </div>
             <div class="team-card-body">
@@ -559,7 +591,7 @@
           <!-- Jimmy -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/jimmy.jpg" alt="Jimmy, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/jimmy-600.webp" srcset="images/team/jimmy-400.webp 400w, images/team/jimmy-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Jimmy, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Jimmy</div>
             </div>
             <div class="team-card-body">
@@ -572,7 +604,7 @@
           <!-- Julie -->
           <article class="team-card reveal" style="transition-delay:.11s">
             <div class="team-card-img">
-              <img src="images/team/julie.jpg" alt="Julie, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/julie-600.webp" srcset="images/team/julie-400.webp 400w, images/team/julie-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Julie, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Julie</div>
             </div>
             <div class="team-card-body">
@@ -585,7 +617,7 @@
           <!-- Karla -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="images/team/karla.jpg" alt="Karla, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/karla-600.webp" srcset="images/team/karla-400.webp 400w, images/team/karla-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Karla, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Karla</div>
             </div>
             <div class="team-card-body">
@@ -598,7 +630,7 @@
           <!-- Kathy -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="images/team/kathy.jpg" alt="Kathy, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/kathy-600.webp" srcset="images/team/kathy-400.webp 400w, images/team/kathy-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Kathy, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Kathy</div>
             </div>
             <div class="team-card-body">
@@ -611,7 +643,7 @@
           <!-- Kelly -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/kelly.jpg" alt="Kelly, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/kelly-600.webp" srcset="images/team/kelly-400.webp 400w, images/team/kelly-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Kelly, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Kelly</div>
             </div>
             <div class="team-card-body">
@@ -624,7 +656,7 @@
           <!-- Mina -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="images/team/mina.jpg" alt="Mina, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/mina-600.webp" srcset="images/team/mina-400.webp 400w, images/team/mina-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Mina, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Mina</div>
             </div>
             <div class="team-card-body">
@@ -637,7 +669,7 @@
           <!-- Pearl -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="images/team/pearl.jpg" alt="Pearl, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/pearl-206.webp" srcset="images/team/pearl-206.webp 206w" sizes="(max-width: 620px) 352px, 274px" alt="Pearl, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Pearl</div>
             </div>
             <div class="team-card-body">
@@ -650,7 +682,7 @@
           <!-- Sea -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/sea.jpg" alt="Sea, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/sea-600.webp" srcset="images/team/sea-400.webp 400w, images/team/sea-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Sea, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Sea</div>
             </div>
             <div class="team-card-body">
@@ -663,7 +695,7 @@
           <!-- Tim -->
           <article class="team-card reveal" style="transition-delay:.11s">
             <div class="team-card-img">
-              <img src="images/team/tim.jpg" alt="Tim, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/tim-600.webp" srcset="images/team/tim-400.webp 400w, images/team/tim-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Tim, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Tim</div>
             </div>
             <div class="team-card-body">
@@ -676,7 +708,7 @@
           <!-- Vivivan -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="images/team/vivian.jpg" alt="Vivian, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/vivian-600.webp" srcset="images/team/vivian-400.webp 400w, images/team/vivian-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Vivian, nail technician at Victoria Nails" loading="lazy" fetchpriority="low" width="300" height="360"/>
               <div class="team-card-name-overlay">Vivian</div>
             </div>
             <div class="team-card-body">
@@ -797,14 +829,14 @@
           <p>A luxury nail salon dedicated to impeccable craft, genuine care, and a serene experience every visit.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h3>Services</h3>
           <a href="services.html#manicure">Manicure</a>
           <a href="services.html#pedicure">Pedicure</a>
           <a href="services.html#enhancements">Enhancements</a>
           <a href="services.html#waxing-menu">Waxing</a>
         </div>
         <div class="footer-col">
-          <h4>Info</h4>
+          <h3>Info</h3>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
           <a href="parties.html">Parties &amp; Bridal</a>
@@ -813,8 +845,8 @@
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
-          <h4>Connect</h4>
-          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+          <h3>Connect</h3>
+          <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
           <a href="about.html">Our Team</a>
@@ -927,6 +959,27 @@
     }
   </script>
   <!-- Victoria chat bubble (same chat as the home page) -->
-  <script src="victoria-chat.js" data-auto-open="no"></script>
+  <script>
+  // Victoria chat loads after the page, so its 126 KB script doesn't slow the
+  // first screen. vnLoadChat(true) loads it now and opens it (buttons tapped early).
+  (function () {
+    var s;
+    function load() {
+      if (s) return s;
+      s = document.createElement('script');
+      s.src = 'victoria-chat.js';
+      s.setAttribute('data-auto-open', 'no');
+      document.body.appendChild(s);
+      return s;
+    }
+    window.vnLoadChat = function (open) {
+      var el = load();
+      if (!open) return;
+      if (window.sgOpenChat) window.sgOpenChat();
+      else el.addEventListener('load', function () { if (window.sgOpenChat) window.sgOpenChat(); });
+    };
+    if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+  })();
+  </script>
 </body>
 </html>

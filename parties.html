@@ -3,18 +3,43 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <!-- Preload the hero image (it is the largest thing on the first screen) -->
+  <link rel="preload" as="image" href="images/503109209_18357027343144778_7384205237066764042_n-800.webp" media="(max-width: 620px)" fetchpriority="high"/>
+  <link rel="preload" as="image" href="images/503109209_18357027343144778_7384205237066764042_n-1440.webp" media="(min-width: 621px)" fetchpriority="high"/>
   <meta content="Wedding and party nail packages in South Elgin, IL, from $60 per guest for up to 18 guests. Mocktail bar, bring your own drinks, and a $40 gift card for the bride when 6+ guests book a package." name="description"/>
   <title>Nail Parties &amp; Bridal Groups up to 18 | Victoria Nails, South Elgin</title>
+  <!-- Canonical address, and the preview shown when this page is shared (texts, Facebook) -->
+  <link rel="canonical" href="https://victorianailssalon.com/parties.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Victoria Nails"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:title" content="Nail Parties &amp; Bridal Groups up to 18 | Victoria Nails, South Elgin"/>
+  <meta property="og:description" content="Wedding and party nail packages in South Elgin, IL, from $60 per guest for up to 18 guests. Mocktail bar, bring your own drinks, and a $40 gift card for the bride when 6+ guests book a package."/>
+  <meta property="og:url" content="https://victorianailssalon.com/parties.html"/>
+  <meta property="og:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Nail Parties &amp; Bridal Groups up to 18 | Victoria Nails, South Elgin"/>
+  <meta name="twitter:description" content="Wedding and party nail packages in South Elgin, IL, from $60 per guest for up to 18 guests. Mocktail bar, bring your own drinks, and a $40 gift card for the bride when 6+ guests book a package."/>
+  <meta name="twitter:image" content="https://victorianailssalon.com/images/og-victoria-nails.jpg"/>
+  <meta name="twitter:image:alt" content="Rose-gold glitter nails by Victoria Nails, South Elgin, IL"/>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"/></noscript>
 
   <style>
+    /* Fallback fonts sized to match Cormorant Garamond and Jost (size-adjust), so the
+       page doesn't jump when the web fonts arrive. Metrics from the font files, Dec 14. */
+    @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
     :root{
-      --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
+      --gold:#81623d; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
-      --charcoal:#342113; --ink:#2c2520; --warm-gray:#7a6e68;
+      --charcoal:#342113; --ink:#2c2520; --warm-gray:#746963;
       --border:rgba(184,149,106,.18); --border-soft:rgba(184,149,106,.10);
       --shadow-soft:0 4px 24px rgba(52,33,19,.06);
       --shadow-med:0 8px 40px rgba(52,33,19,.10);
@@ -26,8 +51,8 @@
     }
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
-    body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
-    h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
+    body{font-family:'Jost','Jost Fallback',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
+    h1,h2,h3,h4{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
     h1{font-size:clamp(2.4rem,4.5vw,3.8rem);letter-spacing:-.01em;}
     h2{font-size:clamp(1.8rem,2.8vw,2.7rem);letter-spacing:-.01em;}
     h3{font-size:clamp(1.15rem,1.6vw,1.4rem);}
@@ -54,16 +79,16 @@
     .brand:hover{background:rgba(184,149,106,.08);}
     .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:var(--shadow-gold);background:var(--ivory);}
     .brand-text{display:flex;flex-direction:column;gap:2px;}
-    .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
+    .brand-name{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
     .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
     .nav-links{display:flex;align-items:center;gap:2px;}
     .nav-links a{padding:9px 14px;border-radius:8px;font-size:.88rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);transition:background var(--transition),color var(--transition);}
     .nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(184,149,106,.08);}
     .nav-cta{display:flex;align-items:center;gap:10px;}
 
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
     .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow-gold);}
-    .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
+    .btn-primary:hover{background:#6b5132;border-color:#6b5132;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
     .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
     .btn-ghost:hover{background:rgba(184,149,106,.08);border-color:var(--gold-light);}
     .btn-dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
@@ -91,7 +116,7 @@
       overflow:hidden;
       background:
         linear-gradient(90deg, rgba(52,33,19,.58) 0%, rgba(52,33,19,.34) 32%, rgba(52,33,19,.16) 55%, rgba(255,255,255,.04) 100%),
-        url('images/contact.png') center right / cover no-repeat;
+        var(--img-contact) center right / cover no-repeat;
     }
 
     .page-hero::after{
@@ -112,6 +137,7 @@
       max-width:760px;
       margin:0 auto;
     }
+    .party-head .eyebrow{color:var(--gold);}
     .eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);display:flex;align-items:center;gap:10px;margin-bottom:20px;justify-content:center;}
     .eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold-light);}
     .page-hero h1{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.22);margin-bottom:18px;}
@@ -159,8 +185,8 @@
     .hours-today .hours-day{color:var(--gold);}
     .hours-time{font-weight:500;}
     .hours-status{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;}
-    .hours-status.open{background:rgba(34,197,94,.1);color:#16a34a;}
-    .hours-status.closed{background:rgba(239,68,68,.08);color:#dc2626;}
+    .hours-status.open{background:rgba(34,197,94,.1);color:#166534;}
+    .hours-status.closed{background:rgba(239,68,68,.08);color:#b91c1c;}
     .hours-status-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
 
     /* Social links */
@@ -189,7 +215,7 @@
     .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
     .form-group{margin-bottom:20px;}
     .form-group label{display:block;font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--charcoal);margin-bottom:8px;}
-    .form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Jost',sans-serif;font-size:.9rem;color:var(--ink);background:#fff;transition:border-color var(--transition),box-shadow var(--transition);}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Jost','Jost Fallback',sans-serif;font-size:.9rem;color:var(--ink);background:#fff;transition:border-color var(--transition),box-shadow var(--transition);}
     .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);box-shadow:var(--ring);outline:none;}
     .form-group textarea{resize:vertical;min-height:120px;line-height:1.6;}
     .field-footer{display:flex;justify-content:flex-end;margin-top:6px;}
@@ -202,7 +228,7 @@
     /* Form success */
     .form-success{display:none;text-align:center;padding:40px 20px;background:#fff;border:2px solid var(--gold-pale);border-radius:var(--radius-lg);}
     .form-success-icon{font-size:3rem;color:var(--gold);margin-bottom:16px;}
-    .form-success h4{color:var(--charcoal);margin-bottom:8px;}
+    .form-success h3{font-size:1rem;color:var(--charcoal);margin-bottom:8px;}
     .form-success p{color:var(--warm-gray);font-size:.9rem;}
 
     /* Button states */
@@ -219,7 +245,7 @@
     .careers-callout-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;max-width:960px;margin:0 auto;}
     .careers-callout-text{flex:1;min-width:260px;}
     .careers-callout-text .eyebrow-mini{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
-    .careers-callout-text h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--charcoal);margin-bottom:4px;}
+    .careers-callout-text h3{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.5rem;font-weight:600;color:var(--charcoal);margin-bottom:4px;}
     .careers-callout-text p{font-size:.9rem;color:var(--warm-gray);line-height:1.55;}
 
     .cta-banner{background:var(--charcoal);padding:clamp(52px,6vw,80px) 0;text-align:center;}
@@ -230,9 +256,9 @@
     /* Footer */
     footer{background:var(--charcoal);color:rgba(252,245,235,.88);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
-    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
+    .footer-logo{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
     .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col h3{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
     .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
     .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
@@ -277,8 +303,8 @@
     /* ── Parties page ── */
     .party-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;}
     .party-fact{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 22px;box-shadow:var(--shadow-soft);text-align:center;}
-    .party-fact .num{font-family:'Cormorant Garamond',serif;font-size:3rem;line-height:1;color:var(--gold);}
-    .party-fact h3{font-size:1.35rem;margin:10px 0 6px;}
+    .party-fact .num{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:3rem;line-height:1;color:var(--gold);}
+    .party-fact h2{font-size:1.35rem;letter-spacing:normal;margin:10px 0 6px;}
     .party-fact p{color:var(--warm-gray);font-size:.92rem;margin:0;}
     .party-occasions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 0;padding:0;list-style:none;}
     .party-occasions li{background:var(--gold-pale);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:.88rem;color:var(--ink);}
@@ -301,8 +327,8 @@
     .pkg-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap;}
     .pkg h3{font-size:1.5rem;margin:0 0 4px;}
     .pkg .pkg-for{color:var(--warm-gray);font-size:.86rem;margin:0 0 14px;}
-    .pkg .pkg-price{font-family:'Cormorant Garamond',serif;font-size:2.6rem;line-height:1;color:var(--charcoal);}
-    .pkg .pkg-price small{font-family:'Jost',sans-serif;font-size:.8rem;color:var(--warm-gray);margin-left:4px;}
+    .pkg .pkg-price{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:2.6rem;line-height:1;color:var(--charcoal);}
+    .pkg .pkg-price small{font-family:'Jost','Jost Fallback',sans-serif;font-size:.8rem;color:var(--warm-gray);margin-left:4px;}
     .pkg ul{list-style:none;padding:0;margin:16px 0 22px;flex:1;}
     .pkg li{padding:7px 0;border-top:1px solid var(--border-soft);font-size:.92rem;color:var(--ink);}
     .pkg li::before{content:'✦';color:var(--gold);margin-right:8px;font-size:.75rem;}
@@ -319,7 +345,7 @@
     @media(max-width:860px){.pkg-grid,.perks{grid-template-columns:1fr;}.pkg-grid{gap:28px;}}
     @media(max-width:760px){.party-facts,.party-steps{grid-template-columns:1fr;}}
     /* Victoria's own nail work behind the hero, darkened so the white text reads */
-    .page-hero{background:linear-gradient(180deg,rgba(52,33,19,.62),rgba(52,33,19,.5)),url('images/503109209_18357027343144778_7384205237066764042_n.jpg') center 40% / cover no-repeat;}
+    .page-hero{background:linear-gradient(180deg,rgba(52,33,19,.62),rgba(52,33,19,.5)),var(--img-503109209-18357027343144) center 40% / cover no-repeat;}
     .party-fact .num.sym{font-size:2.4rem;line-height:1.25;}
     .svc-checks label{display:inline-flex;width:auto;margin:0;white-space:nowrap;text-transform:none;letter-spacing:0;font-weight:400;font-size:.9rem;color:var(--ink);}
     .form-label{display:block;font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--charcoal);margin-bottom:8px;}
@@ -330,7 +356,13 @@
   @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} .nav-cta{gap:8px;} }
   @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
   @media(max-width:370px){ .brand-text{display:none;} }
-</style>
+    /* WebP backgrounds: desktop size, and a smaller file on phones */
+    :root{ --img-contact: url('images/contact-1440.webp'); --img-503109209-18357027343144: url('images/503109209_18357027343144778_7384205237066764042_n-1440.webp'); }
+    @media (max-width: 620px){ :root{ --img-contact: url('images/contact-800.webp'); --img-503109209-18357027343144: url('images/503109209_18357027343144778_7384205237066764042_n-800.webp'); } }
+  </style>
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
+  <script src="booking.js" defer></script>
 </head>
 
 <body>
@@ -340,7 +372,7 @@
   <header id="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Victoria Nails home">
-        <img class="brand-logo" src="images/victoria-logo.png" alt="Victoria Nails"/>
+        <img class="brand-logo" src="images/victoria-logo-96.webp" srcset="images/victoria-logo-96.webp 2x, images/victoria-logo-144.webp 3x" width="48" height="48" alt="Victoria Nails"/>
         <div class="brand-text">
           <span class="brand-name">Victoria Nails</span>
           <span class="brand-tagline">Luxury Nail Care</span>
@@ -354,7 +386,7 @@
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+        <a data-book class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open navigation" class="hamburger" id="menuBtn" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -368,7 +400,7 @@
         <a href="parties.html">Parties &amp; Bridal <span>→</span></a>
         <a href="contact.html">Contact <span>→</span></a>
         <a href="tip.html">Tip Your Tech <span>→</span></a>
-        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
+        <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
       </div>
     </div>
   </header>
@@ -390,9 +422,9 @@
     <section class="party-section">
       <div class="container">
         <div class="party-facts">
-          <div class="party-fact reveal"><div class="num">18</div><h3>Pedicure chairs</h3><p>Room for your whole party, side by side.</p></div>
-          <div class="party-fact reveal"><div class="num">18</div><h3>Nail stations</h3><p>Plenty of stations for your group's manicures.</p></div>
-          <div class="party-fact reveal"><div class="num sym" aria-hidden="true">✦</div><h3>Seated together</h3><p>We reserve chairs together on the salon floor so your party stays together.</p></div>
+          <div class="party-fact reveal"><div class="num">18</div><h2>Pedicure chairs</h2><p>Room for your whole party, side by side.</p></div>
+          <div class="party-fact reveal"><div class="num">18</div><h2>Nail stations</h2><p>Plenty of stations for your group's manicures.</p></div>
+          <div class="party-fact reveal"><div class="num sym" aria-hidden="true">✦</div><h2>Seated together</h2><p>We reserve chairs together on the salon floor so your party stays together.</p></div>
         </div>
         <ul class="party-occasions" aria-label="Occasions">
           <li>Wedding party</li><li>Bridal shower</li><li>Bachelorette</li><li>Birthday</li><li>Prom &amp; homecoming</li><li>Girls' day</li><li>Team outing</li>
@@ -455,7 +487,7 @@
             </ul>
           </div>
           <div class="perk-box reveal">
-            <img class="perk-art" src="images/gift-bag.svg" alt="Victoria Nails party gift bag with a $40 gift card, chocolates and hand cream" width="400" height="330" loading="lazy"/>
+            <img class="perk-art" src="images/gift-bag.svg" alt="Victoria Nails party gift bag with a $40 gift card, chocolates and hand cream" width="400" height="330" loading="lazy" fetchpriority="low"/>
             <h3>Party perks</h3>
             <ul>
               <li><strong>A gift bag for the bride or birthday guest</strong> when 6 or more guests each book a package: a <strong>$40 Victoria Nails gift card</strong> plus a few treats, like chocolates and hand care</li>
@@ -491,7 +523,7 @@
         <div class="party-form-wrap reveal">
           <div class="form-success" id="formSuccess">
             <div class="form-success-icon">✦</div>
-            <h4>Request Sent!</h4>
+            <h3>Request Sent!</h3>
             <p id="formSuccessText">We have your request and will be in touch within one business day.</p>
           </div>
           <form id="contactForm" novalidate>
@@ -591,7 +623,7 @@
       <h2>Book Your Appointment</h2>
       <p>Choose a service, pick your technician, and secure your time — available 24/7.</p>
       <div class="cta-banner-actions">
-        <a class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+        <a data-book class="btn btn-primary" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.2);" href="services.html">View Services</a>
       </div>
     </div>
@@ -606,14 +638,14 @@
           <p>A luxury nail salon dedicated to impeccable craft, genuine care, and a serene experience every visit.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h3>Services</h3>
           <a href="services.html#manicure">Manicure</a>
           <a href="services.html#pedicure">Pedicure</a>
           <a href="services.html#enhancements">Enhancements</a>
           <a href="services.html#waxing">Waxing</a>
         </div>
         <div class="footer-col">
-          <h4>Info</h4>
+          <h3>Info</h3>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
           <a href="parties.html">Parties &amp; Bridal</a>
@@ -622,8 +654,8 @@
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
-          <h4>Book</h4>
-          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+          <h3>Book</h3>
+          <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
           <a href="https://www.tiktok.com/@victorianailssouthelgin" rel="noopener" target="_blank">TikTok</a>
@@ -726,6 +758,27 @@
       });
     })();
   </script>
-  <script src="victoria-chat.js" data-auto-open="no"></script>
+  <script>
+  // Victoria chat loads after the page, so its 126 KB script doesn't slow the
+  // first screen. vnLoadChat(true) loads it now and opens it (buttons tapped early).
+  (function () {
+    var s;
+    function load() {
+      if (s) return s;
+      s = document.createElement('script');
+      s.src = 'victoria-chat.js';
+      s.setAttribute('data-auto-open', 'no');
+      document.body.appendChild(s);
+      return s;
+    }
+    window.vnLoadChat = function (open) {
+      var el = load();
+      if (!open) return;
+      if (window.sgOpenChat) window.sgOpenChat();
+      else el.addEventListener('load', function () { if (window.sgOpenChat) window.sgOpenChat(); });
+    };
+    if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+  })();
+  </script>
 </body>
 </html>
