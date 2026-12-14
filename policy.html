@@ -180,6 +180,8 @@
     .policy-item p{font-size:.95rem;line-height:1.65;color:var(--ink);}
     .policy-item a{color:var(--charcoal);font-weight:500;text-decoration:underline;text-underline-offset:3px;}
     .repair-block{max-width:760px;margin:clamp(40px,6vw,64px) auto 0;text-align:center;}
+    .repair-block.first{margin:0 auto clamp(48px,7vw,72px);}
+    .rules-label{text-align:center;}
     .repair-block h2{margin-bottom:10px;}
     .repair-block > p{max-width:56ch;margin:0 auto 22px;}
     .repair-table{background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);text-align:left;overflow:hidden;}
@@ -309,6 +311,20 @@
   <main>
     <section class="policy-section" aria-label="Salon policy">
       <div class="container">
+        <div class="repair-block first reveal">
+          <div class="section-label">Repair Policy</div>
+          <h2>Grace Period for Repairs</h2>
+          <p>If a nail lifts, chips or breaks after your service, come back within the grace period below and we'll repair it at no cost. Major repairs need management approval.</p>
+          <dl class="repair-table">
+            <div class="repair-row"><dt>Acrylic</dt><dd>3 days</dd></div>
+            <div class="repair-row"><dt>No-chip polish</dt><dd>7 days</dd></div>
+            <div class="repair-row"><dt>Dip powder</dt><dd>7 days</dd></div>
+            <div class="repair-row"><dt>Builder gel</dt><dd>7 days</dd></div>
+            <div class="repair-row"><dt>Regular polish</dt><dd class="none">No grace period</dd></div>
+          </dl>
+        </div>
+
+        <div class="rules-label reveal"><div class="section-label">Salon Guidelines</div></div>
         <p class="policy-intro reveal">We're a team of trained nail care professionals, and we want every visit to Victoria Nails to be a good one. We follow these policies so things stay fair and easy for our guests and our salon.</p>
         <ol class="policy-list">
           <li class="policy-item reveal"><div><h2>Running late</h2><p>If you arrive more than 15 minutes after your appointment time, we may ask you to reschedule or add your name to our walk-in list.</p></div></li>
@@ -320,18 +336,6 @@
           <li class="policy-item reveal"><div><h2>Children</h2><p>If you bring children with you, please keep an eye on them during your visit.</p></div></li>
         </ol>
 
-        <div class="repair-block reveal">
-          <div class="section-label">Repair Policy</div>
-          <h2>Grace Period for Repairs</h2>
-          <p>If a nail lifts, chips or breaks after your service, come back within the grace period below and we'll repair it.</p>
-          <dl class="repair-table">
-            <div class="repair-row"><dt>Acrylic</dt><dd>3 days</dd></div>
-            <div class="repair-row"><dt>No-chip polish</dt><dd>7 days</dd></div>
-            <div class="repair-row"><dt>Dip powder</dt><dd>7 days</dd></div>
-            <div class="repair-row"><dt>Builder gel</dt><dd>7 days</dd></div>
-            <div class="repair-row"><dt>Regular polish</dt><dd class="none">No grace period</dd></div>
-          </dl>
-        </div>
         <p class="policy-note reveal">Questions about any of this? Call us at <a class="gift-link" href="tel:+18479319359">(847) 931-9359</a> or ask at the front desk.</p>
       </div>
     </section>
