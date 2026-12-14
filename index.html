@@ -543,6 +543,7 @@
   }
 }
   </script>
+  <script src="booking.js" defer></script>
 </head>
 
 <body>
@@ -576,7 +577,7 @@
         <!-- Gift Cards hidden for now
         <a class="btn btn-ghost btn-sm" href="https://giftcardv2.azurewebsites.net/victoria349" rel="noopener" target="_blank">Gift Cards</a>
         -->
-        <a class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+        <a data-book class="btn btn-primary btn-sm" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
         <button aria-controls="mobilePanel" aria-expanded="false" aria-label="Open navigation" class="hamburger" id="menuBtn" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -596,7 +597,7 @@
         <a href="__PORTAL__/client-portal.html?business_id=0af9e368-f488-449b-8013-7f44361be462">My Account <span>→</span></a>
         -->
         <a href="tip.html">Tip Your Tech <span>→</span></a>
-        <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
+        <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now <span>→</span></a>
       </div>
     </div>
   </header>
@@ -655,7 +656,7 @@
   })();
   </script>
             <div class="mk-actions">
-              <a class="mk-btn mk-gold" href="https://booking.galaxyaccess.us/victoria349" target="_blank" rel="noopener">Book Now</a>
+              <a data-book class="mk-btn mk-gold" href="https://booking.galaxyaccess.us/victoria349" target="_blank" rel="noopener">Book Now</a>
               <button class="mk-btn mk-ghost" type="button" id="mkAsk"><img class="mk-ask-face" src="images/victoria-avatar.webp" alt="" width="26" height="26"/>Ask Victoria</button>
             </div>
           </div>
@@ -839,7 +840,7 @@
             <div class="c-icon">📅</div>
             <h3>Book Online</h3>
             <p>Choose your service, pick your time, confirm instantly. Available 24/7 — no phone call needed.</p>
-            <button class="btn btn-primary btn-sm" onclick="window.open('https://booking.galaxyaccess.us/victoria349', '_blank', 'noopener')" style="width:fit-content;margin-top:auto;">Book Now →</button>
+            <button class="btn btn-primary btn-sm" onclick="window.open(window.VN_BOOKING_URL || 'https://booking.galaxyaccess.us/victoria349', '_blank', 'noopener')" style="width:fit-content;margin-top:auto;">Book Now →</button>
           </div>
           <div class="c-card reveal" style="transition-delay:.15s">
             <div class="c-icon">📍</div>
@@ -886,7 +887,7 @@
         </div>
         <div class="footer-col">
           <h3>Connect</h3>
-          <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
+          <a data-book href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
           <a href="https://www.tiktok.com/@victorianailssouthelgin" rel="noopener" target="_blank">TikTok</a>
@@ -914,7 +915,7 @@
   <!-- Booking link: open Zota booking page in a new tab -->
   <script>
     window.sgOpenBooking = function () {
-      window.open('https://booking.galaxyaccess.us/victoria349', '_blank', 'noopener');
+      window.open(window.VN_BOOKING_URL || 'https://booking.galaxyaccess.us/victoria349', '_blank', 'noopener');
     };
   </script>
 

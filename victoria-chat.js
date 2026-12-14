@@ -297,7 +297,7 @@
     const row = document.createElement('div');
     row.className = 'vc-slot-row';
     const a = document.createElement('a');
-    a.href = 'https://booking.galaxyaccess.us/victoria349';
+    a.href = window.VN_BOOKING_URL || 'https://booking.galaxyaccess.us/victoria349';
     a.target = '_blank';
     a.rel = 'noopener';
     a.className = 'btn btn-primary btn-sm';
@@ -792,7 +792,7 @@
   var TZ = 'America/Chicago';
   var DAYS_SHOWN = 92;   // the most the chat offers; the posted schedule (bookable_through) usually ends sooner
   var PHONE = '(847) 931-9359';
-  var GALAXY = 'https://booking.galaxyaccess.us/victoria349';
+  var GALAXY = window.VN_BOOKING_URL || 'https://booking.galaxyaccess.us/victoria349';
 
   var st = { known: {}, text: '', through: undefined, services: null, service: null, day: null, slots: [], time: null, tech: null, token: '', tsId: null, wantTime: null, wantDay: null, said: [] };
   var card = null, offer = null;
