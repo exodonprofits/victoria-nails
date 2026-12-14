@@ -8,6 +8,9 @@
     if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace('https://' + location.host + location.pathname + location.search + location.hash);
   </script>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <!-- Preload the hero image (it is the largest thing on the first screen) -->
+  <link rel="preload" as="image" href="images/627189785_18192958141342389_1506933766013420966_n-800.webp" media="(max-width: 620px)" fetchpriority="high"/>
+  <link rel="preload" as="image" href="images/627189785_18192958141342389_1506933766013420966_n-1600.webp" media="(min-width: 621px)" fetchpriority="high"/>
   <meta content="Victoria Nails — luxury nail care in South Elgin, IL. Talk to Victoria, our AI receptionist, book online, or visit us today." name="description"/>
   <meta name="theme-color" content="#e8cfc3"/>
   <title>Victoria Nails | Luxury Nail Care</title>
@@ -138,6 +141,8 @@
   }
   .hero-slide.active { opacity: 1; }
   @media (max-width: 620px) { .hero-slide { background-image: var(--bg-s); } }
+  /* Slides 2-4 load after the page, so they don't compete with the first one */
+  .hero-slide:not(.active):not(.ready) { background-image: none; }
   .hero-overlay {
     position: absolute; inset: 0; z-index: 1;
     pointer-events: none;
@@ -530,6 +535,25 @@
               <a href="tel:+18479319359">(847) 931-9359</a>
               <a href="https://maps.google.com/?q=Victoria+Nails+349+Randall+Rd+South+Elgin+IL" target="_blank" rel="noopener">Directions</a>
             </div>
+            <script>
+  // Runs here, not at the end of the page: setting the chip text before the first
+  // paint keeps the hero from jumping when it changes length
+  (function(){
+    // Open now / closed, from the salon's hours in Chicago time
+    var H={0:[11,16],1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[9,18]};
+    var el=document.getElementById('mkOpen'); if(!el) return;
+    try {
+      var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+      var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.find(function(x){return x.type==='weekday';}).value];
+      var h=+p.find(function(x){return x.type==='hour';}).value, t=H[d];
+      var fmt=function(n){return (n%12||12)+(n<12?'am':'pm');};
+      if(h>=t[0]&&h<t[1]){ el.textContent='Open now · until '+fmt(t[1]); }
+      else { var nd=h<t[0]?d:(d+1)%7; el.textContent='Closed · opens '+(nd===d?'':(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nd]+' '))+fmt(H[nd][0]); el.classList.add('closed'); }
+    } catch(e) { el.textContent='Hours & location'; }
+    document.addEventListener('DOMContentLoaded',function(){ var ask=document.getElementById('mkAsk');
+      if(ask) ask.addEventListener('click',function(){ var l=document.getElementById('vcpLauncher'); if(l) l.click(); }); });
+  })();
+  </script>
             <div class="mk-actions">
               <a class="mk-btn mk-gold" href="https://booking.galaxyaccess.us/victoria349" target="_blank" rel="noopener">Book Now</a>
               <button class="mk-btn mk-ghost" type="button" id="mkAsk"><img class="mk-ask-face" src="images/victoria-avatar.webp" alt="" width="26" height="26"/>Ask Victoria</button>
@@ -563,7 +587,7 @@
         </div>
         <div class="services-grid">
           <article class="sc reveal" style="transition-delay:.05s">
-            <div class="sc-img"><img alt="Manicure" src="images/manicure-478.webp" srcset="images/manicure-400.webp 400w, images/manicure-478.webp 478w" sizes="(max-width: 620px) 170px, 274px"/><div class="sc-lbl">Manicure</div></div>
+            <div class="sc-img"><img loading="lazy" decoding="async" alt="Manicure" src="images/manicure-478.webp" srcset="images/manicure-400.webp 400w, images/manicure-478.webp 478w" sizes="(max-width: 620px) 170px, 274px" width="478" height="477" /><div class="sc-lbl">Manicure</div></div>
             <div class="sc-body">
               <p>Classic and deluxe manicures to keep your hands radiant and flawlessly finished.</p>
               <div class="chip-row"><span class="chip">Classic</span><span class="chip">Gel</span><span class="chip">French</span></div>
@@ -571,7 +595,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.1s">
-            <div class="sc-img"><img alt="Pedicure" src="images/pedicure-800.webp" srcset="images/pedicure-400.webp 400w, images/pedicure-800.webp 800w" sizes="(max-width: 620px) 170px, 274px"/><div class="sc-lbl">Pedicure</div></div>
+            <div class="sc-img"><img loading="lazy" decoding="async" alt="Pedicure" src="images/pedicure-800.webp" srcset="images/pedicure-400.webp 400w, images/pedicure-800.webp 800w" sizes="(max-width: 620px) 170px, 274px" width="800" height="323" /><div class="sc-lbl">Pedicure</div></div>
             <div class="sc-body">
               <p>Indulgent pedicure rituals with premium products and restorative massage.</p>
               <div class="chip-row"><span class="chip">Spa</span><span class="chip">Callus Care</span><span class="chip">Hot Towel</span></div>
@@ -579,7 +603,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.15s">
-            <div class="sc-img"><img alt="Enhancements" src="images/509742562_18359055826144778_7584536179642383889_n-800.webp" srcset="images/509742562_18359055826144778_7584536179642383889_n-400.webp 400w, images/509742562_18359055826144778_7584536179642383889_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px"/><div class="sc-lbl">Enhancements</div></div>
+            <div class="sc-img"><img loading="lazy" decoding="async" alt="Enhancements" src="images/509742562_18359055826144778_7584536179642383889_n-800.webp" srcset="images/509742562_18359055826144778_7584536179642383889_n-400.webp 400w, images/509742562_18359055826144778_7584536179642383889_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="800" /><div class="sc-lbl">Enhancements</div></div>
             <div class="sc-body">
               <p>Gel, acrylic, dip powder, and bespoke nail art — elegance to bold statement looks.</p>
               <div class="chip-row"><span class="chip">Acrylic</span><span class="chip">Dip</span><span class="chip">Nail Art</span></div>
@@ -587,7 +611,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.2s">
-            <div class="sc-img"><img alt="Waxing" src="images/waxing-478.webp" srcset="images/waxing-400.webp 400w, images/waxing-478.webp 478w" sizes="(max-width: 620px) 170px, 274px"/><div class="sc-lbl">Waxing</div></div>
+            <div class="sc-img"><img loading="lazy" decoding="async" alt="Waxing" src="images/waxing-478.webp" srcset="images/waxing-400.webp 400w, images/waxing-478.webp 478w" sizes="(max-width: 620px) 170px, 274px" width="478" height="477" /><div class="sc-lbl">Waxing</div></div>
             <div class="sc-body">
               <p>Gentle, precise waxing for beautifully smooth skin — brows, facial, and body.</p>
               <div class="chip-row"><span class="chip">Brows</span><span class="chip">Face</span><span class="chip">Body</span></div>
@@ -615,14 +639,14 @@
           </div>
         </div>
         <div class="gallery-grid reveal">
-          <div class="g g1"><img alt="Christmas candy cane nails" loading="lazy" src="images/469858612_18336432220144778_8509147941250348687_n-800.webp" srcset="images/469858612_18336432220144778_8509147941250348687_n-400.webp 400w, images/469858612_18336432220144778_8509147941250348687_n-800.webp 800w, images/469858612_18336432220144778_8509147941250348687_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 759px"/></div>
-          <div class="g g2"><img alt="Rose gold glitter coffin" loading="lazy" src="images/616323163_17983519490941278_2792885671280036707_n-800.webp" srcset="images/616323163_17983519490941278_2792885671280036707_n-400.webp 400w, images/616323163_17983519490941278_2792885671280036707_n-800.webp 800w" sizes="(max-width: 620px) 356px, 373px"/></div>
-          <div class="g g3"><img alt="Blue botanical French tips" loading="lazy" src="images/536680583_18365507653144778_196045055992439212_n-800.webp" srcset="images/536680583_18365507653144778_196045055992439212_n-400.webp 400w, images/536680583_18365507653144778_196045055992439212_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px"/></div>
-          <div class="g g4"><img alt="Pink polka dot gel nails" loading="lazy" src="images/522982128_18362199499144778_3526248675514403837_n-800.webp" srcset="images/522982128_18362199499144778_3526248675514403837_n-400.webp 400w, images/522982128_18362199499144778_3526248675514403837_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px"/></div>
-          <div class="g g5"><img alt="Red star gel nails" loading="lazy" src="images/524150801_18362200273144778_8642025132739864632_n-800.webp" srcset="images/524150801_18362200273144778_8642025132739864632_n-400.webp 400w, images/524150801_18362200273144778_8642025132739864632_n-800.webp 800w, images/524150801_18362200273144778_8642025132739864632_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 558px"/></div>
-          <div class="g g6"><img alt="Dark chrome cat-eye nails" loading="lazy" src="images/523494220_10077633299031930_1143960427301651205_n-640.webp" srcset="images/523494220_10077633299031930_1143960427301651205_n-400.webp 400w, images/523494220_10077633299031930_1143960427301651205_n-640.webp 640w" sizes="(max-width: 620px) 356px, 279px"/></div>
-          <div class="g g7"><img alt="French 3D flower nails" loading="lazy" src="images/629104300_18325101058223606_835889720167239434_n-800.webp" srcset="images/629104300_18325101058223606_835889720167239434_n-400.webp 400w, images/629104300_18325101058223606_835889720167239434_n-800.webp 800w" sizes="(max-width: 620px) 356px, 470px"/></div>
-          <div class="g g8"><img alt="White snowflake knit nails" loading="lazy" src="images/627189785_18192958141342389_1506933766013420966_n-800.webp" srcset="images/627189785_18192958141342389_1506933766013420966_n-400.webp 400w, images/627189785_18192958141342389_1506933766013420966_n-800.webp 800w, images/627189785_18192958141342389_1506933766013420966_n-1200.webp 1200w, images/627189785_18192958141342389_1506933766013420966_n-1600.webp 1600w, images/627189785_18192958141342389_1506933766013420966_n-2000.webp 2000w" sizes="(max-width: 620px) 100vw, 100vw"/></div>
+          <div class="g g1"><img alt="Christmas candy cane nails" loading="lazy" src="images/469858612_18336432220144778_8509147941250348687_n-800.webp" srcset="images/469858612_18336432220144778_8509147941250348687_n-400.webp 400w, images/469858612_18336432220144778_8509147941250348687_n-800.webp 800w, images/469858612_18336432220144778_8509147941250348687_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 759px" width="800" height="800" /></div>
+          <div class="g g2"><img alt="Rose gold glitter coffin" loading="lazy" src="images/616323163_17983519490941278_2792885671280036707_n-800.webp" srcset="images/616323163_17983519490941278_2792885671280036707_n-400.webp 400w, images/616323163_17983519490941278_2792885671280036707_n-800.webp 800w" sizes="(max-width: 620px) 356px, 373px" width="800" height="1000" /></div>
+          <div class="g g3"><img alt="Blue botanical French tips" loading="lazy" src="images/536680583_18365507653144778_196045055992439212_n-800.webp" srcset="images/536680583_18365507653144778_196045055992439212_n-400.webp 400w, images/536680583_18365507653144778_196045055992439212_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="800" /></div>
+          <div class="g g4"><img alt="Pink polka dot gel nails" loading="lazy" src="images/522982128_18362199499144778_3526248675514403837_n-800.webp" srcset="images/522982128_18362199499144778_3526248675514403837_n-400.webp 400w, images/522982128_18362199499144778_3526248675514403837_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="802" /></div>
+          <div class="g g5"><img alt="Red star gel nails" loading="lazy" src="images/524150801_18362200273144778_8642025132739864632_n-800.webp" srcset="images/524150801_18362200273144778_8642025132739864632_n-400.webp 400w, images/524150801_18362200273144778_8642025132739864632_n-800.webp 800w, images/524150801_18362200273144778_8642025132739864632_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 558px" width="800" height="802" /></div>
+          <div class="g g6"><img alt="Dark chrome cat-eye nails" loading="lazy" src="images/523494220_10077633299031930_1143960427301651205_n-640.webp" srcset="images/523494220_10077633299031930_1143960427301651205_n-400.webp 400w, images/523494220_10077633299031930_1143960427301651205_n-640.webp 640w" sizes="(max-width: 620px) 356px, 279px" width="640" height="852" /></div>
+          <div class="g g7"><img alt="French 3D flower nails" loading="lazy" src="images/629104300_18325101058223606_835889720167239434_n-800.webp" srcset="images/629104300_18325101058223606_835889720167239434_n-400.webp 400w, images/629104300_18325101058223606_835889720167239434_n-800.webp 800w" sizes="(max-width: 620px) 356px, 470px" width="800" height="1000" /></div>
+          <div class="g g8"><img alt="White snowflake knit nails" loading="lazy" src="images/627189785_18192958141342389_1506933766013420966_n-800.webp" srcset="images/627189785_18192958141342389_1506933766013420966_n-400.webp 400w, images/627189785_18192958141342389_1506933766013420966_n-800.webp 800w, images/627189785_18192958141342389_1506933766013420966_n-1200.webp 1200w, images/627189785_18192958141342389_1506933766013420966_n-1600.webp 1600w, images/627189785_18192958141342389_1506933766013420966_n-2000.webp 2000w" sizes="(max-width: 620px) 100vw, 100vw" width="800" height="800" /></div>
         </div>
         <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px;">
           <a class="btn btn-primary" href="gallery.html">View Full Gallery</a>
@@ -799,6 +823,7 @@
 
     /* ══ Photo slideshow ══ */
     const pSlides = document.querySelectorAll('.hero-slide');
+    window.addEventListener('load', () => pSlides.forEach(sl => sl.classList.add('ready')));
     const pDots   = document.querySelectorAll('.hero-dot');
     let pCur = 0, pTimer;
     function pGoTo(n) {
@@ -877,22 +902,5 @@
   <!-- Victoria chat bubble: victoria-chat.js (shared with the other pages) -->
   <script src="victoria-chat.js" data-page="home" data-auto-open="no"></script>
 
-  <script>
-  (function(){
-    // Open now / closed, from the salon's hours in Chicago time
-    var H={0:[11,16],1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[9,18]};
-    var el=document.getElementById('mkOpen'); if(!el) return;
-    try {
-      var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
-      var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.find(function(x){return x.type==='weekday';}).value];
-      var h=+p.find(function(x){return x.type==='hour';}).value, t=H[d];
-      var fmt=function(n){return (n%12||12)+(n<12?'am':'pm');};
-      if(h>=t[0]&&h<t[1]){ el.textContent='Open now · until '+fmt(t[1]); }
-      else { var nd=h<t[0]?d:(d+1)%7; el.textContent='Closed · opens '+(nd===d?'':(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nd]+' '))+fmt(H[nd][0]); el.classList.add('closed'); }
-    } catch(e) { el.textContent='Hours & location'; }
-    var ask=document.getElementById('mkAsk');
-    if(ask) ask.addEventListener('click',function(){ var l=document.getElementById('vcpLauncher'); if(l) l.click(); });
-  })();
-  </script>
 </body>
 </html>

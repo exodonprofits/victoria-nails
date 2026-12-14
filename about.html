@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <!-- Preload the hero image (it is the largest thing on the first screen) -->
+  <link rel="preload" as="image" href="images/469943597_18336432232144778_3129587160119934405_n-800.webp" media="(max-width: 620px)" fetchpriority="high"/>
+  <link rel="preload" as="image" href="images/469943597_18336432232144778_3129587160119934405_n-1440.webp" media="(min-width: 621px)" fetchpriority="high"/>
   <meta content="Meet the talented team at Victoria Nails Salon in South Elgin, IL. Skilled nail technicians dedicated to exceptional service." name="description"/>
   <title>About Us | Victoria Nails Salon</title>
 
@@ -435,10 +438,10 @@
           <div class="about-image-wrap reveal">
             <img class="about-main-img"
               src="images/469858612_18336432220144778_8509147941250348687_n-800.webp" srcset="images/469858612_18336432220144778_8509147941250348687_n-400.webp 400w, images/469858612_18336432220144778_8509147941250348687_n-800.webp 800w, images/469858612_18336432220144778_8509147941250348687_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 759px"
-              alt="Holiday nail art by Victoria Nails"/>
-            <img class="about-accent-img"
+              alt="Holiday nail art by Victoria Nails" width="800" height="800" />
+            <img loading="lazy" decoding="async" class="about-accent-img"
               src="images/490995501_18352015072144778_1071678050029813891_n-800.webp" srcset="images/490995501_18352015072144778_1071678050029813891_n-400.webp 400w, images/490995501_18352015072144778_1071678050029813891_n-800.webp 800w" sizes="(max-width: 620px) 303px, 303px"
-              alt="Floral nail art close-up by Victoria Nails"/>
+              alt="Floral nail art close-up by Victoria Nails" width="800" height="800" />
           </div>
           <div class="about-text reveal" style="transition-delay:.1s">
             <div class="section-label">Our Story</div>
