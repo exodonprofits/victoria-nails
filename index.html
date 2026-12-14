@@ -290,6 +290,8 @@
   .rev-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold-pale); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: .86rem; color: var(--gold); flex-shrink: 0; }
   .rev-name { font-size: .79rem; font-weight: 500; color: var(--charcoal); }
   .rev-source { font-size: .67rem; color: var(--muted); margin-top: 1px; }
+  .rev-rating { margin-top: 10px; font-size: .9rem; color: var(--ink); }
+  .rev-rating a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   /* ═══════════════════════════════════════
      GIFT CARDS — compact
@@ -634,6 +636,8 @@
           <div>
             <div class="section-eyebrow">Client Stories</div>
             <h2>What They Say</h2>
+            <!-- Rating from the Google Places API, checked 2026-12-14; update when it changes -->
+            <p class="rev-rating"><a href="https://maps.google.com/?cid=15837423226954492191" target="_blank" rel="noopener">4.4★ from 446 Google reviews</a></p>
           </div>
           <a class="btn btn-ghost btn-sm" href="reviews.html">All Reviews →</a>
         </div>
