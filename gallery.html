@@ -12,9 +12,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"/></noscript>
 
   <style>
+    /* Fallback fonts sized to match Cormorant Garamond and Jost (size-adjust), so the
+       page doesn't jump when the web fonts arrive. Metrics from the font files, Dec 14. */
+    @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
     :root{
       --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
@@ -30,8 +35,8 @@
     }
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
-    body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
-    h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
+    body{font-family:'Jost','Jost Fallback',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
+    h1,h2,h3,h4{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
     h1{font-size:clamp(2.4rem,4.5vw,3.8rem);letter-spacing:-.01em;}
     h2{font-size:clamp(1.8rem,2.8vw,2.7rem);letter-spacing:-.01em;}
     h3{font-size:clamp(1.15rem,1.6vw,1.4rem);}
@@ -62,14 +67,14 @@
     .brand:hover{background:rgba(184,149,106,.08);}
     .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:var(--shadow-gold);background:var(--ivory);}
     .brand-text{display:flex;flex-direction:column;gap:2px;}
-    .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
+    .brand-name{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
     .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
     .nav-links{display:flex;align-items:center;gap:2px;}
     .nav-links a{padding:9px 14px;border-radius:8px;font-size:.88rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);transition:background var(--transition),color var(--transition);}
     .nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(184,149,106,.08);}
     .nav-cta{display:flex;align-items:center;gap:10px;}
 
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
     .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow-gold);}
     .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
     .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
@@ -119,7 +124,7 @@
 
     /* Filter tabs */
     .filter-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:clamp(12px,2vw,20px) 0 clamp(24px,3vw,36px);}
-    .filter-btn{padding:9px 22px;border-radius:999px;border:1.5px solid var(--border);background:transparent;font-family:'Jost',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-gray);cursor:pointer;transition:background var(--transition),border-color var(--transition),color var(--transition),transform var(--transition);}
+    .filter-btn{padding:9px 22px;border-radius:999px;border:1.5px solid var(--border);background:transparent;font-family:'Jost','Jost Fallback',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-gray);cursor:pointer;transition:background var(--transition),border-color var(--transition),color var(--transition),transform var(--transition);}
     .filter-btn:hover{transform:translateY(-1px);}
     .filter-btn.active,
     .filter-btn:hover{background:var(--gold);border-color:var(--gold);color:#fff;}
@@ -136,7 +141,7 @@
 
     .gm-item-overlay{position:absolute;bottom:0;left:0;right:0;padding:28px 16px 14px;background:linear-gradient(to top,rgba(52,33,19,.82) 0%,transparent 100%);opacity:0;transition:opacity .3s;z-index:2;}
     .gm-item:hover .gm-item-overlay{opacity:1;}
-    .gm-item-label{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:#fff;font-weight:500;line-height:1.2;}
+    .gm-item-label{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.05rem;color:#fff;font-weight:500;line-height:1.2;}
     .gm-item-tag{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);margin-top:4px;}
 
     .gallery-more{text-align:center;padding-top:8px;}
@@ -169,9 +174,9 @@
     /* Footer */
     footer{background:var(--charcoal);color:rgba(252,245,235,.88);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
-    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
+    .footer-logo{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
     .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col h4{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
     .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
     .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
@@ -188,7 +193,7 @@
     .lightbox img{max-width:100%;max-height:82vh;border-radius:var(--radius-lg);object-fit:contain;box-shadow:0 32px 80px rgba(0,0,0,.6);}
     .lightbox-close{position:fixed;top:18px;right:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:9010;}
     .lightbox-close:hover{background:rgba(255,255,255,.22);}
-    .lightbox-caption{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:rgba(252,245,235,.88);letter-spacing:.04em;white-space:nowrap;}
+    .lightbox-caption{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.05rem;color:rgba(252,245,235,.88);letter-spacing:.04em;white-space:nowrap;}
     .lightbox-arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:9010;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
     .lightbox-arrow:hover{background:rgba(255,255,255,.22);}
     .lightbox-prev{left:16px;}
@@ -319,7 +324,7 @@
           </div>
 
           <div class="gm-item" data-category="gel nail-art" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/470629646_18337705639144778_5624896891436026261_n-800.webp" srcset="images/470629646_18337705639144778_5624896891436026261_n-400.webp 400w, images/470629646_18337705639144778_5624896891436026261_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/470629646_18337705639144778_5624896891436026261_n-800.webp" alt="Blue chrome almond nails with floral vines" loading="lazy" width="800" height="800" />
+            <img src="images/470629646_18337705639144778_5624896891436026261_n-800.webp" srcset="images/470629646_18337705639144778_5624896891436026261_n-400.webp 400w, images/470629646_18337705639144778_5624896891436026261_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/470629646_18337705639144778_5624896891436026261_n-800.webp" alt="Blue chrome almond nails with floral vines" loading="lazy" fetchpriority="low" width="800" height="800" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Blue Chrome Vines</div>
               <div class="gm-item-tag">Gel · Nail Art</div>
@@ -327,7 +332,7 @@
           </div>
 
           <div class="gm-item" data-category="manicure gel" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/494742323_18352891606144778_1100083571970231908_n-800.webp" srcset="images/494742323_18352891606144778_1100083571970231908_n-800.webp 800w, images/494742323_18352891606144778_1100083571970231908_n-1600.webp 1600w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/494742323_18352891606144778_1100083571970231908_n-1600.webp" alt="Sheer pearl glass almond nails" loading="lazy" width="800" height="1422" />
+            <img src="images/494742323_18352891606144778_1100083571970231908_n-800.webp" srcset="images/494742323_18352891606144778_1100083571970231908_n-800.webp 800w, images/494742323_18352891606144778_1100083571970231908_n-1600.webp 1600w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/494742323_18352891606144778_1100083571970231908_n-1600.webp" alt="Sheer pearl glass almond nails" loading="lazy" fetchpriority="low" width="800" height="1422" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Glass Pearl</div>
               <div class="gm-item-tag">Gel · Manicure</div>
@@ -335,7 +340,7 @@
           </div>
 
           <div class="gm-item" data-category="gel" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/497194434_18353988445144778_1697815634990731622_n-800.webp" srcset="images/497194434_18353988445144778_1697815634990731622_n-400.webp 400w, images/497194434_18353988445144778_1697815634990731622_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" data-full="images/497194434_18353988445144778_1697815634990731622_n-800.webp" alt="Baby blue cat-eye almond nails" loading="lazy" width="800" height="800" />
+            <img src="images/497194434_18353988445144778_1697815634990731622_n-800.webp" srcset="images/497194434_18353988445144778_1697815634990731622_n-400.webp 400w, images/497194434_18353988445144778_1697815634990731622_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" data-full="images/497194434_18353988445144778_1697815634990731622_n-800.webp" alt="Baby blue cat-eye almond nails" loading="lazy" fetchpriority="low" width="800" height="800" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Baby Blue Cat Eye</div>
               <div class="gm-item-tag">Gel · Chrome</div>
@@ -343,7 +348,7 @@
           </div>
 
           <div class="gm-item" data-category="nail-art" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/501446813_18355554424144778_66406593722821107_n-800.webp" srcset="images/501446813_18355554424144778_66406593722821107_n-400.webp 400w, images/501446813_18355554424144778_66406593722821107_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/501446813_18355554424144778_66406593722821107_n-800.webp" alt="Blue marble ocean nails with pearls and gold stars" loading="lazy" width="800" height="800" />
+            <img src="images/501446813_18355554424144778_66406593722821107_n-800.webp" srcset="images/501446813_18355554424144778_66406593722821107_n-400.webp 400w, images/501446813_18355554424144778_66406593722821107_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/501446813_18355554424144778_66406593722821107_n-800.webp" alt="Blue marble ocean nails with pearls and gold stars" loading="lazy" fetchpriority="low" width="800" height="800" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Ocean Marble</div>
               <div class="gm-item-tag">Nail Art</div>
@@ -351,7 +356,7 @@
           </div>
 
           <div class="gm-item" data-category="nail-art manicure" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/503115939_1022334290083870_6689800538857192807_n-800.webp" srcset="images/503115939_1022334290083870_6689800538857192807_n-400.webp 400w, images/503115939_1022334290083870_6689800538857192807_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/503115939_1022334290083870_6689800538857192807_n-800.webp" alt="Blue floral design on white almond nails" width="800" height="1422" />
+            <img loading="lazy" fetchpriority="low" decoding="async" src="images/503115939_1022334290083870_6689800538857192807_n-800.webp" srcset="images/503115939_1022334290083870_6689800538857192807_n-400.webp 400w, images/503115939_1022334290083870_6689800538857192807_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/503115939_1022334290083870_6689800538857192807_n-800.webp" alt="Blue floral design on white almond nails" width="800" height="1422" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Blue Floral</div>
               <div class="gm-item-tag">Nail Art · Manicure</div>
@@ -359,7 +364,7 @@
           </div>
 
           <div class="gm-item" data-category="nail-art seasonal" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/509742562_18359055826144778_7584536179642383889_n-800.webp" srcset="images/509742562_18359055826144778_7584536179642383889_n-400.webp 400w, images/509742562_18359055826144778_7584536179642383889_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/509742562_18359055826144778_7584536179642383889_n-800.webp" alt="4th of July patriotic multi-design nail art" loading="lazy" width="800" height="800" />
+            <img src="images/509742562_18359055826144778_7584536179642383889_n-800.webp" srcset="images/509742562_18359055826144778_7584536179642383889_n-400.webp 400w, images/509742562_18359055826144778_7584536179642383889_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/509742562_18359055826144778_7584536179642383889_n-800.webp" alt="4th of July patriotic multi-design nail art" loading="lazy" fetchpriority="low" width="800" height="800" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Patriotic Set</div>
               <div class="gm-item-tag">Nail Art · Seasonal</div>
@@ -367,7 +372,7 @@
           </div>
 
           <div class="gm-item" data-category="nail-art" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/510426716_18359476231144778_5040660657753537392_n-800.webp" srcset="images/510426716_18359476231144778_5040660657753537392_n-400.webp 400w, images/510426716_18359476231144778_5040660657753537392_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/510426716_18359476231144778_5040660657753537392_n-800.webp" alt="Blue ocean seashell and starfish nail art" loading="lazy" width="800" height="799" />
+            <img src="images/510426716_18359476231144778_5040660657753537392_n-800.webp" srcset="images/510426716_18359476231144778_5040660657753537392_n-400.webp 400w, images/510426716_18359476231144778_5040660657753537392_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/510426716_18359476231144778_5040660657753537392_n-800.webp" alt="Blue ocean seashell and starfish nail art" loading="lazy" fetchpriority="low" width="800" height="799" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Ocean &amp; Starfish</div>
               <div class="gm-item-tag">Nail Art</div>
@@ -375,7 +380,7 @@
           </div>
 
           <div class="gm-item" data-category="manicure" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/513885269_18359164537144778_1664876831275454162_n-800.webp" srcset="images/513885269_18359164537144778_1664876831275454162_n-400.webp 400w, images/513885269_18359164537144778_1664876831275454162_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/513885269_18359164537144778_1664876831275454162_n-800.webp" alt="Pink polka dot square gel nails" loading="lazy" width="800" height="800" />
+            <img src="images/513885269_18359164537144778_1664876831275454162_n-800.webp" srcset="images/513885269_18359164537144778_1664876831275454162_n-400.webp 400w, images/513885269_18359164537144778_1664876831275454162_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/513885269_18359164537144778_1664876831275454162_n-800.webp" alt="Pink polka dot square gel nails" loading="lazy" fetchpriority="low" width="800" height="800" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Pink Polka Dots</div>
               <div class="gm-item-tag">Manicure</div>
@@ -383,7 +388,7 @@
           </div>
 
           <div class="gm-item" data-category="gel" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/522982128_18362199499144778_3526248675514403837_n-800.webp" srcset="images/522982128_18362199499144778_3526248675514403837_n-400.webp 400w, images/522982128_18362199499144778_3526248675514403837_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/522982128_18362199499144778_3526248675514403837_n-800.webp" alt="Dark multi-chrome cat-eye galaxy gel nails" loading="lazy" width="800" height="802" />
+            <img src="images/522982128_18362199499144778_3526248675514403837_n-800.webp" srcset="images/522982128_18362199499144778_3526248675514403837_n-400.webp 400w, images/522982128_18362199499144778_3526248675514403837_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/522982128_18362199499144778_3526248675514403837_n-800.webp" alt="Dark multi-chrome cat-eye galaxy gel nails" loading="lazy" fetchpriority="low" width="800" height="802" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Galaxy Cat Eye</div>
               <div class="gm-item-tag">Gel · Chrome</div>
@@ -391,7 +396,7 @@
           </div>
 
           <div class="gm-item" data-category="manicure gel" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/523494220_10077633299031930_1143960427301651205_n-640.webp" srcset="images/523494220_10077633299031930_1143960427301651205_n-400.webp 400w, images/523494220_10077633299031930_1143960427301651205_n-640.webp 640w" sizes="(max-width: 620px) 356px, 279px" data-full="images/523494220_10077633299031930_1143960427301651205_n-640.webp" alt="Red gel almond nails with white stars" width="640" height="852" />
+            <img loading="lazy" fetchpriority="low" decoding="async" src="images/523494220_10077633299031930_1143960427301651205_n-640.webp" srcset="images/523494220_10077633299031930_1143960427301651205_n-400.webp 400w, images/523494220_10077633299031930_1143960427301651205_n-640.webp 640w" sizes="(max-width: 620px) 356px, 279px" data-full="images/523494220_10077633299031930_1143960427301651205_n-640.webp" alt="Red gel almond nails with white stars" width="640" height="852" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Red Stars</div>
               <div class="gm-item-tag">Gel · Manicure</div>
@@ -399,7 +404,7 @@
           </div>
 
           <div class="gm-item" data-category="nail-art" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/524150801_18362200273144778_8642025132739864632_n-800.webp" srcset="images/524150801_18362200273144778_8642025132739864632_n-400.webp 400w, images/524150801_18362200273144778_8642025132739864632_n-800.webp 800w, images/524150801_18362200273144778_8642025132739864632_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 558px" data-full="images/524150801_18362200273144778_8642025132739864632_n-1200.webp" alt="Red mixed nail art with star and zebra print" loading="lazy" width="800" height="802" />
+            <img src="images/524150801_18362200273144778_8642025132739864632_n-800.webp" srcset="images/524150801_18362200273144778_8642025132739864632_n-400.webp 400w, images/524150801_18362200273144778_8642025132739864632_n-800.webp 800w, images/524150801_18362200273144778_8642025132739864632_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 558px" data-full="images/524150801_18362200273144778_8642025132739864632_n-1200.webp" alt="Red mixed nail art with star and zebra print" loading="lazy" fetchpriority="low" width="800" height="802" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Bold Red Mix</div>
               <div class="gm-item-tag">Nail Art</div>
@@ -407,7 +412,7 @@
           </div>
 
           <div class="gm-item" data-category="nail-art manicure" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/536680583_18365507653144778_196045055992439212_n-800.webp" srcset="images/536680583_18365507653144778_196045055992439212_n-400.webp 400w, images/536680583_18365507653144778_196045055992439212_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/536680583_18365507653144778_196045055992439212_n-800.webp" alt="Blue French tips with green botanical vines" loading="lazy" width="800" height="800" />
+            <img src="images/536680583_18365507653144778_196045055992439212_n-800.webp" srcset="images/536680583_18365507653144778_196045055992439212_n-400.webp 400w, images/536680583_18365507653144778_196045055992439212_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/536680583_18365507653144778_196045055992439212_n-800.webp" alt="Blue French tips with green botanical vines" loading="lazy" fetchpriority="low" width="800" height="800" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Botanical French</div>
               <div class="gm-item-tag">Nail Art · Manicure</div>
@@ -415,7 +420,7 @@
           </div>
 
           <div class="gm-item" data-category="gel nail-art" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/616323163_17983519490941278_2792885671280036707_n-800.webp" srcset="images/616323163_17983519490941278_2792885671280036707_n-400.webp 400w, images/616323163_17983519490941278_2792885671280036707_n-800.webp 800w" sizes="(max-width: 620px) 356px, 373px" data-full="images/616323163_17983519490941278_2792885671280036707_n-800.webp" alt="Rose gold glitter coffin nails" loading="lazy" width="800" height="1000" />
+            <img src="images/616323163_17983519490941278_2792885671280036707_n-800.webp" srcset="images/616323163_17983519490941278_2792885671280036707_n-400.webp 400w, images/616323163_17983519490941278_2792885671280036707_n-800.webp 800w" sizes="(max-width: 620px) 356px, 373px" data-full="images/616323163_17983519490941278_2792885671280036707_n-800.webp" alt="Rose gold glitter coffin nails" loading="lazy" fetchpriority="low" width="800" height="1000" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Rose Gold Glitter</div>
               <div class="gm-item-tag">Gel · Nail Art</div>
@@ -423,7 +428,7 @@
           </div>
 
           <div class="gm-item" data-category="manicure gel" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/621448994_18067469135200206_6481738371429020899_n-800.webp" srcset="images/621448994_18067469135200206_6481738371429020899_n-400.webp 400w, images/621448994_18067469135200206_6481738371429020899_n-800.webp 800w, images/621448994_18067469135200206_6481738371429020899_n-1200.webp 1200w, images/621448994_18067469135200206_6481738371429020899_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/621448994_18067469135200206_6481738371429020899_n-1440.webp" alt="Bold red almond gel nails" loading="lazy" width="800" height="844" />
+            <img src="images/621448994_18067469135200206_6481738371429020899_n-800.webp" srcset="images/621448994_18067469135200206_6481738371429020899_n-400.webp 400w, images/621448994_18067469135200206_6481738371429020899_n-800.webp 800w, images/621448994_18067469135200206_6481738371429020899_n-1200.webp 1200w, images/621448994_18067469135200206_6481738371429020899_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/621448994_18067469135200206_6481738371429020899_n-1440.webp" alt="Bold red almond gel nails" loading="lazy" fetchpriority="low" width="800" height="844" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Bold Red</div>
               <div class="gm-item-tag">Gel · Manicure</div>
@@ -431,7 +436,7 @@
           </div>
 
           <div class="gm-item" data-category="seasonal nail-art" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/622741997_18038123933721288_9135156174576298987_n-800.webp" srcset="images/622741997_18038123933721288_9135156174576298987_n-800.webp 800w, images/622741997_18038123933721288_9135156174576298987_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/622741997_18038123933721288_9135156174576298987_n-1440.webp" alt="Christmas plaid and snowflake coffin nails with poinsettias" width="800" height="856" />
+            <img loading="lazy" fetchpriority="low" decoding="async" src="images/622741997_18038123933721288_9135156174576298987_n-800.webp" srcset="images/622741997_18038123933721288_9135156174576298987_n-800.webp 800w, images/622741997_18038123933721288_9135156174576298987_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/622741997_18038123933721288_9135156174576298987_n-1440.webp" alt="Christmas plaid and snowflake coffin nails with poinsettias" width="800" height="856" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Holiday Plaid</div>
               <div class="gm-item-tag">Seasonal · Nail Art</div>
@@ -439,7 +444,7 @@
           </div>
 
           <div class="gm-item" data-category="seasonal nail-art" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/622760995_18110262514638030_4182652389593374442_n-800.webp" srcset="images/622760995_18110262514638030_4182652389593374442_n-800.webp 800w, images/622760995_18110262514638030_4182652389593374442_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/622760995_18110262514638030_4182652389593374442_n-1440.webp" alt="Matte black snowflake coffin nails" loading="lazy" width="800" height="814" />
+            <img src="images/622760995_18110262514638030_4182652389593374442_n-800.webp" srcset="images/622760995_18110262514638030_4182652389593374442_n-800.webp 800w, images/622760995_18110262514638030_4182652389593374442_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/622760995_18110262514638030_4182652389593374442_n-1440.webp" alt="Matte black snowflake coffin nails" loading="lazy" fetchpriority="low" width="800" height="814" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Matte Snowflakes</div>
               <div class="gm-item-tag">Seasonal · Nail Art</div>
@@ -447,7 +452,7 @@
           </div>
 
           <div class="gm-item" data-category="gel manicure" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/624839093_18055489874397454_2800754276788601732_n-800.webp" srcset="images/624839093_18055489874397454_2800754276788601732_n-400.webp 400w, images/624839093_18055489874397454_2800754276788601732_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/624839093_18055489874397454_2800754276788601732_n-800.webp" alt="Cobalt blue almond nails with silver wave lines" loading="lazy" width="800" height="870" />
+            <img src="images/624839093_18055489874397454_2800754276788601732_n-800.webp" srcset="images/624839093_18055489874397454_2800754276788601732_n-400.webp 400w, images/624839093_18055489874397454_2800754276788601732_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/624839093_18055489874397454_2800754276788601732_n-800.webp" alt="Cobalt blue almond nails with silver wave lines" loading="lazy" fetchpriority="low" width="800" height="870" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Cobalt &amp; Silver</div>
               <div class="gm-item-tag">Gel · Manicure</div>
@@ -455,7 +460,7 @@
           </div>
 
           <div class="gm-item" data-category="manicure" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/626426465_18129598354522672_2021380477621963883_n-800.webp" srcset="images/626426465_18129598354522672_2021380477621963883_n-400.webp 400w, images/626426465_18129598354522672_2021380477621963883_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/626426465_18129598354522672_2021380477621963883_n-800.webp" alt="Orange ombré coffin nails" loading="lazy" width="800" height="929" />
+            <img src="images/626426465_18129598354522672_2021380477621963883_n-800.webp" srcset="images/626426465_18129598354522672_2021380477621963883_n-400.webp 400w, images/626426465_18129598354522672_2021380477621963883_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" data-full="images/626426465_18129598354522672_2021380477621963883_n-800.webp" alt="Orange ombré coffin nails" loading="lazy" fetchpriority="low" width="800" height="929" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Sunset Ombré</div>
               <div class="gm-item-tag">Manicure</div>
@@ -463,7 +468,7 @@
           </div>
 
           <div class="gm-item" data-category="seasonal nail-art" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/627189785_18192958141342389_1506933766013420966_n-800.webp" srcset="images/627189785_18192958141342389_1506933766013420966_n-400.webp 400w, images/627189785_18192958141342389_1506933766013420966_n-800.webp 800w, images/627189785_18192958141342389_1506933766013420966_n-1200.webp 1200w, images/627189785_18192958141342389_1506933766013420966_n-1600.webp 1600w, images/627189785_18192958141342389_1506933766013420966_n-2000.webp 2000w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/627189785_18192958141342389_1506933766013420966_n-2000.webp" alt="White snowflake knit pattern coffin nails" loading="lazy" width="800" height="800" />
+            <img src="images/627189785_18192958141342389_1506933766013420966_n-800.webp" srcset="images/627189785_18192958141342389_1506933766013420966_n-400.webp 400w, images/627189785_18192958141342389_1506933766013420966_n-800.webp 800w, images/627189785_18192958141342389_1506933766013420966_n-1200.webp 1200w, images/627189785_18192958141342389_1506933766013420966_n-1600.webp 1600w, images/627189785_18192958141342389_1506933766013420966_n-2000.webp 2000w" sizes="(max-width: 620px) 100vw, 100vw" data-full="images/627189785_18192958141342389_1506933766013420966_n-2000.webp" alt="White snowflake knit pattern coffin nails" loading="lazy" fetchpriority="low" width="800" height="800" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">Winter Knit</div>
               <div class="gm-item-tag">Seasonal · Nail Art</div>
@@ -471,7 +476,7 @@
           </div>
 
           <div class="gm-item" data-category="nail-art manicure" tabindex="0" role="button" aria-label="Open photo">
-            <img src="images/629104300_18325101058223606_835889720167239434_n-800.webp" srcset="images/629104300_18325101058223606_835889720167239434_n-400.webp 400w, images/629104300_18325101058223606_835889720167239434_n-800.webp 800w" sizes="(max-width: 620px) 356px, 470px" data-full="images/629104300_18325101058223606_835889720167239434_n-800.webp" alt="French tip coffin nails with 3D flowers" loading="lazy" width="800" height="1000" />
+            <img src="images/629104300_18325101058223606_835889720167239434_n-800.webp" srcset="images/629104300_18325101058223606_835889720167239434_n-400.webp 400w, images/629104300_18325101058223606_835889720167239434_n-800.webp 800w" sizes="(max-width: 620px) 356px, 470px" data-full="images/629104300_18325101058223606_835889720167239434_n-800.webp" alt="French tip coffin nails with 3D flowers" loading="lazy" fetchpriority="low" width="800" height="1000" />
             <div class="gm-item-overlay">
               <div class="gm-item-label">3D Floral French</div>
               <div class="gm-item-tag">Nail Art · Manicure</div>

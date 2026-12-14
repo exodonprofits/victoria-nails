@@ -17,9 +17,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"/></noscript>
 
   <style>
+    /* Fallback fonts sized to match Cormorant Garamond and Jost (size-adjust), so the
+       page doesn't jump when the web fonts arrive. Metrics from the font files, Dec 14. */
+    @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
   /* ═══════════════════════════════════════
      DESIGN TOKENS
   ═══════════════════════════════════════ */
@@ -49,12 +54,12 @@
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Jost',sans-serif;
+    font-family:'Jost','Jost Fallback',sans-serif;
     color:var(--ink);background:var(--cream);
     line-height:1.65;-webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.08;color:var(--charcoal);}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-weight:400;line-height:1.08;color:var(--charcoal);}
   h1{font-size:clamp(2.6rem,5vw,4.8rem);letter-spacing:-.02em;}
   h2{font-size:clamp(1.9rem,3vw,3rem);letter-spacing:-.01em;}
   h3{font-size:clamp(1.2rem,2vw,1.65rem);}
@@ -88,7 +93,7 @@
   .brand:hover{background:rgba(184,149,106,.07);}
   .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:0 8px 32px rgba(184,149,106,.22);background:var(--ivory);}
   .brand-text{display:flex;flex-direction:column;gap:1px;}
-  .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
+  .brand-name{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
   .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
   .nav-links{display:flex;align-items:center;gap:2px;}
   .nav-links a{padding:9px 14px;border-radius:8px;font-size:.88rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);transition:background var(--ease),color var(--ease);}
@@ -96,7 +101,7 @@
   .nav-cta{display:flex;align-items:center;gap:9px;}
 
   /* Buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--ease),transform var(--ease),box-shadow var(--ease),color var(--ease),border-color var(--ease);user-select:none;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--ease),transform var(--ease),box-shadow var(--ease),color var(--ease),border-color var(--ease);user-select:none;}
   .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:0 5px 20px rgba(184,149,106,.28);}
   .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 10px 32px rgba(184,149,106,.36);}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
@@ -178,7 +183,7 @@
   .hero-tagline { color: #fff; }
   .hero-tagline h2 {
     color: #fff;   /* the site-wide heading color made it dark-on-dark */
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif;
     font-size: clamp(1.5rem,2.8vw,2.4rem);
     font-weight: 300; line-height: 1.15;
     text-shadow: 0 3px 18px rgba(0,0,0,.35);
@@ -255,7 +260,7 @@
   .sc-img img { height: 100%; object-fit: cover; transition: transform .7s ease; }
   .sc:hover .sc-img img { transform: scale(1.06); }
   .sc-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(52,33,19,.52) 0%, transparent 52%); }
-  .sc-lbl { position: absolute; bottom: 13px; left: 15px; z-index: 2; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: #fff; font-weight: 400; text-shadow: 0 2px 10px rgba(0,0,0,.3); }
+  .sc-lbl { position: absolute; bottom: 13px; left: 15px; z-index: 2; font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.35rem; color: #fff; font-weight: 400; text-shadow: 0 2px 10px rgba(0,0,0,.3); }
   .sc-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
   .sc-body p { font-size: .82rem; line-height: 1.58; flex: 1; }
   .chip-row { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -292,9 +297,9 @@
   .rev { width: 300px; flex-shrink: 0; background: var(--ivory); border: 1px solid var(--border-s); border-radius: var(--rl); padding: 24px 22px; display: flex; flex-direction: column; gap: 13px; transition: transform var(--ease), box-shadow var(--ease); }
   .rev:hover { transform: translateY(-3px); box-shadow: var(--sh-s); }
   .rev-stars { color: var(--gold); font-size: .86rem; letter-spacing: 3px; }
-  .rev-text { font-family: 'Cormorant Garamond', serif; font-size: 1.06rem; font-style: italic; color: var(--charcoal); line-height: 1.62; flex: 1; }
+  .rev-text { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.06rem; font-style: italic; color: var(--charcoal); line-height: 1.62; flex: 1; }
   .rev-author { display: flex; align-items: center; gap: 10px; }
-  .rev-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold-pale); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: .86rem; color: var(--gold); flex-shrink: 0; }
+  .rev-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold-pale); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: .86rem; color: var(--gold); flex-shrink: 0; }
   .rev-name { font-size: .79rem; font-weight: 500; color: var(--charcoal); }
   .rev-source { font-size: .67rem; color: var(--muted); margin-top: 1px; }
   .rev-rating { margin-top: 10px; font-size: .9rem; color: var(--ink); }
@@ -310,8 +315,8 @@
   .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
   .gift-card { background: linear-gradient(135deg,var(--charcoal) 0%,#2c2218 100%); border-radius: var(--rx); padding: 36px; box-shadow: var(--sh-l); color: #fff; position: relative; overflow: hidden; }
   .gift-card::before { content: ''; position: absolute; top:-50px; right:-50px; width:200px; height:200px; background: radial-gradient(circle, rgba(184,149,106,.28) 0%, transparent 70%); }
-  .gc-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; position: relative; z-index: 1; }
-  .gc-amount { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; margin: 18px 0 6px; position: relative; z-index: 1; }
+  .gc-logo { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.3rem; position: relative; z-index: 1; }
+  .gc-amount { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 3.5rem; font-weight: 300; margin: 18px 0 6px; position: relative; z-index: 1; }
   .gc-tag { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-lt); position: relative; z-index: 1; }
   .gc-chips { display: flex; gap: 8px; margin-top: 24px; position: relative; z-index: 1; flex-wrap: wrap; }
   .gc-chip { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); font-size: .74rem; color: rgba(252,245,235,.88); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
@@ -336,7 +341,7 @@
   .c-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: var(--rl); padding: 28px 24px; display: flex; flex-direction: column; gap: 13px; transition: background var(--ease), border-color var(--ease), transform var(--ease); }
   .c-card:hover { background: rgba(255,255,255,.09); border-color: rgba(184,149,106,.28); transform: translateY(-4px); }
   .c-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(184,149,106,.16); border: 1px solid rgba(184,149,106,.24); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-  .c-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: #fff; font-weight: 400; }
+  .c-card h4 { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.25rem; color: #fff; font-weight: 400; }
   .c-card p { font-size: .82rem; color: rgba(252,245,235,.78); line-height: 1.65; }
   .c-card a { color: var(--gold-lt); }
   .c-card a:hover { color: #fff; }
@@ -346,7 +351,7 @@
   ═══════════════════════════════════════ */
   footer { background: var(--charcoal); color: rgba(252,245,235,.78); padding: clamp(36px,4vw,56px) 0 24px; border-top: 1px solid rgba(255,255,255,.06); }
   .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.07); }
-  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: #fff; margin-bottom: 10px; }
+  .footer-logo { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.45rem; color: #fff; margin-bottom: 10px; }
   .footer-brand p { font-size: .8rem; color: rgba(252,245,235,.78); max-width: 28ch; line-height: 1.7; }
   .footer-col h4 { font-size: .65rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light,#d4b896); margin-bottom: 13px; }
   .footer-col a { display: block; font-size: .8rem; color: rgba(252,245,235,.78); margin-bottom: 8px; transition: color .2s; }
@@ -422,7 +427,7 @@
   @media(max-width:620px){ .hero-bottom-inner{flex-direction:column;align-items:flex-start;gap:12px;} .hero-dots{padding-left:2px;} }
 
   /* ── Hero: H1, live open status, call/directions, two actions (no top/bottom bars) ── */
-  .mk-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:300;line-height:1.08;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.35);margin-bottom:8px;}
+  .mk-h1{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:300;line-height:1.08;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.35);margin-bottom:8px;}
   .hero-tagline p{font-size:.9rem;color:rgba(252,245,235,.9);}
   .mk-info{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px;}
   .mk-info a,.mk-open{font-size:.78rem;letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px;text-decoration:none;}
@@ -587,7 +592,7 @@
         </div>
         <div class="services-grid">
           <article class="sc reveal" style="transition-delay:.05s">
-            <div class="sc-img"><img loading="lazy" decoding="async" alt="Manicure" src="images/manicure-478.webp" srcset="images/manicure-400.webp 400w, images/manicure-478.webp 478w" sizes="(max-width: 620px) 170px, 274px" width="478" height="477" /><div class="sc-lbl">Manicure</div></div>
+            <div class="sc-img"><img loading="lazy" fetchpriority="low" decoding="async" alt="Manicure" src="images/manicure-478.webp" srcset="images/manicure-400.webp 400w, images/manicure-478.webp 478w" sizes="(max-width: 620px) 170px, 274px" width="478" height="477" /><div class="sc-lbl">Manicure</div></div>
             <div class="sc-body">
               <p>Classic and deluxe manicures to keep your hands radiant and flawlessly finished.</p>
               <div class="chip-row"><span class="chip">Classic</span><span class="chip">Gel</span><span class="chip">French</span></div>
@@ -595,7 +600,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.1s">
-            <div class="sc-img"><img loading="lazy" decoding="async" alt="Pedicure" src="images/pedicure-800.webp" srcset="images/pedicure-400.webp 400w, images/pedicure-800.webp 800w" sizes="(max-width: 620px) 170px, 274px" width="800" height="323" /><div class="sc-lbl">Pedicure</div></div>
+            <div class="sc-img"><img loading="lazy" fetchpriority="low" decoding="async" alt="Pedicure" src="images/pedicure-800.webp" srcset="images/pedicure-400.webp 400w, images/pedicure-800.webp 800w" sizes="(max-width: 620px) 170px, 274px" width="800" height="323" /><div class="sc-lbl">Pedicure</div></div>
             <div class="sc-body">
               <p>Indulgent pedicure rituals with premium products and restorative massage.</p>
               <div class="chip-row"><span class="chip">Spa</span><span class="chip">Callus Care</span><span class="chip">Hot Towel</span></div>
@@ -603,7 +608,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.15s">
-            <div class="sc-img"><img loading="lazy" decoding="async" alt="Enhancements" src="images/509742562_18359055826144778_7584536179642383889_n-800.webp" srcset="images/509742562_18359055826144778_7584536179642383889_n-400.webp 400w, images/509742562_18359055826144778_7584536179642383889_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="800" /><div class="sc-lbl">Enhancements</div></div>
+            <div class="sc-img"><img loading="lazy" fetchpriority="low" decoding="async" alt="Enhancements" src="images/509742562_18359055826144778_7584536179642383889_n-800.webp" srcset="images/509742562_18359055826144778_7584536179642383889_n-400.webp 400w, images/509742562_18359055826144778_7584536179642383889_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="800" /><div class="sc-lbl">Enhancements</div></div>
             <div class="sc-body">
               <p>Gel, acrylic, dip powder, and bespoke nail art — elegance to bold statement looks.</p>
               <div class="chip-row"><span class="chip">Acrylic</span><span class="chip">Dip</span><span class="chip">Nail Art</span></div>
@@ -611,7 +616,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.2s">
-            <div class="sc-img"><img loading="lazy" decoding="async" alt="Waxing" src="images/waxing-478.webp" srcset="images/waxing-400.webp 400w, images/waxing-478.webp 478w" sizes="(max-width: 620px) 170px, 274px" width="478" height="477" /><div class="sc-lbl">Waxing</div></div>
+            <div class="sc-img"><img loading="lazy" fetchpriority="low" decoding="async" alt="Waxing" src="images/waxing-478.webp" srcset="images/waxing-400.webp 400w, images/waxing-478.webp 478w" sizes="(max-width: 620px) 170px, 274px" width="478" height="477" /><div class="sc-lbl">Waxing</div></div>
             <div class="sc-body">
               <p>Gentle, precise waxing for beautifully smooth skin — brows, facial, and body.</p>
               <div class="chip-row"><span class="chip">Brows</span><span class="chip">Face</span><span class="chip">Body</span></div>
@@ -639,14 +644,14 @@
           </div>
         </div>
         <div class="gallery-grid reveal">
-          <div class="g g1"><img alt="Christmas candy cane nails" loading="lazy" src="images/469858612_18336432220144778_8509147941250348687_n-800.webp" srcset="images/469858612_18336432220144778_8509147941250348687_n-400.webp 400w, images/469858612_18336432220144778_8509147941250348687_n-800.webp 800w, images/469858612_18336432220144778_8509147941250348687_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 759px" width="800" height="800" /></div>
-          <div class="g g2"><img alt="Rose gold glitter coffin" loading="lazy" src="images/616323163_17983519490941278_2792885671280036707_n-800.webp" srcset="images/616323163_17983519490941278_2792885671280036707_n-400.webp 400w, images/616323163_17983519490941278_2792885671280036707_n-800.webp 800w" sizes="(max-width: 620px) 356px, 373px" width="800" height="1000" /></div>
-          <div class="g g3"><img alt="Blue botanical French tips" loading="lazy" src="images/536680583_18365507653144778_196045055992439212_n-800.webp" srcset="images/536680583_18365507653144778_196045055992439212_n-400.webp 400w, images/536680583_18365507653144778_196045055992439212_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="800" /></div>
-          <div class="g g4"><img alt="Pink polka dot gel nails" loading="lazy" src="images/522982128_18362199499144778_3526248675514403837_n-800.webp" srcset="images/522982128_18362199499144778_3526248675514403837_n-400.webp 400w, images/522982128_18362199499144778_3526248675514403837_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="802" /></div>
-          <div class="g g5"><img alt="Red star gel nails" loading="lazy" src="images/524150801_18362200273144778_8642025132739864632_n-800.webp" srcset="images/524150801_18362200273144778_8642025132739864632_n-400.webp 400w, images/524150801_18362200273144778_8642025132739864632_n-800.webp 800w, images/524150801_18362200273144778_8642025132739864632_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 558px" width="800" height="802" /></div>
-          <div class="g g6"><img alt="Dark chrome cat-eye nails" loading="lazy" src="images/523494220_10077633299031930_1143960427301651205_n-640.webp" srcset="images/523494220_10077633299031930_1143960427301651205_n-400.webp 400w, images/523494220_10077633299031930_1143960427301651205_n-640.webp 640w" sizes="(max-width: 620px) 356px, 279px" width="640" height="852" /></div>
-          <div class="g g7"><img alt="French 3D flower nails" loading="lazy" src="images/629104300_18325101058223606_835889720167239434_n-800.webp" srcset="images/629104300_18325101058223606_835889720167239434_n-400.webp 400w, images/629104300_18325101058223606_835889720167239434_n-800.webp 800w" sizes="(max-width: 620px) 356px, 470px" width="800" height="1000" /></div>
-          <div class="g g8"><img alt="White snowflake knit nails" loading="lazy" src="images/627189785_18192958141342389_1506933766013420966_n-800.webp" srcset="images/627189785_18192958141342389_1506933766013420966_n-400.webp 400w, images/627189785_18192958141342389_1506933766013420966_n-800.webp 800w, images/627189785_18192958141342389_1506933766013420966_n-1200.webp 1200w, images/627189785_18192958141342389_1506933766013420966_n-1600.webp 1600w, images/627189785_18192958141342389_1506933766013420966_n-2000.webp 2000w" sizes="(max-width: 620px) 100vw, 100vw" width="800" height="800" /></div>
+          <div class="g g1"><img alt="Christmas candy cane nails" loading="lazy" fetchpriority="low" src="images/469858612_18336432220144778_8509147941250348687_n-800.webp" srcset="images/469858612_18336432220144778_8509147941250348687_n-400.webp 400w, images/469858612_18336432220144778_8509147941250348687_n-800.webp 800w, images/469858612_18336432220144778_8509147941250348687_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 759px" width="800" height="800" /></div>
+          <div class="g g2"><img alt="Rose gold glitter coffin" loading="lazy" fetchpriority="low" src="images/616323163_17983519490941278_2792885671280036707_n-800.webp" srcset="images/616323163_17983519490941278_2792885671280036707_n-400.webp 400w, images/616323163_17983519490941278_2792885671280036707_n-800.webp 800w" sizes="(max-width: 620px) 356px, 373px" width="800" height="1000" /></div>
+          <div class="g g3"><img alt="Blue botanical French tips" loading="lazy" fetchpriority="low" src="images/536680583_18365507653144778_196045055992439212_n-800.webp" srcset="images/536680583_18365507653144778_196045055992439212_n-400.webp 400w, images/536680583_18365507653144778_196045055992439212_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="800" /></div>
+          <div class="g g4"><img alt="Pink polka dot gel nails" loading="lazy" fetchpriority="low" src="images/522982128_18362199499144778_3526248675514403837_n-800.webp" srcset="images/522982128_18362199499144778_3526248675514403837_n-400.webp 400w, images/522982128_18362199499144778_3526248675514403837_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px" width="800" height="802" /></div>
+          <div class="g g5"><img alt="Red star gel nails" loading="lazy" fetchpriority="low" src="images/524150801_18362200273144778_8642025132739864632_n-800.webp" srcset="images/524150801_18362200273144778_8642025132739864632_n-400.webp 400w, images/524150801_18362200273144778_8642025132739864632_n-800.webp 800w, images/524150801_18362200273144778_8642025132739864632_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 558px" width="800" height="802" /></div>
+          <div class="g g6"><img alt="Dark chrome cat-eye nails" loading="lazy" fetchpriority="low" src="images/523494220_10077633299031930_1143960427301651205_n-640.webp" srcset="images/523494220_10077633299031930_1143960427301651205_n-400.webp 400w, images/523494220_10077633299031930_1143960427301651205_n-640.webp 640w" sizes="(max-width: 620px) 356px, 279px" width="640" height="852" /></div>
+          <div class="g g7"><img alt="French 3D flower nails" loading="lazy" fetchpriority="low" src="images/629104300_18325101058223606_835889720167239434_n-800.webp" srcset="images/629104300_18325101058223606_835889720167239434_n-400.webp 400w, images/629104300_18325101058223606_835889720167239434_n-800.webp 800w" sizes="(max-width: 620px) 356px, 470px" width="800" height="1000" /></div>
+          <div class="g g8"><img alt="White snowflake knit nails" loading="lazy" fetchpriority="low" src="images/627189785_18192958141342389_1506933766013420966_n-800.webp" srcset="images/627189785_18192958141342389_1506933766013420966_n-400.webp 400w, images/627189785_18192958141342389_1506933766013420966_n-800.webp 800w, images/627189785_18192958141342389_1506933766013420966_n-1200.webp 1200w, images/627189785_18192958141342389_1506933766013420966_n-1600.webp 1600w, images/627189785_18192958141342389_1506933766013420966_n-2000.webp 2000w" sizes="(max-width: 620px) 100vw, 100vw" width="800" height="800" /></div>
         </div>
         <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px;">
           <a class="btn btn-primary" href="gallery.html">View Full Gallery</a>

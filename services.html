@@ -11,9 +11,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"/></noscript>
 
   <style>
+    /* Fallback fonts sized to match Cormorant Garamond and Jost (size-adjust), so the
+       page doesn't jump when the web fonts arrive. Metrics from the font files, Dec 14. */
+    @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
     :root{
       --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
@@ -29,8 +34,8 @@
     }
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
-    body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
-    h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
+    body{font-family:'Jost','Jost Fallback',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;}
+    h1,h2,h3,h4{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-weight:500;line-height:1.1;color:var(--charcoal);}
     h1{font-size:clamp(2.4rem,4.5vw,3.8rem);letter-spacing:-.01em;}
     h2{font-size:clamp(1.8rem,2.8vw,2.7rem);letter-spacing:-.01em;}
     h3{font-size:clamp(1.15rem,1.6vw,1.4rem);}
@@ -57,14 +62,14 @@
     .brand:hover{background:rgba(184,149,106,.08);}
     .brand-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border);box-shadow:var(--shadow-gold);background:var(--ivory);}
     .brand-text{display:flex;flex-direction:column;gap:2px;}
-    .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
+    .brand-name{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.3rem;font-weight:600;color:var(--charcoal);letter-spacing:.02em;white-space:nowrap;line-height:1;}
     .brand-tagline{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
     .nav-links{display:flex;align-items:center;gap:2px;}
     .nav-links a{padding:9px 14px;border-radius:8px;font-size:.88rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);transition:background var(--transition),color var(--transition);}
     .nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(184,149,106,.08);}
     .nav-cta{display:flex;align-items:center;gap:10px;}
 
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
     .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow-gold);}
     .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
     .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
@@ -109,7 +114,7 @@
     .stats-strip{background:var(--charcoal);padding:28px 0;}
     .stats-row{display:flex;justify-content:center;gap:clamp(28px,4vw,72px);flex-wrap:wrap;}
     .stat-item{text-align:center;}
-    .stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;color:var(--gold-light);line-height:1;}
+    .stat-num{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;color:var(--gold-light);line-height:1;}
     .stat-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(252,245,235,.78);margin-top:6px;}
 
     /* Sections */
@@ -124,7 +129,7 @@
     .service-tabs-wrap{background:#fff;border-bottom:1px solid var(--border-soft);position:sticky;top:80px;z-index:900;}
     .service-tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
     .service-tabs::-webkit-scrollbar{display:none;}
-    .tab-btn{flex-shrink:0;padding:18px 22px;font-family:'Jost',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--warm-gray);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:color var(--transition),border-color var(--transition);}
+    .tab-btn{flex-shrink:0;padding:18px 22px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--warm-gray);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:color var(--transition),border-color var(--transition);}
     .tab-btn:hover{color:var(--ink);}
     .tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
 
@@ -161,10 +166,10 @@
     .menu-card-img-badge{position:absolute;top:12px;right:12px;background:var(--gold);color:#fff;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;}
 
     .menu-card-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:10px;}
-    .menu-card-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--charcoal);}
+    .menu-card-name{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.2rem;font-weight:500;color:var(--charcoal);}
     .menu-card-desc{font-size:.88rem;color:var(--warm-gray);line-height:1.6;flex:1;}
     .menu-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;}
-    .menu-card-price{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;color:var(--gold);}
+    .menu-card-price{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.35rem;font-weight:500;color:var(--gold);}
     .menu-card-time{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--warm-gray);display:flex;align-items:center;gap:5px;}
     .menu-card-time::before{content:'⏱';font-size:.8rem;}
 
@@ -184,7 +189,7 @@
     .menu-list-item:hover{background:var(--gold-pale);transform:translateX(4px);}
     .menu-list-item-name{font-weight:600;font-size:.95rem;color:var(--charcoal);}
     .menu-list-item-desc{font-size:.82rem;color:var(--warm-gray);margin-top:2px;}
-    .menu-list-price{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--gold);white-space:nowrap;flex-shrink:0;}
+    .menu-list-price{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.2rem;font-weight:500;color:var(--gold);white-space:nowrap;flex-shrink:0;}
 
     /* Add-on chips */
     .addon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
@@ -192,14 +197,14 @@
     .addon-chip:hover{background:var(--gold-pale);transform:translateY(-3px);box-shadow:var(--shadow-soft);}
     .addon-chip-name{font-weight:600;font-size:.93rem;color:var(--charcoal);}
     .addon-chip-desc{font-size:.8rem;color:var(--warm-gray);margin-top:2px;}
-    .addon-chip-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold);white-space:nowrap;flex-shrink:0;}
+    .addon-chip-price{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.15rem;color:var(--gold);white-space:nowrap;flex-shrink:0;}
 
     /* Featured highlight block */
     .feature-block{background:var(--charcoal);border-radius:var(--radius-lg);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin-bottom:clamp(32px,4vw,52px);}
     .feature-block-content{padding:clamp(32px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:20px;}
     .feature-block-content .eyebrow{color:var(--gold-light);}
     .feature-block-content .eyebrow::before{background:var(--gold-light);}
-    .feature-block-content h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,2.5vw,2.2rem);color:#fff;font-weight:500;}
+    .feature-block-content h3{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:clamp(1.6rem,2.5vw,2.2rem);color:#fff;font-weight:500;}
     .feature-block-content p{color:rgba(252,245,235,.88);font-size:.93rem;line-height:1.7;}
     .feature-block-img{background:var(--img-483447510-18347405995144) center/cover no-repeat;min-height:300px;}
 
@@ -230,9 +235,9 @@
     /* Footer */
     footer{background:var(--charcoal);color:rgba(252,245,235,.88);padding:clamp(48px,6vw,80px) 0 32px;border-top:1px solid rgba(255,255,255,.06);}
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
-    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
+    .footer-logo{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
     .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col h4{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
     .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
     .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
@@ -422,7 +427,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.04s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/504453051_18356772292144778_992606774918720267_n-800.webp" srcset="images/504453051_18356772292144778_992606774918720267_n-400.webp 400w, images/504453051_18356772292144778_992606774918720267_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Classic Manicure — Victoria Nails" width="800" height="1422" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/504453051_18356772292144778_992606774918720267_n-800.webp" srcset="images/504453051_18356772292144778_992606774918720267_n-400.webp 400w, images/504453051_18356772292144778_992606774918720267_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Classic Manicure — Victoria Nails" width="800" height="1422" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Classic Manicure</div>
@@ -437,7 +442,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.08s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/497194434_18353988445144778_1697815634990731622_n-800.webp" srcset="images/497194434_18353988445144778_1697815634990731622_n-400.webp 400w, images/497194434_18353988445144778_1697815634990731622_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="No-Chip Manicure — Victoria Nails" width="800" height="800" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/497194434_18353988445144778_1697815634990731622_n-800.webp" srcset="images/497194434_18353988445144778_1697815634990731622_n-400.webp 400w, images/497194434_18353988445144778_1697815634990731622_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="No-Chip Manicure — Victoria Nails" width="800" height="800" />
               <div class="menu-card-img-badge">Popular</div>
             </div>
             <div class="menu-card-body">
@@ -453,7 +458,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.10s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/469943597_18336432232144778_3129587160119934405_n-800.webp" srcset="images/469943597_18336432232144778_3129587160119934405_n-400.webp 400w, images/469943597_18336432232144778_3129587160119934405_n-800.webp 800w, images/469943597_18336432232144778_3129587160119934405_n-1200.webp 1200w, images/469943597_18336432232144778_3129587160119934405_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" alt="No-Chip Manicure + Strengthener — Victoria Nails" width="800" height="791" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/469943597_18336432232144778_3129587160119934405_n-800.webp" srcset="images/469943597_18336432232144778_3129587160119934405_n-400.webp 400w, images/469943597_18336432232144778_3129587160119934405_n-800.webp 800w, images/469943597_18336432232144778_3129587160119934405_n-1200.webp 1200w, images/469943597_18336432232144778_3129587160119934405_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" alt="No-Chip Manicure + Strengthener — Victoria Nails" width="800" height="791" />
               <div class="menu-card-img-badge">New</div>
             </div>
             <div class="menu-card-body">
@@ -469,7 +474,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.12s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/500579432_18355554520144778_1408243905823369086_n-800.webp" srcset="images/500579432_18355554520144778_1408243905823369086_n-400.webp 400w, images/500579432_18355554520144778_1408243905823369086_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Dip Powder — Victoria Nails" width="800" height="799" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/500579432_18355554520144778_1408243905823369086_n-800.webp" srcset="images/500579432_18355554520144778_1408243905823369086_n-400.webp 400w, images/500579432_18355554520144778_1408243905823369086_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Dip Powder — Victoria Nails" width="800" height="799" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Dip Powder</div>
@@ -484,7 +489,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.16s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/485646826_1453111585942903_2965999747786059404_n-800.webp" srcset="images/485646826_1453111585942903_2965999747786059404_n-400.webp 400w, images/485646826_1453111585942903_2965999747786059404_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Gel X — Victoria Nails" width="800" height="1001" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/485646826_1453111585942903_2965999747786059404_n-800.webp" srcset="images/485646826_1453111585942903_2965999747786059404_n-400.webp 400w, images/485646826_1453111585942903_2965999747786059404_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Gel X — Victoria Nails" width="800" height="1001" />
               <div class="menu-card-img-badge">Signature</div>
             </div>
             <div class="menu-card-body">
@@ -500,7 +505,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.20s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/621808021_17996412722884450_6814455501699905715_n-800.webp" srcset="images/621808021_17996412722884450_6814455501699905715_n-400.webp 400w, images/621808021_17996412722884450_6814455501699905715_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Builder Gel Fill — Victoria Nails" width="800" height="800" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/621808021_17996412722884450_6814455501699905715_n-800.webp" srcset="images/621808021_17996412722884450_6814455501699905715_n-400.webp 400w, images/621808021_17996412722884450_6814455501699905715_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Builder Gel Fill — Victoria Nails" width="800" height="800" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Builder Gel Fill</div>
@@ -515,7 +520,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.24s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/505450646_18357222775144778_5104132791703890334_n-800.webp" srcset="images/505450646_18357222775144778_5104132791703890334_n-400.webp 400w, images/505450646_18357222775144778_5104132791703890334_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Builder Gel Set — Victoria Nails" width="800" height="800" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/505450646_18357222775144778_5104132791703890334_n-800.webp" srcset="images/505450646_18357222775144778_5104132791703890334_n-400.webp 400w, images/505450646_18357222775144778_5104132791703890334_n-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Builder Gel Set — Victoria Nails" width="800" height="800" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Builder Gel Set</div>
@@ -550,7 +555,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.04s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/classic-pedicure-800.webp" srcset="images/classic-pedicure-400.webp 400w, images/classic-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Classic Pedicure — Victoria Nails" width="800" height="450" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/classic-pedicure-800.webp" srcset="images/classic-pedicure-400.webp 400w, images/classic-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Classic Pedicure — Victoria Nails" width="800" height="450" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Classic Pedicure</div>
@@ -565,7 +570,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.08s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/spa-pedicure-800.webp" srcset="images/spa-pedicure-400.webp 400w, images/spa-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Spa Pedicure — Victoria Nails" width="800" height="450" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/spa-pedicure-800.webp" srcset="images/spa-pedicure-400.webp 400w, images/spa-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Spa Pedicure — Victoria Nails" width="800" height="450" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Spa Pedicure</div>
@@ -580,7 +585,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.12s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/organic-pedicure-800.webp" srcset="images/organic-pedicure-400.webp 400w, images/organic-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Organic Dream Pedicure — Victoria Nails" width="800" height="450" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/organic-pedicure-800.webp" srcset="images/organic-pedicure-400.webp 400w, images/organic-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Organic Dream Pedicure — Victoria Nails" width="800" height="450" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Organic Dream Pedicure</div>
@@ -595,7 +600,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.16s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/gel-pedicure-800.webp" srcset="images/gel-pedicure-400.webp 400w, images/gel-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="No-Chip Pedicure — Victoria Nails" width="800" height="450" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/gel-pedicure-800.webp" srcset="images/gel-pedicure-400.webp 400w, images/gel-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="No-Chip Pedicure — Victoria Nails" width="800" height="450" />
               <div class="menu-card-img-badge">Popular</div>
             </div>
             <div class="menu-card-body">
@@ -611,7 +616,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.20s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/vocano-pedicure-800.webp" srcset="images/vocano-pedicure-400.webp 400w, images/vocano-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Volcano Pedicure — Victoria Nails" width="800" height="450" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/vocano-pedicure-800.webp" srcset="images/vocano-pedicure-400.webp 400w, images/vocano-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Volcano Pedicure — Victoria Nails" width="800" height="450" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Volcano Pedicure</div>
@@ -626,7 +631,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.24s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/platinum-pedicure-800.webp" srcset="images/platinum-pedicure-400.webp 400w, images/platinum-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Platinum Pedicure — Victoria Nails" width="800" height="450" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/platinum-pedicure-800.webp" srcset="images/platinum-pedicure-400.webp 400w, images/platinum-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Platinum Pedicure — Victoria Nails" width="800" height="450" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Platinum Pedicure</div>
@@ -641,7 +646,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.28s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/colagen-pedicure-800.webp" srcset="images/colagen-pedicure-400.webp 400w, images/colagen-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Collagen Pedicure — Victoria Nails" width="800" height="450" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/colagen-pedicure-800.webp" srcset="images/colagen-pedicure-400.webp 400w, images/colagen-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 277px" alt="Collagen Pedicure — Victoria Nails" width="800" height="450" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Collagen Pedicure</div>
@@ -656,7 +661,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.32s">
             <div class="menu-card-img">
-              <img loading="lazy" decoding="async" src="images/golden-pedicure-600.webp" srcset="images/golden-pedicure-400.webp 400w, images/golden-pedicure-600.webp 600w" sizes="(max-width: 620px) 356px, 277px" alt="Golden Pedicure — Victoria Nails" width="600" height="600" />
+              <img loading="lazy" fetchpriority="low" decoding="async" src="images/golden-pedicure-600.webp" srcset="images/golden-pedicure-400.webp 400w, images/golden-pedicure-600.webp 600w" sizes="(max-width: 620px) 356px, 277px" alt="Golden Pedicure — Victoria Nails" width="600" height="600" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Golden Pedicure</div>
@@ -678,7 +683,7 @@
             <h3>Signature Pedicure</h3>
             <p>Our Platinum Pedicure plus a hot stone massage: the most relaxing choice for tired, achy feet, when you really need to unwind.</p>
             <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-              <span style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-light);">$75</span>
+              <span style="font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:2rem;color:var(--gold-light);">$75</span>
               <span style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(252,245,235,.78);">60 min</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
@@ -709,7 +714,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.04s">
             <div class="menu-card-img">
-              <img src="images/classic-pedicure-800.webp" srcset="images/classic-pedicure-400.webp 400w, images/classic-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Mani-Pedi Combo, Victoria Nails" loading="lazy" width="800" height="450" />
+              <img src="images/classic-pedicure-800.webp" srcset="images/classic-pedicure-400.webp 400w, images/classic-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Mani-Pedi Combo, Victoria Nails" loading="lazy" fetchpriority="low" width="800" height="450" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Mani-Pedi Combo</div>
@@ -724,7 +729,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.08s">
             <div class="menu-card-img">
-              <img src="images/503109209_18357027343144778_7384205237066764042_n-800.webp" srcset="images/503109209_18357027343144778_7384205237066764042_n-400.webp 400w, images/503109209_18357027343144778_7384205237066764042_n-800.webp 800w, images/503109209_18357027343144778_7384205237066764042_n-1200.webp 1200w, images/503109209_18357027343144778_7384205237066764042_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" alt="Bridal Mani-Pedi, Victoria Nails" loading="lazy" width="800" height="800" />
+              <img src="images/503109209_18357027343144778_7384205237066764042_n-800.webp" srcset="images/503109209_18357027343144778_7384205237066764042_n-400.webp 400w, images/503109209_18357027343144778_7384205237066764042_n-800.webp 800w, images/503109209_18357027343144778_7384205237066764042_n-1200.webp 1200w, images/503109209_18357027343144778_7384205237066764042_n-1440.webp 1440w" sizes="(max-width: 620px) 100vw, 100vw" alt="Bridal Mani-Pedi, Victoria Nails" loading="lazy" fetchpriority="low" width="800" height="800" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Bridal Mani-Pedi</div>
@@ -739,7 +744,7 @@
 
           <article class="menu-card reveal" style="transition-delay:.12s">
             <div class="menu-card-img">
-              <img src="images/gel-pedicure-800.webp" srcset="images/gel-pedicure-400.webp 400w, images/gel-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Wedding Glow, Victoria Nails" loading="lazy" width="800" height="450" />
+              <img src="images/gel-pedicure-800.webp" srcset="images/gel-pedicure-400.webp 400w, images/gel-pedicure-800.webp 800w" sizes="(max-width: 620px) 356px, 375px" alt="Wedding Glow, Victoria Nails" loading="lazy" fetchpriority="low" width="800" height="450" />
             </div>
             <div class="menu-card-body">
               <div class="menu-card-name">Wedding Glow</div>
