@@ -696,11 +696,14 @@
     if (window._vcpRestored) {
       if (wasOpen) openChat(true);
     } else if (!closedBefore) {
+      // Phones (Dec 14): the greeting waits 12 s, so the first screen is the salon's,
+      // not a pill over it; computers keep the quick hello.
+      const onPhone = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
       setTimeout(() => {
         if (panel.classList.contains('vcp-open')) return;
         // Never opens over the page by itself (Dec 8): a short greeting instead.
         showTeaser();
-      }, 1200);
+      }, onPhone ? 12000 : 1200);
     }
     // Close on Escape
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('vcp-open')) closeChat(); });
