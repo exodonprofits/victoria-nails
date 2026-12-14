@@ -4,10 +4,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <!-- Preload the hero image (it is the largest thing on the first screen) -->
-  <link rel="preload" as="image" href="images/gift-hero-800.webp" media="(max-width: 620px)" fetchpriority="high"/>
-  <link rel="preload" as="image" href="images/gift-hero-1440.webp" media="(min-width: 621px)" fetchpriority="high"/>
-  <meta name="description" content="Victoria Nails gift cards — online sales are currently paused. Existing gift cards are still honored."/>
-  <meta name="robots" content="noindex,follow"/>
+  <link rel="preload" as="image" href="images/622741997_18038123933721288_9135156174576298987_n-800.webp" media="(max-width: 620px)" fetchpriority="high"/>
+  <link rel="preload" as="image" href="images/622741997_18038123933721288_9135156174576298987_n-1440.webp" media="(min-width: 621px)" fetchpriority="high"/>
+  <meta name="description" content="Victoria Nails gift cards are available in the salon at 349 Randall Rd, South Elgin, IL. Call (847) 931-9359 or stop by. Existing gift cards are still honored."/>
   <title>Gift Cards | Victoria Nails</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,6 +153,10 @@
     .info-card-icon{font-size:2.2rem;margin-bottom:16px;opacity:.6;}
     .info-card h4{margin-bottom:12px;color:var(--charcoal);}
     .info-card p{font-size:.9rem;line-height:1.6;}
+    .info-card p + p{margin-top:10px;}
+    .gift-note{max-width:52ch;margin:12px auto 0;}
+    .gift-link{color:var(--charcoal);font-weight:500;text-decoration:underline;text-underline-offset:3px;}
+    .info-cards{margin-top:clamp(28px,4vw,48px);}
 
     /* Reveal */
     .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
@@ -214,8 +217,8 @@
   @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
   @media(max-width:370px){ .brand-text{display:none;} }
     /* WebP backgrounds: desktop size, and a smaller file on phones */
-    :root{ --img-gift-hero: url('images/gift-hero-1440.webp'); }
-    @media (max-width: 620px){ :root{ --img-gift-hero: url('images/gift-hero-800.webp'); } }
+    :root{ --img-gift-hero: url('images/622741997_18038123933721288_9135156174576298987_n-1440.webp'); }
+    @media (max-width: 620px){ :root{ --img-gift-hero: url('images/622741997_18038123933721288_9135156174576298987_n-800.webp'); } }
   </style>
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
@@ -262,21 +265,49 @@
   </header>
 
   <!-- Page Hero -->
-  <section class="page-hero">
+  <section class="page-hero" aria-label="Gift cards">
     <div class="container">
       <div class="page-hero-inner">
-        <div class="eyebrow">Gift Cards</div>
-        <h1>Gift Card Sales<br><em>Paused</em></h1>
-        <p class="lead">We're not selling gift cards online at the moment. If you already have a Victoria Nails gift card, it's still valid and can be redeemed at your visit.</p>
+        <div class="eyebrow">Holiday Gifting</div>
+        <h1>Gift Cards,<br><em>in the Salon</em></h1>
+        <p class="lead">Victoria Nails gift cards are available at our front desk in South Elgin. Call (847) 931-9359 or stop by during salon hours.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
-          <a class="btn btn-white" href="services.html">View Services</a>
+          <a class="btn btn-primary btn-lg" href="tel:+18479319359">Call (847) 931-9359</a>
+          <a class="btn btn-white" href="https://maps.google.com/?q=Victoria+Nails+349+Randall+Rd+South+Elgin+IL" target="_blank" rel="noopener">Get Directions</a>
         </div>
       </div>
     </div>
   </section>
 
   <main>
+    <section class="gift-visit" aria-label="Where to get a gift card">
+      <div class="container">
+        <div class="section-title reveal" style="text-align:center;">
+          <div class="section-label">How to Get One</div>
+          <h2>Stop By or Give Us a Call</h2>
+          <p class="gift-note">Gift cards aren't sold online right now. Pick one up at the salon, or call and we'll help.</p>
+        </div>
+        <div class="info-cards">
+          <div class="info-card reveal">
+            <div class="info-card-icon" aria-hidden="true">📍</div>
+            <h4>Visit the Salon</h4>
+            <p>349 Randall Rd<br>South Elgin, IL 60177</p>
+            <p><a class="gift-link" href="https://maps.google.com/?q=Victoria+Nails+349+Randall+Rd+South+Elgin+IL" target="_blank" rel="noopener">Get directions →</a></p>
+          </div>
+          <div class="info-card reveal">
+            <div class="info-card-icon" aria-hidden="true">🕒</div>
+            <h4>Salon Hours</h4>
+            <p>Monday–Friday: 10am–8pm<br>Saturday: 9am–6pm<br>Sunday: 11am–4pm</p>
+          </div>
+          <div class="info-card reveal">
+            <div class="info-card-icon" aria-hidden="true">📞</div>
+            <h4>Call Us</h4>
+            <p>Questions about gift cards or a balance? We're happy to help.</p>
+            <p><a class="gift-link" href="tel:+18479319359">(847) 931-9359</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="purchase-section">
       <div class="container">
         <div class="purchase-content reveal">
