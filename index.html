@@ -52,12 +52,12 @@
     --cream:      #faf7f4;
     --ivory:      #f5f0eb;
     --petal:      #fdf6f2;
-    --gold:       #b8956a;
+    --gold:       #81623d;
     --gold-lt:    #d4b896;
     --gold-pale:  #f5ede4;
     --charcoal:   #342113;
     --ink:        #2c2520;
-    --muted:      #8a7a72;
+    --muted:      #655953;
     --border:     rgba(184,149,106,.15);
     --border-s:   rgba(184,149,106,.08);
     --sh-s:  0 4px 24px rgba(184,149,106,.10);
@@ -120,7 +120,7 @@
   /* Buttons */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--ease),transform var(--ease),box-shadow var(--ease),color var(--ease),border-color var(--ease);user-select:none;}
   .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:0 5px 20px rgba(184,149,106,.28);}
-  .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 10px 32px rgba(184,149,106,.36);}
+  .btn-primary:hover{background:#6b5132;border-color:#6b5132;transform:translateY(-2px);box-shadow:0 10px 32px rgba(184,149,106,.36);}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
   .btn-ghost:hover{background:rgba(184,149,106,.08);border-color:var(--gold-lt);}
   .btn-dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
@@ -358,7 +358,7 @@
   .c-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: var(--rl); padding: 28px 24px; display: flex; flex-direction: column; gap: 13px; transition: background var(--ease), border-color var(--ease), transform var(--ease); }
   .c-card:hover { background: rgba(255,255,255,.09); border-color: rgba(184,149,106,.28); transform: translateY(-4px); }
   .c-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(184,149,106,.16); border: 1px solid rgba(184,149,106,.24); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-  .c-card h4 { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.25rem; color: #fff; font-weight: 400; }
+  .c-card h3 { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.25rem; color: #fff; font-weight: 400; }
   .c-card p { font-size: .82rem; color: rgba(252,245,235,.78); line-height: 1.65; }
   .c-card a { color: var(--gold-lt); }
   .c-card a:hover { color: #fff; }
@@ -370,7 +370,7 @@
   .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.07); }
   .footer-logo { font-family: 'Cormorant Garamond','Cormorant Garamond Fallback', serif; font-size: 1.45rem; color: #fff; margin-bottom: 10px; }
   .footer-brand p { font-size: .8rem; color: rgba(252,245,235,.78); max-width: 28ch; line-height: 1.7; }
-  .footer-col h4 { font-size: .65rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light,#d4b896); margin-bottom: 13px; }
+  .footer-col h3 { font-size: .65rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light,#d4b896); margin-bottom: 13px; }
   .footer-col a { display: block; font-size: .8rem; color: rgba(252,245,235,.78); margin-bottom: 8px; transition: color .2s; }
   .footer-col a:hover { color: var(--gold-lt); }
   .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .7rem; color: rgba(252,245,235,.62); }
@@ -382,7 +382,7 @@
   .floatbar .inner { display: flex; gap: 9px; }
   .floatbar .inner button { flex: 1; text-align: center; }
   .book-float { position: fixed; bottom: 24px; right: 24px; z-index: 9998; background: var(--gold); color: #fff; padding: 12px 20px; border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; border: none; display: none; box-shadow: 0 8px 28px rgba(184,149,106,.4); transition: background .2s, transform .2s, box-shadow .2s; }
-  .book-float:hover { background: #a07d55; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(184,149,106,.5); }
+  .book-float:hover { background: #6b5132; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(184,149,106,.5); }
 
   /* Hide SalonGenie floating widget — Victoria's embedded chat handles everything */
   #sg-widget-root,
@@ -831,19 +831,19 @@
         <div class="c3col">
           <div class="c-card reveal" style="transition-delay:.05s">
             <div class="c-icon">🤖</div>
-            <h4>Chat with Victoria</h4>
+            <h3>Chat with Victoria</h3>
             <p>Ask anything — services, pricing, availability, promotions. Victoria answers 24/7, instantly. No waiting, no hold music.</p>
             <button class="btn btn-outline-light btn-sm" onclick="window.sgOpenChat ? window.sgOpenChat() : (window.vnLoadChat && window.vnLoadChat(true))" style="width:fit-content;margin-top:auto;">Chat Now →</button>
           </div>
           <div class="c-card reveal" style="transition-delay:.1s">
             <div class="c-icon">📅</div>
-            <h4>Book Online</h4>
+            <h3>Book Online</h3>
             <p>Choose your service, pick your time, confirm instantly. Available 24/7 — no phone call needed.</p>
             <button class="btn btn-primary btn-sm" onclick="window.open('https://booking.galaxyaccess.us/victoria349', '_blank', 'noopener')" style="width:fit-content;margin-top:auto;">Book Now →</button>
           </div>
           <div class="c-card reveal" style="transition-delay:.15s">
             <div class="c-icon">📍</div>
-            <h4>Visit the Salon</h4>
+            <h3>Visit the Salon</h3>
             <p>
               <a href="https://maps.google.com/?q=349+Randall+Rd+South+Elgin+IL" rel="noopener" target="_blank">349 Randall Rd, South Elgin, IL</a><br/><br/>
               Mon–Fri: 10am – 8pm<br/>
@@ -866,14 +866,14 @@
           <p>A luxury nail salon dedicated to impeccable craft, genuine care, and a serene experience every visit.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h3>Services</h3>
           <a href="services.html#manicure">Manicure</a>
           <a href="services.html#pedicure">Pedicure</a>
           <a href="services.html#enhancements">Enhancements</a>
           <a href="services.html#waxing-menu">Waxing</a>
         </div>
         <div class="footer-col">
-          <h4>Info</h4>
+          <h3>Info</h3>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
           <!-- Gift Cards hidden for now
@@ -885,7 +885,7 @@
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
-          <h4>Connect</h4>
+          <h3>Connect</h3>
           <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
@@ -895,7 +895,7 @@
       <div class="footer-bottom">
         <span>© 2026 Victoria Nails · South Elgin, IL · All rights reserved.</span>
         <span>Powered by SalonGenie AI ✦</span>
-        <a id="staffLoginLink" href="#" style="font-size:.68rem;color:rgba(255,255,255,.2);transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.5)'" onmouseout="this.style.color='rgba(255,255,255,.2)'">Staff Login</a>
+        <a id="staffLoginLink" href="#" style="font-size:.68rem;color:rgba(255,255,255,.55);transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.85)'" onmouseout="this.style.color='rgba(255,255,255,.55)'">Staff Login</a>
       </div>
       <script>
         (function(){

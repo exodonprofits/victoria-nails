@@ -37,9 +37,9 @@
     @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
     @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
     :root{
-      --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
+      --gold:#81623d; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
-      --charcoal:#342113; --ink:#2c2520; --warm-gray:#7a6e68;
+      --charcoal:#342113; --ink:#2c2520; --warm-gray:#746963;
       --border:rgba(184,149,106,.18); --border-soft:rgba(184,149,106,.10);
       --shadow-soft:0 4px 24px rgba(52,33,19,.06);
       --shadow-med:0 8px 40px rgba(52,33,19,.10);
@@ -88,7 +88,7 @@
 
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
     .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow-gold);}
-    .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
+    .btn-primary:hover{background:#6b5132;border-color:#6b5132;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
     .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
     .btn-ghost:hover{background:rgba(184,149,106,.08);border-color:var(--gold-light);}
     .btn-dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
@@ -148,7 +148,7 @@
     /* Gift card visual */
     .gift-visual{background:var(--ivory);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:36px;text-align:center;position:relative;overflow:hidden;}
     .gift-visual::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(184,149,106,.1) 0%,transparent 70%);pointer-events:none;}
-    .gift-card-mockup{background:linear-gradient(135deg,var(--gold) 0%, #a07d55 100%);color:#fff;border-radius:var(--radius);padding:24px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow-gold);}
+    .gift-card-mockup{background:linear-gradient(135deg,var(--gold) 0%, #6b5132 100%);color:#fff;border-radius:var(--radius);padding:24px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow-gold);}
     .gift-card-mockup::after{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:rgba(255,255,255,.1);border-radius:50%;}
     .gift-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
     .gift-card-logo{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.1rem;font-weight:600;position:relative;z-index:2;}
@@ -161,14 +161,14 @@
     .purchase-content h3{margin-bottom:16px;}
     .purchase-content p{margin-bottom:32px;}
     .zota-button{display:inline-flex;align-items:center;gap:8px;padding:18px 40px;background:var(--gold);color:#fff;border:none;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all var(--transition);box-shadow:var(--shadow-gold);text-decoration:none;}
-    .zota-button:hover{background:#a07d55;transform:translateY(-3px);box-shadow:0 16px 48px rgba(184,149,106,.4);}
+    .zota-button:hover{background:#6b5132;transform:translateY(-3px);box-shadow:0 16px 48px rgba(184,149,106,.4);}
     .zota-note{margin-top:20px;font-size:.85rem;color:var(--warm-gray);}
 
     /* Info cards */
     .info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:clamp(40px,6vw,80px);}
     .info-card{background:var(--ivory);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:28px;text-align:center;}
     .info-card-icon{font-size:2.2rem;margin-bottom:16px;opacity:.6;}
-    .info-card h4{margin-bottom:12px;color:var(--charcoal);}
+    .info-card h3{font-size:1rem;margin-bottom:12px;color:var(--charcoal);}
     .info-card p{font-size:.9rem;line-height:1.6;}
     .info-card p + p{margin-top:10px;}
     .gift-note{max-width:52ch;margin:12px auto 0;}
@@ -190,7 +190,7 @@
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
     .footer-logo{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
     .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col h3{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
     .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
     .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
@@ -307,18 +307,18 @@
         <div class="info-cards">
           <div class="info-card reveal">
             <div class="info-card-icon" aria-hidden="true">📍</div>
-            <h4>Visit the Salon</h4>
+            <h3>Visit the Salon</h3>
             <p>349 Randall Rd<br>South Elgin, IL 60177</p>
             <p><a class="gift-link" href="https://maps.google.com/?q=Victoria+Nails+349+Randall+Rd+South+Elgin+IL" target="_blank" rel="noopener">Get directions →</a></p>
           </div>
           <div class="info-card reveal">
             <div class="info-card-icon" aria-hidden="true">🕒</div>
-            <h4>Salon Hours</h4>
+            <h3>Salon Hours</h3>
             <p>Monday–Friday: 10am–8pm<br>Saturday: 9am–6pm<br>Sunday: 11am–4pm</p>
           </div>
           <div class="info-card reveal">
             <div class="info-card-icon" aria-hidden="true">📞</div>
-            <h4>Call Us</h4>
+            <h3>Call Us</h3>
             <p>Questions about gift cards or a balance? We're happy to help.</p>
             <p><a class="gift-link" href="tel:+18479319359">(847) 931-9359</a></p>
           </div>
@@ -362,14 +362,14 @@
           <p>A luxury nail salon dedicated to impeccable craft, genuine care, and a serene experience every visit.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h3>Services</h3>
           <a href="services.html#manicure">Manicure</a>
           <a href="services.html#pedicure">Pedicure</a>
           <a href="services.html#enhancements">Enhancements</a>
           <a href="services.html#waxing">Waxing</a>
         </div>
         <div class="footer-col">
-          <h4>Info</h4>
+          <h3>Info</h3>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
           <a href="parties.html">Parties &amp; Bridal</a>
@@ -378,7 +378,7 @@
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
-          <h4>Book</h4>
+          <h3>Book</h3>
           <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>

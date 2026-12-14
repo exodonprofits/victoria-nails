@@ -37,9 +37,9 @@
     @font-face{font-family:'Cormorant Garamond Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:97.34%;ascent-override:94.92%;descent-override:29.48%;line-gap-override:0%;}
     @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:95.69%;ascent-override:111.82%;descent-override:39.19%;line-gap-override:0%;}
     :root{
-      --gold:#b8956a; --gold-light:#d4b896; --gold-pale:#f5ede4;
+      --gold:#81623d; --gold-light:#d4b896; --gold-pale:#f5ede4;
       --blush:#e8cfc3; --cream:#faf7f4; --ivory:#f2ede8;
-      --charcoal:#342113; --ink:#2c2520; --warm-gray:#7a6e68;
+      --charcoal:#342113; --ink:#2c2520; --warm-gray:#746963;
       --border:rgba(184,149,106,.18); --border-soft:rgba(184,149,106,.10);
       --shadow-soft:0 4px 24px rgba(52,33,19,.06);
       --shadow-med:0 8px 40px rgba(52,33,19,.10);
@@ -88,7 +88,7 @@
 
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:'Jost','Jost Fallback',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;border:1.5px solid transparent;transition:background var(--transition),transform var(--transition),box-shadow var(--transition),color var(--transition),border-color var(--transition);user-select:none;}
     .btn-primary{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:var(--shadow-gold);}
-    .btn-primary:hover{background:#a07d55;border-color:#a07d55;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
+    .btn-primary:hover{background:#6b5132;border-color:#6b5132;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,149,106,.35);}
     .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border);}
     .btn-ghost:hover{background:rgba(184,149,106,.08);border-color:var(--gold-light);}
     .btn-dark{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
@@ -137,6 +137,7 @@
       max-width:760px;
       margin:0 auto;
     }
+    .party-head .eyebrow{color:var(--gold);}
     .eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);display:flex;align-items:center;gap:10px;margin-bottom:20px;justify-content:center;}
     .eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold-light);}
     .page-hero h1{color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.22);margin-bottom:18px;}
@@ -184,8 +185,8 @@
     .hours-today .hours-day{color:var(--gold);}
     .hours-time{font-weight:500;}
     .hours-status{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;}
-    .hours-status.open{background:rgba(34,197,94,.1);color:#16a34a;}
-    .hours-status.closed{background:rgba(239,68,68,.08);color:#dc2626;}
+    .hours-status.open{background:rgba(34,197,94,.1);color:#166534;}
+    .hours-status.closed{background:rgba(239,68,68,.08);color:#b91c1c;}
     .hours-status-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
 
     /* Social links */
@@ -227,7 +228,7 @@
     /* Form success */
     .form-success{display:none;text-align:center;padding:40px 20px;background:#fff;border:2px solid var(--gold-pale);border-radius:var(--radius-lg);}
     .form-success-icon{font-size:3rem;color:var(--gold);margin-bottom:16px;}
-    .form-success h4{color:var(--charcoal);margin-bottom:8px;}
+    .form-success h3{font-size:1rem;color:var(--charcoal);margin-bottom:8px;}
     .form-success p{color:var(--warm-gray);font-size:.9rem;}
 
     /* Button states */
@@ -257,7 +258,7 @@
     .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);}
     .footer-logo{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:1.6rem;font-weight:500;color:#fff;margin-bottom:12px;}
     .footer-brand p{font-size:.88rem;color:rgba(252,245,235,.78);max-width:32ch;line-height:1.7;}
-    .footer-col h4{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
+    .footer-col h3{font-family:'Jost','Jost Fallback',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light,#d4b896);margin-bottom:18px;}
     .footer-col a{display:block;font-size:.88rem;color:rgba(252,245,235,.88);margin-bottom:10px;transition:color .2s;}
     .footer-col a:hover{color:var(--gold-light);}
     .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:rgba(252,245,235,.62);}
@@ -303,7 +304,7 @@
     .party-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;}
     .party-fact{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 22px;box-shadow:var(--shadow-soft);text-align:center;}
     .party-fact .num{font-family:'Cormorant Garamond','Cormorant Garamond Fallback',serif;font-size:3rem;line-height:1;color:var(--gold);}
-    .party-fact h3{font-size:1.35rem;margin:10px 0 6px;}
+    .party-fact h2{font-size:1.35rem;letter-spacing:normal;margin:10px 0 6px;}
     .party-fact p{color:var(--warm-gray);font-size:.92rem;margin:0;}
     .party-occasions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 0;padding:0;list-style:none;}
     .party-occasions li{background:var(--gold-pale);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:.88rem;color:var(--ink);}
@@ -420,9 +421,9 @@
     <section class="party-section">
       <div class="container">
         <div class="party-facts">
-          <div class="party-fact reveal"><div class="num">18</div><h3>Pedicure chairs</h3><p>Room for your whole party, side by side.</p></div>
-          <div class="party-fact reveal"><div class="num">18</div><h3>Nail stations</h3><p>Plenty of stations for your group's manicures.</p></div>
-          <div class="party-fact reveal"><div class="num sym" aria-hidden="true">✦</div><h3>Seated together</h3><p>We reserve chairs together on the salon floor so your party stays together.</p></div>
+          <div class="party-fact reveal"><div class="num">18</div><h2>Pedicure chairs</h2><p>Room for your whole party, side by side.</p></div>
+          <div class="party-fact reveal"><div class="num">18</div><h2>Nail stations</h2><p>Plenty of stations for your group's manicures.</p></div>
+          <div class="party-fact reveal"><div class="num sym" aria-hidden="true">✦</div><h2>Seated together</h2><p>We reserve chairs together on the salon floor so your party stays together.</p></div>
         </div>
         <ul class="party-occasions" aria-label="Occasions">
           <li>Wedding party</li><li>Bridal shower</li><li>Bachelorette</li><li>Birthday</li><li>Prom &amp; homecoming</li><li>Girls' day</li><li>Team outing</li>
@@ -521,7 +522,7 @@
         <div class="party-form-wrap reveal">
           <div class="form-success" id="formSuccess">
             <div class="form-success-icon">✦</div>
-            <h4>Request Sent!</h4>
+            <h3>Request Sent!</h3>
             <p id="formSuccessText">We have your request and will be in touch within one business day.</p>
           </div>
           <form id="contactForm" novalidate>
@@ -636,14 +637,14 @@
           <p>A luxury nail salon dedicated to impeccable craft, genuine care, and a serene experience every visit.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h3>Services</h3>
           <a href="services.html#manicure">Manicure</a>
           <a href="services.html#pedicure">Pedicure</a>
           <a href="services.html#enhancements">Enhancements</a>
           <a href="services.html#waxing">Waxing</a>
         </div>
         <div class="footer-col">
-          <h4>Info</h4>
+          <h3>Info</h3>
           <a href="gallery.html">Gallery</a>
           <a href="reviews.html">Reviews</a>
           <a href="parties.html">Parties &amp; Bridal</a>
@@ -652,7 +653,7 @@
           <a href="careers.html">Careers</a>
         </div>
         <div class="footer-col">
-          <h4>Book</h4>
+          <h3>Book</h3>
           <a href="https://booking.galaxyaccess.us/victoria349" rel="noopener" target="_blank">Book Now</a>
           <a href="https://www.instagram.com/victorianailssouthelgin" rel="noopener" target="_blank">Instagram</a>
           <a href="https://www.facebook.com/victorianailssalon" rel="noopener" target="_blank">Facebook</a>
