@@ -91,7 +91,7 @@
       overflow:hidden;
       background:
         linear-gradient(90deg, rgba(52,33,19,.58) 0%, rgba(52,33,19,.34) 32%, rgba(52,33,19,.16) 55%, rgba(255,255,255,.04) 100%),
-        url('images/contact.png') center right / cover no-repeat;
+        var(--img-contact) center right / cover no-repeat;
     }
 
     .page-hero::after{
@@ -319,7 +319,7 @@
     @media(max-width:860px){.pkg-grid,.perks{grid-template-columns:1fr;}.pkg-grid{gap:28px;}}
     @media(max-width:760px){.party-facts,.party-steps{grid-template-columns:1fr;}}
     /* Victoria's own nail work behind the hero, darkened so the white text reads */
-    .page-hero{background:linear-gradient(180deg,rgba(52,33,19,.62),rgba(52,33,19,.5)),url('images/503109209_18357027343144778_7384205237066764042_n.jpg') center 40% / cover no-repeat;}
+    .page-hero{background:linear-gradient(180deg,rgba(52,33,19,.62),rgba(52,33,19,.5)),var(--img-503109209-18357027343144) center 40% / cover no-repeat;}
     .party-fact .num.sym{font-size:2.4rem;line-height:1.25;}
     .svc-checks label{display:inline-flex;width:auto;margin:0;white-space:nowrap;text-transform:none;letter-spacing:0;font-weight:400;font-size:.9rem;color:var(--ink);}
     .form-label{display:block;font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--charcoal);margin-bottom:8px;}
@@ -330,7 +330,10 @@
   @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} .nav-cta{gap:8px;} }
   @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
   @media(max-width:370px){ .brand-text{display:none;} }
-</style>
+    /* WebP backgrounds: desktop size, and a smaller file on phones */
+    :root{ --img-contact: url('images/contact-1440.webp'); --img-503109209-18357027343144: url('images/503109209_18357027343144778_7384205237066764042_n-1440.webp'); }
+    @media (max-width: 620px){ :root{ --img-contact: url('images/contact-800.webp'); --img-503109209-18357027343144: url('images/503109209_18357027343144778_7384205237066764042_n-800.webp'); } }
+  </style>
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
 </head>

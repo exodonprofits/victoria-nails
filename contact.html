@@ -91,7 +91,7 @@
       overflow:hidden;
       background:
         linear-gradient(90deg, rgba(52,33,19,.58) 0%, rgba(52,33,19,.34) 32%, rgba(52,33,19,.16) 55%, rgba(255,255,255,.04) 100%),
-        url('images/contact.png') center right / cover no-repeat;
+        var(--img-contact) center right / cover no-repeat;
     }
 
     .page-hero::after{
@@ -280,7 +280,10 @@
   @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} .nav-cta{gap:8px;} }
   @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
   @media(max-width:370px){ .brand-text{display:none;} }
-</style>
+    /* WebP backgrounds: desktop size, and a smaller file on phones */
+    :root{ --img-contact: url('images/contact-1440.webp'); }
+    @media (max-width: 620px){ :root{ --img-contact: url('images/contact-800.webp'); } }
+  </style>
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
 </head>

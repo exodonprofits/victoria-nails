@@ -132,10 +132,12 @@
   .hero-slide {
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
+    background-image: var(--bg);
     opacity: 0; transition: opacity 1.5s ease;
     pointer-events: none;
   }
   .hero-slide.active { opacity: 1; }
+  @media (max-width: 620px) { .hero-slide { background-image: var(--bg-s); } }
   .hero-overlay {
     position: absolute; inset: 0; z-index: 1;
     pointer-events: none;
@@ -510,10 +512,10 @@
 
       <!-- Slideshow background -->
       <div class="hero-slides" aria-hidden="true">
-        <div class="hero-slide active" style="background-image:url('images/627189785_18192958141342389_1506933766013420966_n.jpg')"></div>
-        <div class="hero-slide"        style="background-image:url('images/622741997_18038123933721288_9135156174576298987_n.jpg')"></div>
-        <div class="hero-slide"        style="background-image:url('images/622760995_18110262514638030_4182652389593374442_n.jpg')"></div>
-        <div class="hero-slide"        style="background-image:url('images/494742323_18352891606144778_1100083571970231908_n.jpg')"></div>
+        <div class="hero-slide active" style="--bg:url('images/627189785_18192958141342389_1506933766013420966_n-1600.webp');--bg-s:url('images/627189785_18192958141342389_1506933766013420966_n-800.webp')"></div>
+        <div class="hero-slide"        style="--bg:url('images/622741997_18038123933721288_9135156174576298987_n-1440.webp');--bg-s:url('images/622741997_18038123933721288_9135156174576298987_n-800.webp')"></div>
+        <div class="hero-slide"        style="--bg:url('images/622760995_18110262514638030_4182652389593374442_n-1440.webp');--bg-s:url('images/622760995_18110262514638030_4182652389593374442_n-800.webp')"></div>
+        <div class="hero-slide"        style="--bg:url('images/494742323_18352891606144778_1100083571970231908_n-1600.webp');--bg-s:url('images/494742323_18352891606144778_1100083571970231908_n-800.webp')"></div>
       </div>
       <div class="hero-overlay"></div>
 
@@ -561,7 +563,7 @@
         </div>
         <div class="services-grid">
           <article class="sc reveal" style="transition-delay:.05s">
-            <div class="sc-img"><img alt="Manicure" src="images/manicure.jpg"/><div class="sc-lbl">Manicure</div></div>
+            <div class="sc-img"><img alt="Manicure" src="images/manicure-478.webp" srcset="images/manicure-400.webp 400w, images/manicure-478.webp 478w" sizes="(max-width: 620px) 170px, 274px"/><div class="sc-lbl">Manicure</div></div>
             <div class="sc-body">
               <p>Classic and deluxe manicures to keep your hands radiant and flawlessly finished.</p>
               <div class="chip-row"><span class="chip">Classic</span><span class="chip">Gel</span><span class="chip">French</span></div>
@@ -569,7 +571,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.1s">
-            <div class="sc-img"><img alt="Pedicure" src="images/pedicure.jpg"/><div class="sc-lbl">Pedicure</div></div>
+            <div class="sc-img"><img alt="Pedicure" src="images/pedicure-800.webp" srcset="images/pedicure-400.webp 400w, images/pedicure-800.webp 800w" sizes="(max-width: 620px) 170px, 274px"/><div class="sc-lbl">Pedicure</div></div>
             <div class="sc-body">
               <p>Indulgent pedicure rituals with premium products and restorative massage.</p>
               <div class="chip-row"><span class="chip">Spa</span><span class="chip">Callus Care</span><span class="chip">Hot Towel</span></div>
@@ -577,7 +579,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.15s">
-            <div class="sc-img"><img alt="Enhancements" src="images/509742562_18359055826144778_7584536179642383889_n.jpg"/><div class="sc-lbl">Enhancements</div></div>
+            <div class="sc-img"><img alt="Enhancements" src="images/509742562_18359055826144778_7584536179642383889_n-800.webp" srcset="images/509742562_18359055826144778_7584536179642383889_n-400.webp 400w, images/509742562_18359055826144778_7584536179642383889_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px"/><div class="sc-lbl">Enhancements</div></div>
             <div class="sc-body">
               <p>Gel, acrylic, dip powder, and bespoke nail art — elegance to bold statement looks.</p>
               <div class="chip-row"><span class="chip">Acrylic</span><span class="chip">Dip</span><span class="chip">Nail Art</span></div>
@@ -585,7 +587,7 @@
             </div>
           </article>
           <article class="sc reveal" style="transition-delay:.2s">
-            <div class="sc-img"><img alt="Waxing" src="images/waxing.jpeg"/><div class="sc-lbl">Waxing</div></div>
+            <div class="sc-img"><img alt="Waxing" src="images/waxing-478.webp" srcset="images/waxing-400.webp 400w, images/waxing-478.webp 478w" sizes="(max-width: 620px) 170px, 274px"/><div class="sc-lbl">Waxing</div></div>
             <div class="sc-body">
               <p>Gentle, precise waxing for beautifully smooth skin — brows, facial, and body.</p>
               <div class="chip-row"><span class="chip">Brows</span><span class="chip">Face</span><span class="chip">Body</span></div>
@@ -613,14 +615,14 @@
           </div>
         </div>
         <div class="gallery-grid reveal">
-          <div class="g g1"><img alt="Christmas candy cane nails" loading="lazy" src="images/469858612_18336432220144778_8509147941250348687_n.jpg"/></div>
-          <div class="g g2"><img alt="Rose gold glitter coffin" loading="lazy" src="images/616323163_17983519490941278_2792885671280036707_n.jpg"/></div>
-          <div class="g g3"><img alt="Blue botanical French tips" loading="lazy" src="images/536680583_18365507653144778_196045055992439212_n.jpg"/></div>
-          <div class="g g4"><img alt="Pink polka dot gel nails" loading="lazy" src="images/522982128_18362199499144778_3526248675514403837_n.jpg"/></div>
-          <div class="g g5"><img alt="Red star gel nails" loading="lazy" src="images/524150801_18362200273144778_8642025132739864632_n.jpg"/></div>
-          <div class="g g6"><img alt="Dark chrome cat-eye nails" loading="lazy" src="images/523494220_10077633299031930_1143960427301651205_n.jpg"/></div>
-          <div class="g g7"><img alt="French 3D flower nails" loading="lazy" src="images/629104300_18325101058223606_835889720167239434_n.jpg"/></div>
-          <div class="g g8"><img alt="White snowflake knit nails" loading="lazy" src="images/627189785_18192958141342389_1506933766013420966_n.jpg"/></div>
+          <div class="g g1"><img alt="Christmas candy cane nails" loading="lazy" src="images/469858612_18336432220144778_8509147941250348687_n-800.webp" srcset="images/469858612_18336432220144778_8509147941250348687_n-400.webp 400w, images/469858612_18336432220144778_8509147941250348687_n-800.webp 800w, images/469858612_18336432220144778_8509147941250348687_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 759px"/></div>
+          <div class="g g2"><img alt="Rose gold glitter coffin" loading="lazy" src="images/616323163_17983519490941278_2792885671280036707_n-800.webp" srcset="images/616323163_17983519490941278_2792885671280036707_n-400.webp 400w, images/616323163_17983519490941278_2792885671280036707_n-800.webp 800w" sizes="(max-width: 620px) 356px, 373px"/></div>
+          <div class="g g3"><img alt="Blue botanical French tips" loading="lazy" src="images/536680583_18365507653144778_196045055992439212_n-800.webp" srcset="images/536680583_18365507653144778_196045055992439212_n-400.webp 400w, images/536680583_18365507653144778_196045055992439212_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px"/></div>
+          <div class="g g4"><img alt="Pink polka dot gel nails" loading="lazy" src="images/522982128_18362199499144778_3526248675514403837_n-800.webp" srcset="images/522982128_18362199499144778_3526248675514403837_n-400.webp 400w, images/522982128_18362199499144778_3526248675514403837_n-800.webp 800w" sizes="(max-width: 620px) 356px, 279px"/></div>
+          <div class="g g5"><img alt="Red star gel nails" loading="lazy" src="images/524150801_18362200273144778_8642025132739864632_n-800.webp" srcset="images/524150801_18362200273144778_8642025132739864632_n-400.webp 400w, images/524150801_18362200273144778_8642025132739864632_n-800.webp 800w, images/524150801_18362200273144778_8642025132739864632_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 558px"/></div>
+          <div class="g g6"><img alt="Dark chrome cat-eye nails" loading="lazy" src="images/523494220_10077633299031930_1143960427301651205_n-640.webp" srcset="images/523494220_10077633299031930_1143960427301651205_n-400.webp 400w, images/523494220_10077633299031930_1143960427301651205_n-640.webp 640w" sizes="(max-width: 620px) 356px, 279px"/></div>
+          <div class="g g7"><img alt="French 3D flower nails" loading="lazy" src="images/629104300_18325101058223606_835889720167239434_n-800.webp" srcset="images/629104300_18325101058223606_835889720167239434_n-400.webp 400w, images/629104300_18325101058223606_835889720167239434_n-800.webp 800w" sizes="(max-width: 620px) 356px, 470px"/></div>
+          <div class="g g8"><img alt="White snowflake knit nails" loading="lazy" src="images/627189785_18192958141342389_1506933766013420966_n-800.webp" srcset="images/627189785_18192958141342389_1506933766013420966_n-400.webp 400w, images/627189785_18192958141342389_1506933766013420966_n-800.webp 800w, images/627189785_18192958141342389_1506933766013420966_n-1200.webp 1200w, images/627189785_18192958141342389_1506933766013420966_n-1600.webp 1600w, images/627189785_18192958141342389_1506933766013420966_n-2000.webp 2000w" sizes="(max-width: 620px) 100vw, 100vw"/></div>
         </div>
         <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px;">
           <a class="btn btn-primary" href="gallery.html">View Full Gallery</a>

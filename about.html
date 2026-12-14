@@ -86,7 +86,7 @@
       overflow:hidden;
       background:
         linear-gradient(135deg, rgba(52,33,19,.78) 0%, rgba(44,37,32,.58) 50%, rgba(184,149,106,.15) 100%),
-        url('images/469943597_18336432232144778_3129587160119934405_n.jpg') center/cover no-repeat;
+        var(--img-469943597-18336432232144) center/cover no-repeat;
     }
     .page-hero::after{
       content:'';position:absolute;inset:0;
@@ -111,7 +111,7 @@
     .page-hero-photo{
       border-radius:var(--radius-lg);
       aspect-ratio:4/3;
-      background:url('images/524150801_18362200273144778_8642025132739864632_n.jpg') center/cover no-repeat;
+      background:var(--img-524150801-18362200273144) center/cover no-repeat;
       box-shadow:0 24px 60px rgba(0,0,0,.3);
       border:1px solid rgba(255,255,255,.12);
       animation:heroFadeUp .9s .3s ease-out both;
@@ -345,7 +345,10 @@
   @media(max-width:620px){ #site-header .container{padding-left:14px;padding-right:14px;} #site-header .nav{gap:10px;} .nav-cta{gap:8px;} }
   @media(max-width:380px){ main .btn{white-space:normal;} .nav-cta .btn{padding-left:15px;padding-right:15px;} }
   @media(max-width:370px){ .brand-text{display:none;} }
-</style>
+    /* WebP backgrounds: desktop size, and a smaller file on phones */
+    :root{ --img-469943597-18336432232144: url('images/469943597_18336432232144778_3129587160119934405_n-1440.webp'); --img-524150801-18362200273144: url('images/524150801_18362200273144778_8642025132739864632_n-1200.webp'); }
+    @media (max-width: 620px){ :root{ --img-469943597-18336432232144: url('images/469943597_18336432232144778_3129587160119934405_n-800.webp'); --img-524150801-18362200273144: url('images/524150801_18362200273144778_8642025132739864632_n-800.webp'); } }
+  </style>
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
 </head>
@@ -431,10 +434,10 @@
         <div class="about-split">
           <div class="about-image-wrap reveal">
             <img class="about-main-img"
-              src="images/469858612_18336432220144778_8509147941250348687_n.jpg"
+              src="images/469858612_18336432220144778_8509147941250348687_n-800.webp" srcset="images/469858612_18336432220144778_8509147941250348687_n-400.webp 400w, images/469858612_18336432220144778_8509147941250348687_n-800.webp 800w, images/469858612_18336432220144778_8509147941250348687_n-1200.webp 1200w" sizes="(max-width: 620px) 356px, 759px"
               alt="Holiday nail art by Victoria Nails"/>
             <img class="about-accent-img"
-              src="images/490995501_18352015072144778_1071678050029813891_n.jpg"
+              src="images/490995501_18352015072144778_1071678050029813891_n-800.webp" srcset="images/490995501_18352015072144778_1071678050029813891_n-400.webp 400w, images/490995501_18352015072144778_1071678050029813891_n-800.webp 800w" sizes="(max-width: 620px) 303px, 303px"
               alt="Floral nail art close-up by Victoria Nails"/>
           </div>
           <div class="about-text reveal" style="transition-delay:.1s">
@@ -483,7 +486,7 @@
           <!-- Annie -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="images/team/annie.jpg" alt="Annie, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/annie-600.webp" srcset="images/team/annie-400.webp 400w, images/team/annie-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Annie, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Annie</div>
             </div>
             <div class="team-card-body">
@@ -497,7 +500,7 @@
           <!-- Chase -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/chase.jpg" alt="Chase, nail technician at Victoria Nails" loading="lazy" width="300" height="360" onerror="this.outerHTML='&lt;div class=&quot;team-card-initial&quot; aria-hidden=&quot;true&quot;&gt;C&lt;/div&gt;'"/>
+              <img src="images/team/chase-329.webp" srcset="images/team/chase-329.webp 329w" sizes="(max-width: 620px) 352px, 274px" alt="Chase, nail technician at Victoria Nails" loading="lazy" width="300" height="360" onerror="this.outerHTML='&lt;div class=&quot;team-card-initial&quot; aria-hidden=&quot;true&quot;&gt;C&lt;/div&gt;'"/>
               <div class="team-card-name-overlay">Chase</div>
             </div>
             <div class="team-card-body">
@@ -510,7 +513,7 @@
           <!-- Christina -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/christina.jpg" alt="Christina, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/christina-600.webp" srcset="images/team/christina-400.webp 400w, images/team/christina-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Christina, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Christina</div>
             </div>
             <div class="team-card-body">
@@ -523,7 +526,7 @@
           <!-- Crystal -->
           <article class="team-card reveal" style="transition-delay:.11s">
             <div class="team-card-img">
-              <img src="images/team/crystal.jpg" alt="Crystal, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/crystal-600.webp" srcset="images/team/crystal-400.webp 400w, images/team/crystal-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Crystal, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Crystal</div>
             </div>
             <div class="team-card-body">
@@ -536,7 +539,7 @@
           <!-- Dan -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="images/team/dan.jpg" alt="Dan, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/dan-600.webp" srcset="images/team/dan-400.webp 400w, images/team/dan-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Dan, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Dan</div>
             </div>
             <div class="team-card-body">
@@ -549,7 +552,7 @@
           <!-- Jenny -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="images/team/jenny.jpg" alt="Jenny, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/jenny-600.webp" srcset="images/team/jenny-400.webp 400w, images/team/jenny-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Jenny, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Jenny</div>
             </div>
             <div class="team-card-body">
@@ -562,7 +565,7 @@
           <!-- Jimmy -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/jimmy.jpg" alt="Jimmy, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/jimmy-600.webp" srcset="images/team/jimmy-400.webp 400w, images/team/jimmy-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Jimmy, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Jimmy</div>
             </div>
             <div class="team-card-body">
@@ -575,7 +578,7 @@
           <!-- Julie -->
           <article class="team-card reveal" style="transition-delay:.11s">
             <div class="team-card-img">
-              <img src="images/team/julie.jpg" alt="Julie, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/julie-600.webp" srcset="images/team/julie-400.webp 400w, images/team/julie-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Julie, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Julie</div>
             </div>
             <div class="team-card-body">
@@ -588,7 +591,7 @@
           <!-- Karla -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="images/team/karla.jpg" alt="Karla, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/karla-600.webp" srcset="images/team/karla-400.webp 400w, images/team/karla-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Karla, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Karla</div>
             </div>
             <div class="team-card-body">
@@ -601,7 +604,7 @@
           <!-- Kathy -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="images/team/kathy.jpg" alt="Kathy, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/kathy-600.webp" srcset="images/team/kathy-400.webp 400w, images/team/kathy-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Kathy, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Kathy</div>
             </div>
             <div class="team-card-body">
@@ -614,7 +617,7 @@
           <!-- Kelly -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/kelly.jpg" alt="Kelly, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/kelly-600.webp" srcset="images/team/kelly-400.webp 400w, images/team/kelly-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Kelly, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Kelly</div>
             </div>
             <div class="team-card-body">
@@ -627,7 +630,7 @@
           <!-- Mina -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="images/team/mina.jpg" alt="Mina, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/mina-600.webp" srcset="images/team/mina-400.webp 400w, images/team/mina-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Mina, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Mina</div>
             </div>
             <div class="team-card-body">
@@ -640,7 +643,7 @@
           <!-- Pearl -->
           <article class="team-card reveal" style="transition-delay:.05s">
             <div class="team-card-img">
-              <img src="images/team/pearl.jpg" alt="Pearl, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/pearl-206.webp" srcset="images/team/pearl-206.webp 206w" sizes="(max-width: 620px) 352px, 274px" alt="Pearl, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Pearl</div>
             </div>
             <div class="team-card-body">
@@ -653,7 +656,7 @@
           <!-- Sea -->
           <article class="team-card reveal" style="transition-delay:.08s">
             <div class="team-card-img">
-              <img src="images/team/sea.jpg" alt="Sea, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/sea-600.webp" srcset="images/team/sea-400.webp 400w, images/team/sea-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Sea, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Sea</div>
             </div>
             <div class="team-card-body">
@@ -666,7 +669,7 @@
           <!-- Tim -->
           <article class="team-card reveal" style="transition-delay:.11s">
             <div class="team-card-img">
-              <img src="images/team/tim.jpg" alt="Tim, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/tim-600.webp" srcset="images/team/tim-400.webp 400w, images/team/tim-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Tim, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Tim</div>
             </div>
             <div class="team-card-body">
@@ -679,7 +682,7 @@
           <!-- Vivivan -->
           <article class="team-card reveal" style="transition-delay:.14s">
             <div class="team-card-img">
-              <img src="images/team/vivian.jpg" alt="Vivian, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
+              <img src="images/team/vivian-600.webp" srcset="images/team/vivian-400.webp 400w, images/team/vivian-600.webp 600w" sizes="(max-width: 620px) 352px, 274px" alt="Vivian, nail technician at Victoria Nails" loading="lazy" width="300" height="360"/>
               <div class="team-card-name-overlay">Vivian</div>
             </div>
             <div class="team-card-body">
