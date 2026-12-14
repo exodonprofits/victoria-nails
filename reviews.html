@@ -140,6 +140,9 @@
     .testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--gold-pale);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:600;color:var(--gold);letter-spacing:.05em;flex-shrink:0;}
     .testimonial-name{font-size:.9rem;font-weight:600;color:var(--charcoal);margin-bottom:2px;}
     .testimonial-stars{color:var(--gold);font-size:.8rem;letter-spacing:2px;}
+    .review-source a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
+    .reviews-google-link{grid-column:1/-1;text-align:center;margin-top:8px;}
+    .reviews-google-link a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 
     /* Review source */
     .review-source{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:16px;}
@@ -311,8 +314,36 @@
         </div>
 
         <div class="reviews-grid">
-          <!-- Real Google reviews, word for word, go here once the owner picks them -->
-          <p class="reviews-google-link"><a href="https://maps.google.com/?cid=15837423226954492191" target="_blank" rel="noopener">Read our reviews on Google →</a></p>
+          <!-- Real Google reviews, copied word for word from the Google Places API on 2026-12-14 (owner picked these two) -->
+          <div class="testimonial featured reveal">
+            <div class="testimonial-quote">"</div>
+            <div>
+              <div class="review-source"><div class="review-source-dot"></div><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tkWE5XZFpRa0pJZVdSUFJ6TkRiQzFpZG5SeGNYYxAB!2m1!1s0x880f1b5f7496b949:0xdbc9d483c024a91f" target="_blank" rel="noopener">Google Review · Aug 2026</a></div>
+              <p class="testimonial-text">First time here today. I called asking if they could take a walk in for a no chip pedicure and manicure. I arrived and they quickly checked me in, showed me where the polish options were and escorted me to start my pedicure. They were super busy and still made sure I got in and were super kind to me. I had separate technicians for my pedicure and nails and both were incredible. I don’t get my nails done often as I tend to not love the final result. Both techs were checking shaping, making sure nails were even and asking if I liked the color and shape before continuing. You can tell people enjoy their services because there seemed to be a lot of regulars as well as steady business as I was there. I’m sad to be moving away as I finally found a salon I enjoy and is worth every penny. Thank you for squeezing me in and the exceptional service!</p>
+              <div class="testimonial-author" style="margin-top:24px;">
+                <div class="testimonial-avatar">PP</div>
+                <div>
+                  <div class="testimonial-name">Paige Puccio</div>
+                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial featured reveal">
+            <div class="testimonial-quote">"</div>
+            <div>
+              <div class="review-source"><div class="review-source-dot"></div><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT205d1EzWm1VelJCUjB0S00yZENPSFJmTm5CM1VWRRAB!2m1!1s0x880f1b5f7496b949:0xdbc9d483c024a91f" target="_blank" rel="noopener">Google Review · Nov 2026</a></div>
+              <p class="testimonial-text">Always a 5 plus star experience!<br/>Christina is amaZING!<br/>I am often gone in the Summer months and my out of town nail techs often ask “ who does your nails, as this person is very good”<br/>Victoria Nails will not disappoint!</p>
+              <div class="testimonial-author" style="margin-top:24px;">
+                <div class="testimonial-avatar">CG</div>
+                <div>
+                  <div class="testimonial-name">Christine Groves</div>
+                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="reviews-google-link"><a href="https://maps.google.com/?cid=15837423226954492191" target="_blank" rel="noopener">Read all 446 reviews on Google →</a></p>
         </div>
       </div>
     </section>
